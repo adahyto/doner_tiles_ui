@@ -5,10 +5,10 @@
 Lightweight CSS library designed to help you build esthetic tile-based interfaces effortlessly.
 Check out the repo and add your themes to match your project or build tiles CSS excluding some components.
 
-Tiles, buttons, badges, form fields and alerts in six themes, each with a light and a dark scheme. No JavaScript.
+Tiles, buttons, badges, form fields, alerts and switches in seven themes, each with a light and a dark scheme. No JavaScript.
 Take one stylesheet with everything, or only the [files of the components you use](#only-what-you-use).
 
-[![The same tile in the five themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
+[![The same tile in five of the themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
 
 Demo, with a theme picker and a generator for your own build: https://ui.doner.cloud/
 
@@ -25,7 +25,7 @@ This address always serves the latest version. For a fixed version use `npm i do
 Use one of the ready-made files from `styles/`:
 
 - `doner-tiles.css` – all themes, `glassmorphism` is the default (give the page `background: var(--dnr-page)`, see below),
-- `<theme>-doner-tiles.css` – a single theme: `glassmorphism`, `neuromorphism`, `neobrutalism`, `material`, `minimal`, `pricetag`.
+- `<theme>-doner-tiles.css` – a single theme: `glassmorphism`, `neuromorphism`, `neobrutalism`, `material`, `minimal`, `poster`, `pricetag`.
 
 ```html
 <div class="dnr-tile">
@@ -62,13 +62,14 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 
 | File | Classes |
 | --- | --- |
-| `base.css` | no classes; shared by `badge`, `alert` and `field` (not needed for `tile` and `button`) |
+| `base.css` | no classes; shared by `badge`, `alert` and `field` (not needed for `tile`, `button` and `segment`) |
 | `tile.css` | `dnr-tile`, `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions` |
 | `button.css` | `dnr-btn`, `dnr-btn--accent`, `dnr-btn--small` |
 | `button-hover.css` | the [`data-dnr-hover`](#button-hover) values; goes after `button.css` |
 | `badge.css` | `dnr-badge` |
 | `alert.css` | `dnr-alert` |
 | `field.css` | `dnr-field`, `dnr-field-hint`, `dnr-input` |
+| `segment.css` | `dnr-segment` |
 
 A lone theme file styles the whole page. With more of them set `data-dnr-theme` on `<html>`; the order of the theme
 files does not matter then.
@@ -87,6 +88,16 @@ files does not matter then.
 </div>
 
 <button class="dnr-btn dnr-btn--small">Edit</button>
+
+<nav class="dnr-segment" aria-label="Language">
+  <a href="/" aria-current="page">EN</a>
+  <a href="/pl/" lang="pl">PL</a>
+</nav>
+
+<fieldset class="dnr-segment" aria-label="View">
+  <label><input type="radio" name="view" checked>List</label>
+  <label><input type="radio" name="view">Map</label>
+</fieldset>
 ```
 
 - `data-dnr-tone` is `accent`, `ok`, `warn` or `danger`; without it a component takes the text color. Elements inside
@@ -105,6 +116,7 @@ files does not matter then.
 | `material` | flat cards with soft elevation |
 | `glassmorphism` | frosted translucent tiles over a gradient page |
 | `minimal` | hairline borders, no shadows |
+| `poster` | flat paper and ink, thick lines, square corners ([doner.cloud](https://doner.cloud) is where it comes from) |
 | `pricetag` | a shop shelf label: white tiles on a grey-green shelf, petrol accent ([urlhub.cloud](https://urlhub.cloud) uses it) |
 
 The first theme of a build applies to the whole page. Any other theme in the file can be set on `<html>` or on any element:
@@ -114,10 +126,18 @@ The first theme of a build applies to the whole page. Any other theme in the fil
 <section data-dnr-theme="material">…</section>
 ```
 
-Dark mode follows the system. Force a scheme with `data-dnr-scheme` on `<html>`:
+Dark mode follows the system. Force a scheme with `data-dnr-scheme` on `<html>` or on a part of the page:
 
 ```html
 <html data-dnr-scheme="dark">   <!-- or "light" -->
+<section data-dnr-scheme="dark"><div class="dnr-tile">…</div></section>
+```
+
+The schemes are the CSS property `color-scheme` and nothing else, so a switch can work without JavaScript:
+
+```css
+/* <input type="checkbox" id="dark"> */
+:root:has(#dark:checked) { color-scheme: dark; }
 ```
 
 For the page background use `var(--dnr-page)` with `background`, not `background-color` – it is a gradient in
@@ -126,6 +146,31 @@ has the tile color:
 
 ```css
 body { min-height: 100vh; background: var(--dnr-page); color: var(--dnr-text); } /* min-height: a gradient would repeat under short pages */
+```
+
+### Your own colors
+
+Set the variables on the same element as the theme, both schemes at once:
+
+```css
+:root {
+  --dnr-accent: light-dark(#a83a1c, #f08a63);
+  --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b);
+}
+```
+
+`neuromorphism` is one color with a darker and a lighter shadow, so change them together: `--dnr-page` and
+`--dnr-surface` (the same color), `--dnr-shade`, `--dnr-glint`.
+
+### Rules of your page win
+
+The library sits in a layer and any rule outside of layers beats it, also a very general one: with
+`a { color: inherit }` on the page the text of `<a class="dnr-btn dnr-btn--accent">` takes the color of the page. Put such rules in a
+layer before the library:
+
+```css
+@layer reset, doner;
+@layer reset { a { color: inherit; } }
 ```
 
 ## Button hover
@@ -216,15 +261,16 @@ Requires Node.js 18.17+, no dependencies.
 
 ### Adding a theme
 
-Create `app/src/themes/<name>.css` with two blocks of variables – every variable from the table in the light block,
-only the overrides in the dark one:
+Create `app/src/themes/<name>.css` with one block that sets every variable from the table, `light-dark()` where the
+schemes differ:
 
 ```css
-[data-dnr-scheme="light"] { color-scheme: light; --dnr-accent: …; … }
-[data-dnr-scheme="dark"]  { color-scheme: dark; --dnr-accent: …; }
+[data-dnr-theme="<name>"] { --dnr-accent: light-dark(#122446, #9db8ff); … }
 ```
 
-The generator turns them into the right selectors. The variables of the base are optional. `npm test` checks that the theme defines every variable.
+`light-dark()` takes only colors. For a shadow of another size in the dark scheme list both and make one of them
+`transparent`: `0 1px 2px light-dark(#0003, transparent), 0 1px 3px light-dark(transparent, #0009)`. The variables of
+the base are optional. `npm test` checks that the theme defines every variable the components use.
 
 ### Adding a component
 
@@ -233,6 +279,16 @@ Create `app/src/components/<name>/index.css`. A component
 - reads only variables of the themes and of the base, so no theme has to change,
 - works without JavaScript, on the native HTML element when there is one,
 - has at most 350 B after gzip and AA contrast in every theme (both are tested).
+
+## Migrating from 2.x
+
+- Browsers: Chrome 123, Safari 17.5, Firefox 120 (spring 2024) or newer. If you need older ones, stay on 2.6.
+- Classes, file names, `data-dnr-*` attributes and variables are the same.
+- JavaScript that reads a color: `getPropertyValue("--dnr-accent")` gives `light-dark(…, …)`. Read a resolved one from
+  an element that uses it: `getComputedStyle(element).color`.
+- Your own overrides for the dark scheme keep working; `light-dark()` makes them one line.
+- Your own themes: join the two blocks into one `[data-dnr-theme="<name>"]` block, see
+  [Adding a theme](#adding-a-theme). The generator stops at the old format.
 
 ## Migrating from 1.x
 

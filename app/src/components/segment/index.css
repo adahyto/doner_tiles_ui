@@ -1,0 +1,42 @@
+/* a few choices in one frame: links, the current one with aria-current, or <label>s with a radio inside */
+.dnr-segment {
+    display: inline-flex;
+    overflow: clip;
+    color: var(--dnr-text);
+    background-color: var(--dnr-btn-bg);
+    border: var(--dnr-btn-border);
+    border-radius: var(--dnr-btn-radius);
+    box-shadow: var(--dnr-btn-shadow);
+}
+
+.dnr-segment > * {
+    position: relative;
+    padding: 0 .9em;
+    line-height: 2.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.dnr-segment > :hover {
+    text-decoration: underline;
+}
+
+.dnr-segment > :is([aria-current], :has(:checked)) {
+    color: Canvas;
+    background-color: var(--dnr-text);
+}
+
+.dnr-segment > :is(:focus-visible, :has(:focus-visible)) {
+    outline: 3px solid;
+    outline-offset: -5px;
+}
+
+/* the radio covers its label: clickable and focusable, only the circle is gone */
+.dnr-segment input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+}

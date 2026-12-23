@@ -6,10 +6,9 @@ themeChangeInput.addEventListener("change", () => {
   showThemeCode();
 });
 
-const schemeChangeInput = document.getElementById("schemeChange");
-schemeChangeInput.addEventListener("change", () => {
-  if (schemeChangeInput.value) {
-    document.documentElement.dataset.dnrScheme = schemeChangeInput.value;
+document.getElementById("schemeChange").addEventListener("change", (event) => {
+  if (event.target.value) {
+    document.documentElement.dataset.dnrScheme = event.target.value;
   } else {
     delete document.documentElement.dataset.dnrScheme;
   }
@@ -31,12 +30,25 @@ colorContrastChange.addEventListener("input", () => {
   changeCSSVariable("--dnr-accent-contrast", colorContrastChange.value);
 });
 
+// the variables hold light-dark(…, …), an element that uses one shows the color of the current scheme
+const probe = document.createElement("i");
+probe.hidden = true;
+document.body.append(probe);
+const currentHex = (name) => {
+  probe.style.color = `var(${name})`;
+  const channels = getComputedStyle(probe).color.match(/\d+/g).slice(0, 3);
+  return "#" + channels.map((c) => Number(c).toString(16).padStart(2, "0")).join("");
+};
+const isDark = () => {
+  probe.style.color = "light-dark(#000, #fff)";
+  return getComputedStyle(probe).color === "rgb(255, 255, 255)";
+};
+
 // until the user picks a color, the inputs show the colors of the current theme and scheme
 const syncColorInputs = () => {
-  const style = getComputedStyle(document.documentElement);
   for (const [input, name] of [[colorChangeInput, "--dnr-accent"], [colorContrastChange, "--dnr-accent-contrast"]]) {
     if (!document.documentElement.style.getPropertyValue(name)) {
-      input.value = style.getPropertyValue(name).trim();
+      input.value = currentHex(name);
     }
   }
   refreshPreview();
@@ -57,14 +69,10 @@ const refreshPreview = () => {
   for (const input of [colorChangeInput, colorContrastChange]) {
     document.querySelector(`output[for="${input.id}"]`).value = input.value;
   }
-  const style = getComputedStyle(document.documentElement);
-  const hex = (name) => style.getPropertyValue(name).trim().replace("#", "");
-  let [bg, fg] = [hex("--dnr-accent"), hex("--dnr-accent-contrast")];
+  let [bg, fg] = [currentHex("--dnr-accent"), currentHex("--dnr-accent-contrast")];
   // the dark scheme has a light accent, a big light block would glare there
-  if (style.colorScheme === "dark") [bg, fg] = [fg, bg];
-  if (/^[0-9a-f]{3,8}$/i.test(bg) && /^[0-9a-f]{3,8}$/i.test(fg)) {
-    demoImage.src = placeholder(`#${bg}`, `#${fg}`);
-  }
+  if (isDark()) [bg, fg] = [fg, bg];
+  demoImage.src = placeholder(bg, fg);
 };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncColorInputs);
 syncColorInputs();
@@ -116,7 +124,7 @@ const showThemeCode = async () => {
   }
   if (theme !== themeChangeInput.value) return;
   let css = themeCss[theme];
-  // replace the whole current value of the light scheme (first occurrence), so every change lands in the code
+  // replace the whole current value, both schemes, so every change lands in the code
   for (const name of ["--dnr-accent", "--dnr-accent-contrast"]) {
     const value = document.documentElement.style.getPropertyValue(name);
     if (value) css = css.replace(new RegExp(`(${name}:)[^;}]*`), `$1${value.replace(/[;{}$]/g, "")}`);

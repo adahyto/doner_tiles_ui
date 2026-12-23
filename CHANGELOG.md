@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.0.0
+
+Breaking, see "Migrating from 2.x" in the README:
+
+- The themes use `light-dark()`: Chrome 123, Safari 17.5 or Firefox 120. Older browsers lose the colors of the themes.
+- Theme sources are one `[data-dnr-theme="<name>"]` block instead of a light and a dark one.
+- A color read in JavaScript with `getPropertyValue("--dnr-accent")` is now the text `light-dark(…, …)`.
+
+New:
+
+- `data-dnr-scheme` works on any element, not only on `<html>`, and a page may switch the scheme with the CSS property
+  `color-scheme` alone, so a light/dark switch needs no JavaScript.
+- Component `dnr-segment`: a few choices in one frame, links or radio buttons.
+- Theme `poster`: flat paper and ink, thick lines, square corners. Made for doner.cloud.
+- `neuromorphism`: `--dnr-shade` and `--dnr-glint` are its two shadow colors, so the theme can take any surface color.
+- Demo: the scheme picker is a `dnr-segment`, `poster` in the theme picker.
+
+The six older themes look the same as in 2.6.0, and `doner-tiles.css` has the seventh theme and a new component at
+about the same size.
+
 ## 2.6.0
 
 - Small components: `dnr-badge`, `dnr-alert`, `dnr-field` with `dnr-field-hint` and `dnr-input` (input, select,

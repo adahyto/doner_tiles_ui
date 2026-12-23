@@ -15,6 +15,7 @@ import Doner, {
   listThemes,
   minifyCss,
   parseDeclarations,
+  schemeValues,
 } from "../doner.js";
 import { stylesFiles } from "../build-styles.js";
 
@@ -38,8 +39,13 @@ test("styles/ has no files left from removed components or themes", () => {
   assert.deepEqual(found.sort(), [...files.keys()].sort());
 });
 
-test("every theme defines every variable the components use, in both schemes", () => {
-  const used = new Set();
+const themeVariables = (theme) => {
+  const source = fs.readFileSync(path.join(APP_DIR, "src/themes", `${theme}.css`), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  return parseDeclarations(source.slice(source.indexOf("{") + 1, source.lastIndexOf("}")));
+};
+
+test("every theme defines every variable the components use", () => {
+  const used = new Set(["--dnr-page"]);
   for (const component of listComponents()) {
     const css = fs.readFileSync(path.join(APP_DIR, "src/components", component, "index.css"), "utf8");
     // var(--x, fallback) is optional
@@ -50,25 +56,36 @@ test("every theme defines every variable the components use, in both schemes", (
   // the base works these out from the theme
   for (const name of listBaseVariables()) used.delete(name);
   for (const theme of listThemes()) {
-    const source = fs.readFileSync(path.join(APP_DIR, "src/themes", `${theme}.css`), "utf8");
-    const light = parseDeclarations(source.match(/\[data-dnr-scheme="light"\]\s*{([^}]*)}/)[1]);
-    const dark = parseDeclarations(source.match(/\[data-dnr-scheme="dark"\]\s*{([^}]*)}/)[1]);
-    for (const name of used) assert.ok(light.has(name), `${theme} misses ${name}`);
-    for (const name of dark.keys()) assert.ok(light.has(name), `${theme} dark-only ${name}`);
+    const own = themeVariables(theme);
+    for (const name of used) assert.ok(own.has(name), `${theme} misses ${name}`);
+    // what a theme declares beyond that is a part of its other values or of the base (set again on every
+    // [data-dnr-theme]), so nothing leaks into another theme inside the page
+    const values = [...own.values()].join(" ");
+    for (const name of own.keys()) {
+      const known = used.has(name) || listBaseVariables().includes(name) || /-(btn-filter-hover|btn-fill-text)$/.test(name);
+      assert.ok(known || values.includes(`var(${name})`), `${theme}: nothing reads ${name}`);
+    }
   }
 });
 
-// the base sets its variables again on every [data-dnr-theme], so a theme that changes one does not leak it either
-test("every theme declares the same variables, so none leaks in from the default theme on :root", () => {
-  const optional = listBaseVariables();
-  const names = (theme) => {
-    const source = fs.readFileSync(path.join(APP_DIR, "src/themes", `${theme}.css`), "utf8");
-    return [...parseDeclarations(source.match(/\[data-dnr-scheme="light"\]\s*{([^}]*)}/)[1]).keys()]
-      .filter((name) => !optional.includes(name))
-      .sort();
-  };
-  const [first, ...rest] = listThemes();
-  for (const theme of rest) assert.deepEqual(names(theme), names(first), `${theme} vs ${first}`);
+test("light-dark() is only ever given two colors", () => {
+  const color = /^(transparent|#[0-9a-f]{6}|rgba\([^()]*\))$/;
+  for (const theme of listThemes()) {
+    for (const [name, value] of themeVariables(theme)) {
+      for (const [call] of value.matchAll(/light-dark\((?:[^()]|\([^()]*\))*\)/g)) {
+        for (const side of schemeValues(call)) assert.match(side, color, `${theme} ${name}`);
+      }
+      assert.equal((value.match(/\(/g) ?? []).length, (value.match(/\)/g) ?? []).length, `${theme} ${name}`);
+    }
+  }
+});
+
+test("the light and the dark side of a value", () => {
+  assert.deepEqual(schemeValues("light-dark(#fff, #000)"), ["#fff", "#000"]);
+  assert.deepEqual(schemeValues("light-dark(rgba(1, 2, 3, .4), var(--x))"), ["rgba(1, 2, 3, .4)", "var(--x)"]);
+  assert.deepEqual(schemeValues("#123456"), ["#123456", "#123456"]);
+  const two = "light-dark(#fff, #000) light-dark(#000, #fff)";
+  assert.deepEqual(schemeValues(two), [two, two]);
 });
 
 test("default themes pass the contrast check", () => {
@@ -85,23 +102,34 @@ test("low contrast colors produce a warning", () => {
   assert.equal(contrastRatio("#000000", "#ffffff").toFixed(0), "21");
 });
 
-test("first theme is the default on :root, others only on their attribute, dark scheme auto and forced", () => {
+test("first theme is the default on :root, others only on their attribute, schemes come from color-scheme", () => {
   const css = new Doner({ config: { ...baseConfig, themes: ["material", "neobrutalism"] } }).build();
   assert.ok(css.startsWith("@layer doner{") && css.endsWith("}"));
   assert.match(css, /:root,\[data-dnr-theme="material"\]\{/);
   assert.match(css, /\}\[data-dnr-theme="neobrutalism"\]\{/);
-  assert.match(css, /@media \(prefers-color-scheme:dark\)\{:root:not\(\[data-dnr-scheme="light"\]\):not\(\[data-dnr-theme\]\),/);
-  // the default dark block must not outrank another theme's light block on <html>
-  assert.match(css, /\}:root\[data-dnr-scheme="dark"\]:not\(\[data-dnr-theme\]\),/);
-  assert.match(css, /:root\[data-dnr-scheme="dark"\] \[data-dnr-theme="neobrutalism"\]\{/);
-  assert.doesNotMatch(css, /:root\[data-dnr-scheme="dark"\],:root\[data-dnr-scheme="dark"\]\[data-dnr-theme="neobrutalism"\]/);
+  assert.ok(css.includes(":where(:root){color-scheme:light dark}"));
+  assert.ok(css.includes('[data-dnr-scheme="light"]{color-scheme:light}[data-dnr-scheme="dark"]{color-scheme:dark}'));
+  assert.doesNotMatch(css, /prefers-color-scheme/);
 });
 
-test("config colors override the theme, colors.dark only the dark scheme", () => {
-  const css = new Doner({ config: { ...baseConfig, colors: { accent: "#123456", dark: { accent: "#abcdef" } } } }).build();
-  const [light, dark] = css.split("@media (prefers-color-scheme");
-  assert.match(light, /--dnr-accent:#123456;/);
-  assert.match(dark, /--dnr-accent:#abcdef;/);
+test("config colors replace the light side, colors.dark the dark one", () => {
+  const accent = (colors) => new Doner({ config: { ...baseConfig, colors } }).build().match(/--dnr-accent:([^;]+);/)[1];
+  assert.equal(accent({ accent: "#123456", dark: { accent: "#abcdef" } }), "light-dark(#123456,#abcdef)");
+  assert.equal(accent({ accent: "#123456" }), "light-dark(#123456,#a5b4fc)");
+  assert.equal(accent({ dark: { accent: "rgb(1 2 3)" } }), "light-dark(#4338ca,rgb(1 2 3))");
+  assert.equal(accent({}), "light-dark(#4338ca,#a5b4fc)");
+});
+
+test("a theme in the format of 2.x stops the build", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "doner-"));
+  try {
+    fs.cpSync(path.join(APP_DIR, "src"), path.join(root, "src"), { recursive: true });
+    fs.writeFileSync(path.join(root, "src/themes/old.css"), '[data-dnr-scheme="light"] { --dnr-text: #000; }');
+    const doner = new Doner({ root, config: { ...baseConfig, themes: ["old"] } });
+    assert.throws(() => doner.build(), /Theme "old" must be one \[data-dnr-theme="old"\]/);
+  } finally {
+    fs.rmSync(root, { recursive: true });
+  }
 });
 
 test("minifier keeps descendant combinators before pseudo-classes", () => {
