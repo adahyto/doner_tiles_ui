@@ -1,0 +1,41 @@
+/* a filter or one of many choices: a <label> with a checkbox or radio inside, a <button aria-pressed> or a link */
+.dnr-chip {
+    position: relative;
+    display: inline-block;
+    padding: .5em 1em;
+    font: inherit;
+    font-size: .875rem;
+    line-height: 1.2;
+    color: var(--dnr-text);
+    text-decoration: none;
+    background-color: var(--dnr-well);
+    border: var(--dnr-well-border);
+    border-radius: var(--dnr-btn-radius);
+    cursor: pointer;
+}
+
+.dnr-chip:hover {
+    border-color: currentColor;
+}
+
+.dnr-chip:is([aria-pressed=true], [aria-current], :has(:checked)) {
+    color: Canvas;
+    background-color: var(--dnr-text);
+    /* high contrast mode drops the background and shows this */
+    outline: 2px solid transparent;
+}
+
+.dnr-chip:is(:focus-visible, :has(:focus-visible)) {
+    outline: var(--dnr-focus-ring);
+    outline-offset: 2px;
+}
+
+/* the input covers its label: clickable and focusable, only the box is gone */
+.dnr-chip input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+}

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 // what search engines, link previews and AI assistants read of the demo, https://ui.doner.cloud
@@ -49,6 +50,17 @@ test("structured data is valid JSON about this page", () => {
   assert.equal(library.url, URL_);
   assert.equal(library.description, meta("description"));
   assert.equal(library.alternateName, JSON.parse(read("package.json")).name);
+});
+
+test("the table of sizes on the demo is true", () => {
+  const rows = [...html.matchAll(/<tr><th scope="row">([\w-]+)<\/th>.*?dnr-table-num">(\d+)</g)].map((match) => [match[1], Number(match[2])]);
+  const components = names("styles/components").filter((name) => name !== "base");
+  assert.deepEqual(rows.map(([name]) => name).sort(), components.sort());
+  for (const [name, size] of rows) {
+    const real = zlib.gzipSync(read(`styles/components/${name}.css`), { level: 9 }).length;
+    // zlib differs by a few bytes between versions of Node
+    assert.ok(Math.abs(real - size) <= 5, `${name}: ${size} B on the page, ${real} B in the file`);
+  }
 });
 
 test("robots.txt leads to the sitemap, the sitemap to the page", () => {

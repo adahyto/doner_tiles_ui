@@ -1,0 +1,36 @@
+.dnr-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    color: var(--dnr-text);
+}
+
+.dnr-table :is(th, td) {
+    padding: .6rem .75rem;
+    text-align: inherit;
+    vertical-align: top;
+    border-bottom: 1px solid var(--dnr-line);
+}
+
+.dnr-table caption,
+.dnr-table thead th {
+    padding: .6rem .75rem;
+    font-size: .875em;
+    text-align: inherit;
+    color: var(--dnr-muted);
+}
+
+/* numbers: on <th> and <td> of the column */
+.dnr-table .dnr-table-num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+/* around a wide table: the table scrolls, not the page */
+.dnr-table-scroll {
+    overflow-x: auto;
+}
+
+.dnr-table-scroll:focus-visible {
+    outline: var(--dnr-focus-ring);
+}

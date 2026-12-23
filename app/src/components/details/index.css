@@ -1,0 +1,44 @@
+/* on <details>; the same name="" on several opens one at a time */
+.dnr-details {
+    border-bottom: 1px solid var(--dnr-line);
+}
+
+.dnr-details > * {
+    margin-block: 0 1em;
+}
+
+.dnr-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 0;
+    padding: .85em 0;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+
+.dnr-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.dnr-details > summary::after {
+    content: "";
+    flex: none;
+    width: .5em;
+    height: .5em;
+    margin: 0 .25em .25em;
+    border: solid;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.dnr-details[open] > summary::after {
+    margin: .25em .25em 0;
+    transform: rotate(225deg);
+}
+
+.dnr-details > summary:focus-visible {
+    outline: var(--dnr-focus-ring);
+}

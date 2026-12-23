@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Page for the visual tests of table, details, chip and dialog: only styles/doner-tiles.css, no web fonts or remote images. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doner-tiles-ui content fixture</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 24px; font-family: "DejaVu Sans", sans-serif; color: var(--dnr-text); background: var(--dnr-page); }
+      .dnr-tile { max-width: 640px; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+      .wide { min-width: 460px; }
+      p { line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div class="dnr-tile">
+      <div class="row">
+        <label class="dnr-chip"><input type="checkbox" id="sun" checked />Sunny</label>
+        <label class="dnr-chip"><input type="checkbox" id="shade" />Shade</label>
+        <button type="button" class="dnr-chip" aria-pressed="true">Pressed</button>
+        <button type="button" class="dnr-chip" aria-pressed="false">Not pressed</button>
+        <a class="dnr-chip" href="#all" aria-current="true">All</a>
+        <a class="dnr-chip" href="#none">None</a>
+      </div>
+      <div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="caption">
+        <table class="dnr-table wide">
+          <caption id="caption">Plants on the green windowsill</caption>
+          <thead><tr><th scope="col">Plant</th><th scope="col">Place</th><th scope="col" class="dnr-table-num">Water, ml</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Basil</th><td>Kitchen</td><td class="dnr-table-num">120</td></tr>
+            <tr><th scope="row">Aloe</th><td>Living room</td><td class="dnr-table-num">40</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="dnr-details" name="faq" id="first" open><summary>How often do I water?</summary><p>When the top of the soil is dry.</p></details>
+      <details class="dnr-details" name="faq" id="second"><summary>What about winter?</summary><p>Half as much.</p></details>
+      <p><button type="button" class="dnr-btn" id="open" command="show-modal" commandfor="dialog">Remove a plant</button></p>
+    </div>
+    <dialog class="dnr-dialog" id="dialog" aria-labelledby="dialog-title">
+      <div class="dnr-tile-header"><h2 id="dialog-title">Remove basil?</h2></div>
+      <div class="dnr-tile-content"><p>Its notes and photos go away too.</p></div>
+      <form method="dialog" class="dnr-tile-actions">
+        <button class="dnr-btn" value="no">Keep</button>
+        <button class="dnr-btn dnr-btn--accent" value="yes">Remove</button>
+      </form>
+    </dialog>
+  </body>
+</html>

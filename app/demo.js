@@ -158,3 +158,10 @@ document.querySelectorAll(".code").forEach((block) => {
   });
   block.querySelector(".code__bar").append(button);
 });
+
+// browsers without command="show-modal" on buttons
+if (!("commandForElement" in HTMLButtonElement.prototype)) {
+  for (const button of document.querySelectorAll('[command="show-modal"]')) {
+    button.addEventListener("click", () => document.getElementById(button.getAttribute("commandfor")).showModal());
+  }
+}
