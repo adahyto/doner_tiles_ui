@@ -316,4 +316,5 @@ docker run --rm -v "$PWD":/repo -w /repo/visual -u "$(id -u):$(id -g)" -e HOME=/
 ```
 
 After an intended change of the look, add `--update-snapshots` to `npx playwright test` and commit the new images.
+The link preview image of the demo (`app/img/og.jpg`) is made in the same image with `node og.js` instead of `npx playwright test`.
 When CI fails, the `visual-report` artifact shows the expected, actual and diff images.
