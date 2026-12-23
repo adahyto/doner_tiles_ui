@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Doner Tiles UI</title>
+    <title>Doner Tiles UI – small CSS components in six themes</title>
+    <meta name="description" content="Small CSS components for tile-based pages: tiles, buttons, badges, form fields and alerts in six themes, light and dark. No JavaScript, take only the files you use." />
+    <link rel="canonical" href="https://ui.doner.cloud/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ui.doner.cloud/" />
+    <meta property="og:title" content="Doner Tiles UI – small CSS components in six themes" />
+    <meta property="og:description" content="Small CSS components for tile-based pages: tiles, buttons, badges, form fields and alerts in six themes, light and dark. No JavaScript, take only the files you use." />
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -14,7 +20,7 @@
     <header class="nav">
       <div class="brand">
         <h1>Doner Tiles UI <span aria-hidden="true">🥙</span></h1>
-        <p class="brand__tagline">CSS tiles · 6 themes · light &amp; dark · no JavaScript</p>
+        <p class="brand__tagline">CSS tiles and small components · 6 themes · light &amp; dark · no JavaScript</p>
       </div>
       <div class="config-box">
         <div class="config-box__element">
@@ -66,7 +72,8 @@
     </header>
     <main class="container">
     <div class="grid">
-      <section class="grid__element" aria-labelledby="about">
+      <div class="grid__element grid__column">
+      <section aria-labelledby="about">
         <div class="dnr-tile">
           <img
             class="dnr-tile-img"
@@ -88,6 +95,61 @@
           </div>
         </div>
       </section>
+      <section aria-labelledby="small">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="small">Small components</h2>
+            <h3>Badge, field, alert and small button, in the theme picked above</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <div class="samples">
+              <span class="dnr-badge">12</span>
+              <span class="dnr-badge" data-dnr-tone="accent">new</span>
+              <span class="dnr-badge" data-dnr-tone="ok">free</span>
+              <span class="dnr-badge" data-dnr-tone="warn">last one</span>
+              <span class="dnr-badge" data-dnr-tone="danger">taken</span>
+            </div>
+            <div class="dnr-field">
+              <label for="sampleName">Name</label>
+              <input class="dnr-input" id="sampleName" placeholder="Green windowsill" autocomplete="off" aria-describedby="sampleNameHint" />
+              <span class="dnr-field-hint" id="sampleNameHint">A sample field, nothing is sent.</span>
+            </div>
+            <div class="dnr-field">
+              <label for="sampleMail">E-mail</label>
+              <input class="dnr-input" id="sampleMail" value="windowsill.example" autocomplete="off" aria-invalid="true" aria-describedby="sampleMailHint" />
+              <span class="dnr-field-hint" id="sampleMailHint" data-dnr-tone="danger">The @ is missing.</span>
+            </div>
+            <div class="dnr-alert" data-dnr-tone="warn"><p>The offer ends tomorrow.</p></div>
+            <div class="samples">
+              <button type="button" class="dnr-btn dnr-btn--small">Small</button>
+              <button type="button" class="dnr-btn dnr-btn--small dnr-btn--accent">Small accent</button>
+            </div>
+            <p>Link only the files you use: one theme, the base and your components.</p>
+            <div class="code">
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre><code>import "doner-tiles-ui/themes/minimal.css";
+import "doner-tiles-ui/base.css";
+import "doner-tiles-ui/field.css";
+import "doner-tiles-ui/badge.css";</code></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;span class="dnr-badge" data-dnr-tone="ok"&gt;free&lt;/span&gt;
+
+&lt;div class="dnr-field"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input class="dnr-input" id="name"&gt;
+  &lt;span class="dnr-field-hint"&gt;A hint&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="dnr-alert" data-dnr-tone="warn"&gt;
+  &lt;p&gt;The offer ends tomorrow.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
       <section class="grid__element" aria-labelledby="quick-start">
         <div class="dnr-tile">
           <div class="dnr-tile-header">

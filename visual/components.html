@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Page for the visual tests of the small components: only styles/doner-tiles.css, no web fonts or remote images. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doner-tiles-ui small components fixture</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      body {
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 32px;
+        font-family: "DejaVu Sans", sans-serif;
+        color: var(--dnr-text);
+        background: var(--dnr-page);
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; align-items: start; }
+      .stack { display: grid; gap: 16px; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div class="dnr-tile">
+        <div class="dnr-tile-content stack">
+          <div class="row" id="badges">
+            <span class="dnr-badge">plain</span>
+            <span class="dnr-badge" data-dnr-tone="accent">accent</span>
+            <span class="dnr-badge" data-dnr-tone="ok">ok</span>
+            <span class="dnr-badge" data-dnr-tone="warn">warn</span>
+            <span class="dnr-badge" data-dnr-tone="danger">danger</span>
+          </div>
+          <div class="dnr-alert"><p>Plain message.</p></div>
+          <div class="dnr-alert" data-dnr-tone="accent"><p>A message in the accent color.</p></div>
+          <div class="dnr-alert" data-dnr-tone="ok"><p>Saved.</p></div>
+          <div class="dnr-alert" data-dnr-tone="warn"><p>The offer ends tomorrow, a longer text to see the second line.</p></div>
+          <div class="dnr-alert" data-dnr-tone="danger"><p>Not sent.</p></div>
+          <div class="row">
+            <button class="dnr-btn dnr-btn--small">Small</button>
+            <button class="dnr-btn dnr-btn--small dnr-btn--accent">Small accent</button>
+            <button class="dnr-btn">Normal</button>
+          </div>
+        </div>
+      </div>
+      <div class="dnr-tile">
+        <div class="dnr-tile-content stack">
+          <div class="dnr-field">
+            <label for="name">Name</label>
+            <input class="dnr-input" id="name" placeholder="Green windowsill" aria-describedby="name-hint" />
+            <span class="dnr-field-hint" id="name-hint">Only you can see it.</span>
+          </div>
+          <div class="dnr-field">
+            <label for="mail">E-mail</label>
+            <input class="dnr-input" id="mail" value="not an address" aria-invalid="true" aria-describedby="mail-hint" />
+            <span class="dnr-field-hint" id="mail-hint" data-dnr-tone="danger">The @ is missing.</span>
+          </div>
+          <div class="dnr-field">
+            <label for="size">Size</label>
+            <select class="dnr-input" id="size"><option>Medium</option></select>
+          </div>
+          <div class="dnr-field">
+            <label for="note">Note</label>
+            <textarea class="dnr-input" id="note" rows="3">Two lines of text
+in a textarea</textarea>
+          </div>
+          <div class="dnr-field">
+            <label for="off">Disabled</label>
+            <input class="dnr-input" id="off" value="Not now" disabled />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -5,7 +5,8 @@
 Lightweight CSS library designed to help you build esthetic tile-based interfaces effortlessly.
 Check out the repo and add your themes to match your project or build tiles CSS excluding some components.
 
-One stylesheet, no JavaScript: tiles and buttons in six themes, each with a light and a dark scheme.
+Tiles, buttons, badges, form fields and alerts in six themes, each with a light and a dark scheme. No JavaScript.
+Take one stylesheet with everything, or only the [files of the components you use](#only-what-you-use).
 
 [![The same tile in the five themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
 
@@ -45,6 +46,55 @@ The tile is a size container (its buttons switch to a row at 480px of tile width
 from the layout – a grid cell, a block, a flex item with `flex: 1` – not from its content.
 
 Everything sits in `@layer doner`, so any rule of your page overrides the library without fighting specificity.
+
+## Only what you use
+
+Every component and every theme is also a file of its own. A page needs one theme, `base` and its components:
+
+```js
+import "doner-tiles-ui/themes/minimal.css";
+import "doner-tiles-ui/base.css";
+import "doner-tiles-ui/button.css";
+import "doner-tiles-ui/badge.css";
+```
+
+Without a bundler link the same files from `https://ui.doner.cloud/styles/themes/` and `https://ui.doner.cloud/styles/components/`.
+
+| File | Classes |
+| --- | --- |
+| `base.css` | no classes; shared by `badge`, `alert` and `field` (not needed for `tile` and `button`) |
+| `tile.css` | `dnr-tile`, `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions` |
+| `button.css` | `dnr-btn`, `dnr-btn--accent`, `dnr-btn--small` |
+| `button-hover.css` | the [`data-dnr-hover`](#button-hover) values; goes after `button.css` |
+| `badge.css` | `dnr-badge` |
+| `alert.css` | `dnr-alert` |
+| `field.css` | `dnr-field`, `dnr-field-hint`, `dnr-input` |
+
+A lone theme file styles the whole page. With more of them set `data-dnr-theme` on `<html>`; the order of the theme
+files does not matter then.
+
+## Small components
+
+```html
+<span class="dnr-badge" data-dnr-tone="ok">Free</span>
+
+<div class="dnr-alert" data-dnr-tone="warn"><p>The offer ends tomorrow.</p></div>
+
+<div class="dnr-field">
+  <label for="mail">E-mail</label>
+  <input class="dnr-input" id="mail" type="email" aria-invalid="true" aria-describedby="mail-hint">
+  <span class="dnr-field-hint" id="mail-hint" data-dnr-tone="danger">The @ is missing.</span>
+</div>
+
+<button class="dnr-btn dnr-btn--small">Edit</button>
+```
+
+- `data-dnr-tone` is `accent`, `ok`, `warn` or `danger`; without it a component takes the text color. Elements inside
+  inherit the tone. Say the state in words too, a color alone is not enough.
+- `dnr-input` works on `<input>`, `<select>` and `<textarea>`. The red edge comes with `aria-invalid="true"`, and by
+  itself (`:user-invalid`) after someone leaves a field that the browser finds invalid.
+- An alert that appears after the page has loaded needs `role="status"`, or `role="alert"` when it is urgent, to be
+  read out by screen readers.
 
 ## Themes and dark mode
 
@@ -121,6 +171,15 @@ Override any of them on `:root` or on the element with `data-dnr-theme`:
 | `--dnr-btn-accent-border`, `--dnr-btn-accent-shadow-hover` | accent button |
 | `--dnr-focus-ring` | keyboard focus outline |
 
+The base works these out from the ones above. A theme or a page may set them too:
+
+| Variable | Used for |
+| --- | --- |
+| `--dnr-muted`, `--dnr-line` | quiet text (hints, placeholders), hairlines |
+| `--dnr-well`, `--dnr-well-border`, `--dnr-well-shadow` | what you type into: background, border, shadow |
+| `--dnr-ok`, `--dnr-warn`, `--dnr-danger` | state colors |
+| `--dnr-tone`, `--dnr-tint` | the color picked with `data-dnr-tone` and its pale background |
+
 ## Build your own CSS
 
 Requires Node.js 18.17+, no dependencies.
@@ -130,7 +189,7 @@ Requires Node.js 18.17+, no dependencies.
    ```json
    {
      "themes": ["neobrutalism", "material"],
-     "components": ["tile", "tile/header", "tile/image", "tile/actions", "button", "button/accent"],
+     "components": ["tile", "tile/header", "tile/image", "tile/actions", "button", "button/accent", "badge"],
      "hover": "lift",
      "colors": {
        "accent": "#122446",
@@ -141,7 +200,7 @@ Requires Node.js 18.17+, no dependencies.
    ```
 
    - `themes` – files from `app/src/themes/`, the first one is the default,
-   - `components` – folders from `app/src/components/`,
+   - `components` – folders from `app/src/components/`; `base` joins by itself when one of them needs it,
    - `hover` (optional) – the default [button hover](#button-hover) (`shadow` when left out);
      `data-dnr-hover` on the page still overrides it,
    - `colors` (optional) – `accent`, `accentContrast`, `surface`, `text`; `colors.dark` for the dark scheme.
@@ -165,7 +224,15 @@ only the overrides in the dark one:
 [data-dnr-scheme="dark"]  { color-scheme: dark; --dnr-accent: …; }
 ```
 
-The generator turns them into the right selectors. `npm test` checks that the theme defines every variable.
+The generator turns them into the right selectors. The variables of the base are optional. `npm test` checks that the theme defines every variable.
+
+### Adding a component
+
+Create `app/src/components/<name>/index.css`. A component
+
+- reads only variables of the themes and of the base, so no theme has to change,
+- works without JavaScript, on the native HTML element when there is one,
+- has at most 350 B after gzip and AA contrast in every theme (both are tested).
 
 ## Migrating from 1.x
 
@@ -183,8 +250,8 @@ npm run build:styles   # rebuild styles/ (every component, every theme, theme co
 npm test               # checks that styles/ is up to date, themes are complete and the generator works
 ```
 
-Visual tests compare screenshots of every theme (light, dark, both forced) and every button hover with
-`visual/snapshots/`. Fonts and rendering differ between systems, so run them in the Playwright image that CI uses:
+Visual tests compare screenshots of every theme (light, dark, both forced), every button hover and the small
+components with `visual/snapshots/`, and check the contrast of the small components as the browser draws them. Fonts and rendering differ between systems, so run them in the Playwright image that CI uses:
 
 ```sh
 docker run --rm -v "$PWD":/repo -w /repo/visual -u "$(id -u):$(id -g)" -e HOME=/tmp \

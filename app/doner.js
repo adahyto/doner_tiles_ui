@@ -22,6 +22,8 @@ const CONTRAST_PAIRS = [
 ];
 
 const HOVER_PRESET = /\.dnr-btn\[data-dnr-hover="([\w-]+)"\]\s*{([^}]*)}/g;
+const HOVER_PRESET_RULE =
+  /:where\(\[data-dnr-hover="[\w-]+"\]\) \.dnr-btn,\s*\.dnr-btn\[data-dnr-hover="[\w-]+"\]\s*{[^}]*}/g;
 const SCHEME_BLOCK = /\[data-dnr-scheme="(light|dark)"\]\s*{([^}]*)}/g;
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
@@ -82,7 +84,14 @@ export function listComponents(root = APP_DIR) {
     .readdirSync(path.join(root, "src/components"), { recursive: true })
     .filter((file) => path.basename(file) === "index.css")
     .map((file) => path.dirname(file).split(path.sep).join("/"))
-    .sort();
+    // the base comes first, the rest in alphabetical order
+    .sort((a, b) => (b === "base") - (a === "base") || (a < b ? -1 : 1));
+}
+
+// variables that src/components/base works out from the theme; a theme may set them itself
+export function listBaseVariables(root = APP_DIR) {
+  const css = fs.readFileSync(path.join(root, "src/components/base/index.css"), "utf8");
+  return [...new Set([...css.matchAll(/(--dnr-[\w-]+)\s*:/g)].map(([, name]) => name))];
 }
 
 const declarationsCss = (declarations) =>
@@ -109,15 +118,51 @@ export default class DonerClass {
 
   build() {
     this.warnings = [];
-    const { components, themes } = this.#configJson;
-    const css =
-      components.map((c) => this.#componentCss(c)).join("") +
-      themes.map((theme, i) => this.#themeCss(theme, i === 0)).join("");
-    // a layer lets any unlayered rule of the page override the library without specificity hacks
+    const { themes } = this.#configJson;
+    return this.#layer(
+      this.#componentsWithBase().map((c) => this.#componentCss(c)).join("") +
+        themes.map((theme, i) => this.#themeCss(theme, i === 0)).join(""),
+    );
+  }
+
+  // the parts below are for pages that link single files (styles/components, styles/themes)
+
+  // the components of the config alone: no theme, no base, no data-dnr-hover presets
+  buildComponents() {
+    const css = this.#configJson.components.map((c) => this.#componentCss(c)).join("");
+    return this.#layer(css.replace(HOVER_PRESET_RULE, ""));
+  }
+
+  // the data-dnr-hover presets alone, they go after the button
+  buildHoverPresets() {
+    return this.#layer(this.#readFile("src/components/button/index.css").match(HOVER_PRESET_RULE).join(""));
+  }
+
+  // the first theme of the config alone
+  buildTheme() {
+    this.warnings = [];
+    return this.#layer(this.#themeCss(this.#configJson.themes[0], true, true));
+  }
+
+  // a layer lets any unlayered rule of the page override the library without specificity hacks
+  #layer(css) {
     return minifyCss(`@layer doner{${css}}`);
   }
 
-  #themeCss(theme, isDefault) {
+  // the base is added by itself when a chosen component reads its variables
+  #componentsWithBase() {
+    const components = this.#configJson.components.filter((c) => c !== "base");
+    const css = components.map((c) => this.#componentCss(c)).join("");
+    const needed =
+      components.length < this.#configJson.components.length ||
+      (this.#exists("src/components/base/index.css") &&
+        listBaseVariables(this.#root).some((name) => css.includes(`var(${name}`)));
+    return needed ? ["base", ...components] : components;
+  }
+
+  // standalone: a file of its own, which may meet other themes' files in any order. Its :root rules then skip
+  // a page with data-dnr-theme and weigh as much as the attribute alone, so the order cannot decide the theme
+  #themeCss(theme, isDefault, standalone = false) {
     const source = this.#readFile(`src/themes/${theme}.css`).replace(/\/\*[\s\S]*?\*\//g, "");
     const schemes = { light: new Map(), dark: new Map() };
     for (const [, scheme, body] of source.matchAll(SCHEME_BLOCK)) {
@@ -138,9 +183,13 @@ export default class DonerClass {
     // data-dnr-scheme lives on <html>; the theme may sit on <html> or on any element inside it,
     // and the default theme also applies to :root; its dark block skips a :root with another theme,
     // because :root:not(...) outranks that theme's light block and would leak into it
+    const root = (condition) => {
+      if (standalone) return `:root:where(${condition}:not([data-dnr-theme]))`;
+      return condition ? `:root${condition}:not([data-dnr-theme])` : ":root";
+    };
     const selectors = (condition = "") =>
       [
-        ...(isDefault ? [condition ? `:root${condition}:not([data-dnr-theme])` : ":root"] : []),
+        ...(isDefault ? [root(condition)] : []),
         condition ? `:root${condition}${themeAttr}` : themeAttr,
         ...(condition ? [`:root${condition} ${themeAttr}`] : []),
       ].join(",");

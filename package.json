@@ -1,8 +1,8 @@
 {
   "name": "doner-tiles-ui",
-  "version": "2.5.0",
-  "description": "Composable CSS tiles with neuromorphism, neobrutalism, material, glassmorphism, minimal and pricetag themes, dark mode included",
-  "keywords": ["css", "tiles", "cards", "ui", "neumorphism", "neobrutalism", "material", "glassmorphism", "minimal", "pricetag", "dark-mode"],
+  "version": "2.6.0",
+  "description": "Small composable CSS components (tile, button, badge, field, alert) in six themes: glassmorphism, neuromorphism, neobrutalism, material, minimal and pricetag, dark mode included, no JavaScript",
+  "keywords": ["css", "tiles", "cards", "ui", "components", "button", "badge", "input", "neumorphism", "neobrutalism", "material", "glassmorphism", "minimal", "pricetag", "dark-mode"],
   "homepage": "https://ui.doner.cloud/",
   "repository": {
     "type": "git",
@@ -15,6 +15,8 @@
   "exports": {
     ".": "./styles/doner-tiles.css",
     "./styles/*": "./styles/*",
+    "./themes/*.css": "./styles/themes/*.css",
+    "./*.css": "./styles/components/*.css",
     "./package.json": "./package.json"
   },
   "files": [

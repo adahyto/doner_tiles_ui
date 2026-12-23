@@ -13,6 +13,8 @@
     --dnr-tile-backdrop: none;
     --dnr-tile-border: none;
     --dnr-tile-shadow: 10px 10px 30px #b8bcc6, -10px -10px 30px #ffffff;
+    --dnr-well: var(--dnr-surface);
+    --dnr-well-shadow: inset 4px 4px 8px #b8bcc6, inset -4px -4px 8px #ffffff;
     --dnr-btn-bg: transparent;
     --dnr-btn-border: none;
     --dnr-btn-radius: 50px;
@@ -31,6 +33,7 @@
     --dnr-accent: #9db8ff;
     --dnr-accent-contrast: #0d1a33;
     --dnr-tile-shadow: 10px 10px 30px #1c1e23, -10px -10px 30px #383c45;
+    --dnr-well-shadow: inset 4px 4px 8px #1c1e23, inset -4px -4px 8px #383c45;
     --dnr-btn-shadow: 6px 6px 16px #1c1e23, -6px -6px 16px #383c45;
     --dnr-btn-shadow-hover: 8px 8px 20px #1c1e23, -8px -8px 20px #383c45;
     --dnr-btn-accent-shadow-hover: 8px 8px 20px #1c1e23, -8px -8px 20px #383c45;

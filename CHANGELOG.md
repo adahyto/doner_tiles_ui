@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.6.0
+
+- Small components: `dnr-badge`, `dnr-alert`, `dnr-field` with `dnr-field-hint` and `dnr-input` (input, select,
+  textarea), and `dnr-btn--small`. They work in every theme and scheme without a variable of their own in the themes.
+- `data-dnr-tone` (`accent`, `ok`, `warn`, `danger`) sets the color of a badge, an alert or a field hint.
+- Component `base`: what the small components share (quiet text, lines, field background, state colors), worked out
+  from the theme. The generator adds it by itself when a chosen component needs it. State colors use `light-dark()`
+  (Chrome 123, Safari 17.5, Firefox 120); older browsers show the text color instead.
+- Single files, to link or import only what a page uses: `styles/components/*.css` and `styles/themes/*.css`, in the
+  package as `doner-tiles-ui/badge.css` and `doner-tiles-ui/themes/minimal.css`. The hover presets are a file of
+  their own, `button-hover.css`.
+- `neobrutalism`: the zero radiuses are `0px`, so they work inside `min()` and `calc()`. The look does not change.
+- Tiles and buttons look the same as in 2.5.0. `doner-tiles.css` grows by about 0.5 kB after gzip.
+- Demo: the small components, description and canonical address for search engines.
+
 ## 2.5.0
 
 - Theme `pricetag`: a shop shelf label, white tiles on a grey-green shelf, petrol accent, 12px corners and a
