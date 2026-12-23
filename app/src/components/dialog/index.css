@@ -1,0 +1,17 @@
+/* on <dialog>; inside it the parts of a tile: header, content, actions */
+.dnr-dialog {
+    box-sizing: border-box;
+    container-type: inline-size;
+    width: min(36rem, 100% - 2rem);
+    max-height: calc(100% - 2rem);
+    padding: var(--dnr-space);
+    color: var(--dnr-text);
+    /* opaque under a translucent surface: the page behind must not show through the text */
+    background: linear-gradient(var(--dnr-surface), var(--dnr-surface)) Canvas;
+    border: var(--dnr-tile-border);
+    border-radius: min(var(--dnr-radius), 24px);
+}
+
+.dnr-dialog::backdrop {
+    background: rgb(0 0 0 / .5);
+}

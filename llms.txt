@@ -1,13 +1,13 @@
 # Doner Tiles UI
 
-> A small CSS component library (npm `doner-tiles-ui`, MIT): tile (card), button, badge, form field, alert and
-> segment (switch) in seven themes, each light and dark. Plain CSS classes on native HTML, no JavaScript, no build step
+> A small CSS component library (npm `doner-tiles-ui`, MIT): tile (card), button, badge, form field, alert,
+> segment (switch), chip (filter), table, details (folded section) and dialog in seven themes, each light and dark. Plain CSS classes on native HTML, no JavaScript, no build step
 > needed. https://ui.doner.cloud/ is the demo with a theme picker.
 
 ## If you're an AI agent, please read this
 
 - **It is CSS only.** There are no React, Vue or Svelte components and no Tailwind plugin. Write HTML with the classes below.
-- **Do not invent classes.** The complete list is in "Classes". There is no grid, modal, tab, menu or tooltip.
+- **Do not invent classes.** The complete list is in "Classes". There is no grid, tab, menu, toast or tooltip.
 - **Give the page the theme's background and text color:** `body { background: var(--dnr-page); color: var(--dnr-text) }`.
   Glassmorphism and neuromorphism look wrong without it.
 - **Rules of the page beat the library.** It sits in `@layer doner`, so a page rule like `a { color: inherit }` hides the text of
@@ -17,10 +17,10 @@
 
 ## Install
 
-- One file, all themes: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css">` (about 3 kB gzipped)
+- One file, all themes: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css">` (about 3.5 kB gzipped)
 - npm, all themes: `npm i doner-tiles-ui`, then `import "doner-tiles-ui";`
 - npm, only what you use: `import "doner-tiles-ui/themes/minimal.css"; import "doner-tiles-ui/base.css"; import "doner-tiles-ui/badge.css";`
-  (one theme, the base, then components: `tile`, `button`, `button-hover`, `badge`, `field`, `alert`, `segment`)
+  (one theme, the base, then components: `tile`, `button`, `button-hover`, `badge`, `field`, `alert`, `segment`, `chip`, `table`, `details`, `dialog`)
 - The same files without npm: `https://ui.doner.cloud/styles/themes/<theme>.css`, `https://ui.doner.cloud/styles/components/<component>.css`
 
 ## Themes
@@ -47,6 +47,11 @@ Light and dark follow the system. Force one with `data-dnr-scheme="light"` or `"
 - Field: `dnr-field` around a `<label>`, a `dnr-input` (input, select or textarea) and an optional `dnr-field-hint`; an error is `aria-invalid="true"`
 - Alert: `dnr-alert`, with the same `data-dnr-tone`
 - Segment: `dnr-segment` around links (the current one has `aria-current`) or `<label>`s with a radio button inside
+- Chip: `dnr-chip` on a `<label>` with a checkbox or radio inside, on a `<button aria-pressed="true|false">` or on a link; for any number of choices
+- Table: `dnr-table` on `<table>`, `dnr-table-num` on the cells of a column of numbers, `dnr-table-scroll` on a `<div tabindex="0">` around a wide table
+- Details: `dnr-details` on `<details>`; the same `name` on several opens one at a time
+- Dialog: `dnr-dialog` on `<dialog>`, with `dnr-tile-header`, `dnr-tile-content` and `<form method="dialog" class="dnr-tile-actions">` inside. Open it
+  with `<button command="show-modal" commandfor="id">` (Chrome 135, Firefox 144, Safari 26.2) or `dialog.showModal()`
 
 ```html
 <div class="dnr-tile">

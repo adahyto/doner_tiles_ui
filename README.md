@@ -5,7 +5,7 @@
 Lightweight CSS library designed to help you build esthetic tile-based interfaces effortlessly.
 Check out the repo and add your themes to match your project or build tiles CSS excluding some components.
 
-Tiles, buttons, badges, form fields, alerts and switches in seven themes, each with a light and a dark scheme. No JavaScript.
+Tiles, buttons, badges, form fields, alerts, switches, filters, tables, folded sections and dialogs in seven themes, each with a light and a dark scheme. No JavaScript.
 Take one stylesheet with everything, or only the [files of the components you use](#only-what-you-use).
 
 [![The same tile in five of the themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
@@ -62,7 +62,7 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 
 | File | Classes |
 | --- | --- |
-| `base.css` | no classes; shared by `badge`, `alert` and `field` (not needed for `tile`, `button` and `segment`) |
+| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table` and `details` (not needed for `tile`, `button`, `segment` and `dialog`) |
 | `tile.css` | `dnr-tile`, `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions` |
 | `button.css` | `dnr-btn`, `dnr-btn--accent`, `dnr-btn--small` |
 | `button-hover.css` | the [`data-dnr-hover`](#button-hover) values; goes after `button.css` |
@@ -70,6 +70,10 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 | `alert.css` | `dnr-alert` |
 | `field.css` | `dnr-field`, `dnr-field-hint`, `dnr-input` |
 | `segment.css` | `dnr-segment` |
+| `chip.css` | `dnr-chip` |
+| `table.css` | `dnr-table`, `dnr-table-num`, `dnr-table-scroll` |
+| `details.css` | `dnr-details` |
+| `dialog.css` | `dnr-dialog`; its inside is made of the parts of `tile.css` |
 
 A lone theme file styles the whole page. With more of them set `data-dnr-theme` on `<html>`; the order of the theme
 files does not matter then.
@@ -106,6 +110,43 @@ files does not matter then.
   itself (`:user-invalid`) after someone leaves a field that the browser finds invalid.
 - An alert that appears after the page has loaded needs `role="status"`, or `role="alert"` when it is urgent, to be
   read out by screen readers.
+
+## Tables, filters, folded sections, dialogs
+
+```html
+<label class="dnr-chip"><input type="checkbox" checked>Sunny</label>
+<button type="button" class="dnr-chip" aria-pressed="false">Shade</button>
+
+<div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="plants">
+  <table class="dnr-table">
+    <caption id="plants">Plants</caption>
+    <thead><tr><th scope="col">Plant</th><th scope="col" class="dnr-table-num">Water, ml</th></tr></thead>
+    <tbody><tr><th scope="row">Basil</th><td class="dnr-table-num">120</td></tr></tbody>
+  </table>
+</div>
+
+<details class="dnr-details" name="faq">
+  <summary>How often do I water?</summary>
+  <p>When the top of the soil is dry.</p>
+</details>
+
+<button type="button" class="dnr-btn" command="show-modal" commandfor="remove">Remove</button>
+<dialog class="dnr-dialog" id="remove" aria-labelledby="remove-title">
+  <div class="dnr-tile-header"><h2 id="remove-title">Remove basil?</h2></div>
+  <div class="dnr-tile-content"><p>Its notes go away too.</p></div>
+  <form method="dialog" class="dnr-tile-actions">
+    <button class="dnr-btn" value="no">Keep</button>
+    <button class="dnr-btn dnr-btn--accent" value="yes">Remove</button>
+  </form>
+</dialog>
+```
+
+- `dnr-chip` is for any number of choices, `dnr-segment` for one of a few. A chosen chip has a checked input, `aria-pressed="true"`
+  or, on a link, `aria-current`.
+- `dnr-table-scroll` keeps a wide table inside the page on a phone. `tabindex="0"` lets a keyboard scroll it, and the region needs a name.
+- `<details>` with the same `name` close each other.
+- `command="show-modal"` opens a dialog without JavaScript from Chrome 135, Firefox 144 and Safari 26.2. For older browsers add
+  `button.onclick = () => dialog.showModal()`. Esc closes it, and `<form method="dialog">` puts the value of the button in `dialog.returnValue`.
 
 ## Themes and dark mode
 

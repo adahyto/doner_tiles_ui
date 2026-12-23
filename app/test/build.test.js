@@ -226,7 +226,7 @@ test("a small component stays small: 350 B after gzip", () => {
     assert.ok(gzip(css) <= 350, `${component}: ${gzip(css)} B`);
   }
   assert.ok(gzip(files.get("components/button.css")) <= 700, "button without the hover presets");
-  assert.ok(gzip(files.get("doner-tiles.css")) <= 3200, "everything");
+  assert.ok(gzip(files.get("doner-tiles.css")) <= 3600, "everything");
 });
 
 test("the base joins a build by itself, only when a component needs it", () => {

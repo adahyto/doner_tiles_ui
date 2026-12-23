@@ -67,7 +67,7 @@ h1, h2, h3 {
     font-optical-sizing: auto;
 }
 
-p, a, span, button, label, select, input, output, summary {
+p, a, span, button, label, select, input, output, summary, table {
     font-family: "Gothic A1", sans-serif;
 }
 

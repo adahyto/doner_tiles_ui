@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.0
+
+New components, all on native elements and without JavaScript. Nothing that was there has changed.
+
+- `dnr-table`, `dnr-table-num`, `dnr-table-scroll`: a table with quiet lines that scrolls inside its frame on a phone.
+- `dnr-details`: a folded section, for questions and answers.
+- `dnr-chip`: filters and other choices, any number at once; on a label with an input, a button or a link.
+- `dnr-dialog`: a window over the page, filled with the parts of a tile.
+- Demo: all four, and the size of every component.
+
 ## 3.0.0
 
 Breaking, see "Migrating from 2.x" in the README:

@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CSS component library in 7 themes – Doner Tiles UI</title>
-    <meta name="description" content="Tiles, buttons, badges, form fields and alerts in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript." />
+    <meta name="description" content="Tiles, buttons, forms, tables and dialogs in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript." />
     <link rel="canonical" href="https://ui.doner.cloud/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Doner Tiles UI" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://ui.doner.cloud/" />
     <meta property="og:title" content="CSS component library in 7 themes – Doner Tiles UI" />
-    <meta property="og:description" content="Tiles, buttons, badges, form fields and alerts in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript." />
+    <meta property="og:description" content="Tiles, buttons, forms, tables and dialogs in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript." />
     <meta property="og:image" content="https://ui.doner.cloud/app/img/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -38,7 +38,7 @@
       "@id": "https://ui.doner.cloud/#library",
       "name": "Doner Tiles UI",
       "alternateName": "doner-tiles-ui",
-      "description": "Tiles, buttons, badges, form fields and alerts in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript.",
+      "description": "Tiles, buttons, forms, tables and dialogs in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript.",
       "url": "https://ui.doner.cloud/",
       "image": "https://ui.doner.cloud/app/img/og.jpg",
       "codeRepository": "https://github.com/adahyto/doner_tiles_ui",
@@ -126,10 +126,10 @@
           />
           <div class="dnr-tile-header">
             <h2 id="about">A small CSS component library</h2>
-            <h3>Seven themes, light and dark, about 3 kB gzipped</h3>
+            <h3>Seven themes, light and dark, about 3.5 kB gzipped</h3>
           </div>
           <div class="dnr-tile-content">
-            <p>Tiles (cards), buttons, badges, form fields, alerts and switches as plain CSS classes on native HTML. Pick a theme above and everything on this page changes: glassmorphism, neuromorphism (soft UI, also called neumorphism), neobrutalism, material, minimal, poster or pricetag.</p>
+            <p>Tiles (cards), buttons, badges, form fields, alerts, switches, filters, tables, folded sections and dialogs as plain CSS classes on native HTML. Pick a theme above and everything on this page changes: glassmorphism, neuromorphism (soft UI, also called neumorphism), neobrutalism, material, minimal, poster or pricetag.</p>
             <p>Take one file with everything, only the components you use, or build your own set with your colors. MIT license.</p>
           </div>
           <div class="dnr-tile-actions">
@@ -192,6 +192,76 @@ import "doner-tiles-ui/badge.css";</code></pre>
 &lt;div class="dnr-alert" data-dnr-tone="warn"&gt;
   &lt;p&gt;The offer ends tomorrow.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="content">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="content">Tables, filters, questions, dialogs</h2>
+            <h3>Table, chip, details and dialog on native HTML elements</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <div class="samples" role="group" aria-label="Sample filters">
+              <label class="dnr-chip"><input type="checkbox" checked />Sunny</label>
+              <label class="dnr-chip"><input type="checkbox" checked />Shade</label>
+              <label class="dnr-chip"><input type="checkbox" />Safe for cats</label>
+            </div>
+            <div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="sizes">
+              <table class="dnr-table">
+                <caption id="sizes">Every component as a file of its own</caption>
+                <thead>
+                  <tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col" class="dnr-table-num">Gzip,&nbsp;B</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">tile</th><td>Card: picture, header, content, actions</td><td class="dnr-table-num">377</td></tr>
+                  <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">625</td></tr>
+                  <tr><th scope="row">button-hover</th><td>Hover effects of the button</td><td class="dnr-table-num">367</td></tr>
+                  <tr><th scope="row">badge</th><td>Short label with a tone</td><td class="dnr-table-num">182</td></tr>
+                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">395</td></tr>
+                  <tr><th scope="row">alert</th><td>Message with a tone</td><td class="dnr-table-num">168</td></tr>
+                  <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">341</td></tr>
+                  <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">358</td></tr>
+                  <tr><th scope="row">table</th><td>Table that scrolls on a phone</td><td class="dnr-table-num">276</td></tr>
+                  <tr><th scope="row">details</th><td>Folded section, FAQ</td><td class="dnr-table-num">346</td></tr>
+                  <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">241</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <details class="dnr-details" name="faq">
+                <summary>Does any component need JavaScript?</summary>
+                <p>No. Chips are checkboxes, questions are <code>&lt;details&gt;</code>, and a button with <code>command="show-modal"</code> opens the dialog. Browsers older than Chrome 135, Firefox 144 or Safari 26.2 need one line, <code>dialog.showModal()</code>.</p>
+              </details>
+              <details class="dnr-details" name="faq">
+                <summary>Which browsers does it support?</summary>
+                <p>Chrome 123, Safari 17.5, Firefox 120 (spring 2024) and newer, because the colors use <code>light-dark()</code>. For older ones there is version 2.6.</p>
+              </details>
+              <details class="dnr-details" name="faq">
+                <summary>Can I use my own colors?</summary>
+                <p>Yes. Set <code>--dnr-accent</code> and the other variables on <code>:root</code>, both schemes in one line.</p>
+              </details>
+            </div>
+            <div class="samples">
+              <button type="button" class="dnr-btn" command="show-modal" commandfor="sampleDialog">Open a dialog</button>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;label class="dnr-chip"&gt;&lt;input type="checkbox"&gt;Sunny&lt;/label&gt;
+
+&lt;div class="dnr-table-scroll" tabindex="0"&gt;
+  &lt;table class="dnr-table"&gt;…&lt;/table&gt;
+&lt;/div&gt;
+
+&lt;details class="dnr-details" name="faq"&gt;
+  &lt;summary&gt;A question&lt;/summary&gt;
+  &lt;p&gt;An answer&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;button class="dnr-btn" command="show-modal"
+  commandfor="ask"&gt;Remove&lt;/button&gt;
+&lt;dialog class="dnr-dialog" id="ask"&gt;…&lt;/dialog&gt;</code></pre>
             </div>
           </div>
         </div>
@@ -308,6 +378,16 @@ npm run start</code></pre>
       </div>
     </div>
     </main>
+
+    <dialog class="dnr-dialog" id="sampleDialog" aria-labelledby="sampleDialogTitle">
+      <div class="dnr-tile-header"><h2 id="sampleDialogTitle">A dialog</h2></div>
+      <div class="dnr-tile-content">
+        <p>The page behind waits. Esc and the button below close it, and focus goes back to where it was.</p>
+      </div>
+      <form method="dialog" class="dnr-tile-actions">
+        <button class="dnr-btn dnr-btn--accent">Close</button>
+      </form>
+    </dialog>
 
     <footer class="footer">
       <a href="https://doner.cloud/">doner.cloud</a>
