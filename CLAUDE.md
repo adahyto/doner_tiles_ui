@@ -45,3 +45,6 @@ not committed.
   to a fixture of their own or to `visual/controls.html`.
 - The demo (ui.doner.cloud) is updated with every change of the library: new themes and components appear there in the same PR.
   Pictures of the demo are in `app/img/` (deployed, not in the npm package).
+- `robots.txt`, `sitemap.xml`, `llms.txt` and the head of `index.html` are the demo's SEO; `app/test/demo.test.js` checks them. A new theme
+  or class also goes to `llms.txt`, and `app/img/og.jpg` is rendered again with `visual/og.js`. `lastmod` changes with `index.html`.
+- JSON-LD in `index.html` is a data block, so the CSP allows it; a script that runs has to be a file.

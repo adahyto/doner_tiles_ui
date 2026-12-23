@@ -1,0 +1,65 @@
+# Doner Tiles UI
+
+> A small CSS component library (npm `doner-tiles-ui`, MIT): tile (card), button, badge, form field, alert and
+> segment (switch) in seven themes, each light and dark. Plain CSS classes on native HTML, no JavaScript, no build step
+> needed. https://ui.doner.cloud/ is the demo with a theme picker.
+
+## If you're an AI agent, please read this
+
+- **It is CSS only.** There are no React, Vue or Svelte components and no Tailwind plugin. Write HTML with the classes below.
+- **Do not invent classes.** The complete list is in "Classes". There is no grid, modal, tab, menu or tooltip.
+- **Give the page the theme's background and text color:** `body { background: var(--dnr-page); color: var(--dnr-text) }`.
+  Glassmorphism and neuromorphism look wrong without it.
+- **Rules of the page beat the library.** It sits in `@layer doner`, so a page rule like `a { color: inherit }` hides the text of
+  a link button. Put such resets in an earlier layer: `@layer reset, doner; @layer reset { a { color: inherit } }`.
+- **Browsers:** 3.x needs `light-dark()`: Chrome 123, Safari 17.5, Firefox 120. For older ones use version 2.6.
+- **The hosted file is always the latest version.** For a site that must not change by itself use npm with a fixed version.
+
+## Install
+
+- One file, all themes: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css">` (about 3 kB gzipped)
+- npm, all themes: `npm i doner-tiles-ui`, then `import "doner-tiles-ui";`
+- npm, only what you use: `import "doner-tiles-ui/themes/minimal.css"; import "doner-tiles-ui/base.css"; import "doner-tiles-ui/badge.css";`
+  (one theme, the base, then components: `tile`, `button`, `button-hover`, `badge`, `field`, `alert`, `segment`)
+- The same files without npm: `https://ui.doner.cloud/styles/themes/<theme>.css`, `https://ui.doner.cloud/styles/components/<component>.css`
+
+## Themes
+
+Set `data-dnr-theme="<theme>"` on `<html>` or on any element. Without it the first theme of the file applies (glassmorphism).
+
+- `glassmorphism`: frosted translucent tiles on a colorful gradient
+- `neuromorphism`: soft extruded surfaces, also called neumorphism or soft UI
+- `neobrutalism`: thick borders and hard shadows
+- `material`: flat surfaces with small shadows
+- `minimal`: thin borders, no shadows
+- `poster`: paper and ink, thick lines, square corners
+- `pricetag`: white tiles on a grey-green page, a petrol accent
+
+Light and dark follow the system. Force one with `data-dnr-scheme="light"` or `"dark"` on any element, or with the CSS property
+`color-scheme`. Own colors: `:root { --dnr-accent: light-dark(#a83a1c, #f08a63); --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b) }`.
+
+## Classes
+
+- Tile: `dnr-tile`, inside it `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions`. The tile takes its width from
+  the layout (a grid cell or a block), not from its content.
+- Button: `dnr-btn`, with `dnr-btn--accent`, `dnr-btn--small`; works on `<button>` and `<a>`
+- Badge: `dnr-badge`, with `data-dnr-tone="accent|ok|warn|danger"`
+- Field: `dnr-field` around a `<label>`, a `dnr-input` (input, select or textarea) and an optional `dnr-field-hint`; an error is `aria-invalid="true"`
+- Alert: `dnr-alert`, with the same `data-dnr-tone`
+- Segment: `dnr-segment` around links (the current one has `aria-current`) or `<label>`s with a radio button inside
+
+```html
+<div class="dnr-tile">
+  <div class="dnr-tile-header"><h2>Green windowsill</h2></div>
+  <div class="dnr-tile-content"><p>Six pots. <span class="dnr-badge" data-dnr-tone="ok">watered</span></p></div>
+  <div class="dnr-tile-actions"><a class="dnr-btn dnr-btn--accent" href="/plants">Open</a></div>
+</div>
+```
+
+## Links
+
+- [Demo](https://ui.doner.cloud/): every component in every theme, with colors to try and code to copy
+- [README](https://github.com/adahyto/doner_tiles_ui#readme): all variables, hover effects, own themes, migration from older versions
+- [Changelog](https://github.com/adahyto/doner_tiles_ui/blob/main/CHANGELOG.md)
+- [npm](https://www.npmjs.com/package/doner-tiles-ui)
+- [doner.cloud](https://doner.cloud/en/): a site built with it, by the same author

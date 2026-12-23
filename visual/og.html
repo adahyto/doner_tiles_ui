@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- The link preview image: the name and one real tile in each theme. Rendered to app/img/og.jpg by og.js. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>doner-tiles-ui link preview</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      @font-face { font-family: Roboto; font-weight: 100 900; src: url("../app/fonts/roboto-latin.woff2"); }
+      * { box-sizing: border-box; }
+      body { display: grid; grid-template-columns: repeat(4, 300px); grid-template-rows: repeat(2, 315px); width: 1200px; margin: 0; font-family: Roboto, sans-serif; }
+      .name { display: flex; flex-direction: column; justify-content: center; padding: 28px; color: #f1ece2; background: #1c1f2b; }
+      h1 { margin: 0 0 14px; font-size: 50px; line-height: 1; letter-spacing: -.02em; }
+      .name p { margin: 0; font-size: 25px; line-height: 1.25; }
+      .cell { display: grid; align-content: center; padding: 26px; background: var(--dnr-page); }
+      .dnr-tile { --dnr-space: 22px; padding: 22px; }
+      .dnr-tile h2 { margin: 0 0 12px; font-size: 26px; line-height: 1.1; }
+      .dnr-badge { align-self: start; margin-bottom: 20px; font-size: 18px; }
+      .dnr-btn { padding: 13px; font-size: 20px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="name"><h1>Doner Tiles UI</h1><p>CSS components in&nbsp;7&nbsp;themes. No&nbsp;JavaScript.</p></div>
+  </body>
+</html>

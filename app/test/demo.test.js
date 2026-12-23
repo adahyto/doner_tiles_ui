@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// what search engines, link previews and AI assistants read of the demo, https://ui.doner.cloud
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
+const URL_ = "https://ui.doner.cloud/";
+const html = read("index.html");
+const llms = read("llms.txt");
+const meta = (name) => html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1];
+const names = (dir) => fs.readdirSync(path.join(ROOT, dir)).map((file) => file.replace(/\.css$/, ""));
+
+test("title, description and addresses of the demo", () => {
+  const title = html.match(/<title>([^<]*)<\/title>/)[1];
+  assert.ok(title.length <= 60, `title has ${title.length} characters`);
+  assert.ok(meta("description").length <= 160, `description has ${meta("description").length} characters`);
+  assert.equal(meta("og:title"), title);
+  assert.equal(meta("og:description"), meta("description"));
+  assert.equal(meta("og:url"), URL_);
+  assert.ok(html.includes(`<link rel="canonical" href="${URL_}" />`));
+});
+
+test("headings go one level at a time and every image has a text", () => {
+  const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((match) => Number(match[1]));
+  assert.equal(levels.filter((level) => level === 1).length, 1);
+  levels.reduce((previous, level) => (assert.ok(level <= previous + 1, `h${previous} → h${level}`), level), 0);
+  for (const [img] of html.matchAll(/<img[^>]*?>/gs)) {
+    if (!img.includes('src=""')) assert.match(img, /alt="[^"]+"/);
+  }
+});
+
+test("the link preview image is there, 1200×630", () => {
+  assert.ok(meta("og:image").startsWith(URL_));
+  const jpg = fs.readFileSync(path.join(ROOT, meta("og:image").slice(URL_.length)));
+  let at = 2;
+  // the size is in the first SOF segment (C0–C3)
+  while (jpg[at + 1] < 0xc0 || jpg[at + 1] > 0xc3) at += 2 + jpg.readUInt16BE(at + 2);
+  assert.deepEqual([jpg.readUInt16BE(at + 7), jpg.readUInt16BE(at + 5)], [1200, 630]);
+  assert.deepEqual([meta("og:image:width"), meta("og:image:height")], ["1200", "630"]);
+  assert.ok(jpg.length < 300_000, `${jpg.length} B`);
+});
+
+test("structured data is valid JSON about this page", () => {
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const library = data["@graph"].find((item) => item["@type"] === "SoftwareSourceCode");
+  assert.equal(library.url, URL_);
+  assert.equal(library.description, meta("description"));
+  assert.equal(library.alternateName, JSON.parse(read("package.json")).name);
+});
+
+test("robots.txt leads to the sitemap, the sitemap to the page", () => {
+  assert.match(read("robots.txt"), /^Sitemap: https:\/\/ui\.doner\.cloud\/sitemap\.xml$/m);
+  const sitemap = read("sitemap.xml");
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]), [URL_]);
+  assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+});
+
+test("llms.txt and the theme picker know every theme, llms.txt every component and class", () => {
+  for (const theme of names("styles/themes")) {
+    assert.ok(llms.includes(`- \`${theme}\`:`), `llms.txt misses the theme ${theme}`);
+    assert.ok(html.includes(`<option value="${theme}">`), `the demo misses the theme ${theme}`);
+  }
+  for (const component of names("styles/components")) assert.ok(llms.includes(component), `llms.txt misses ${component}`);
+  const classes = new Set(read("styles/doner-tiles.css").match(/(?<=\.)dnr-[\w-]+/g));
+  for (const name of classes) assert.ok(llms.includes(`\`${name}\``), `llms.txt misses the class ${name}`);
+  for (const [name] of llms.matchAll(/\bdnr-[a-z-]+(?<!-)(?=[`" ])/g)) {
+    assert.ok(classes.has(name) || /^dnr-(theme|scheme|tone)$/.test(name), `llms.txt has an unknown class ${name}`);
+  }
+});
