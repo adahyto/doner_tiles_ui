@@ -116,7 +116,7 @@ files does not matter then.
 | `material` | flat cards with soft elevation |
 | `glassmorphism` | frosted translucent tiles over a gradient page |
 | `minimal` | hairline borders, no shadows |
-| `poster` | flat paper and ink, thick lines, square corners ([doner.cloud](https://doner.cloud) is where it comes from) |
+| `poster` | flat paper and ink, thick lines, square corners (the look of [doner.cloud](https://doner.cloud) until December 2026) |
 | `pricetag` | a shop shelf label: white tiles on a grey-green shelf, petrol accent ([urlhub.cloud](https://urlhub.cloud) uses it) |
 
 The first theme of a build applies to the whole page. Any other theme in the file can be set on `<html>` or on any element:
@@ -159,6 +159,7 @@ Set the variables on the same element as the theme, both schemes at once:
 }
 ```
 
+[doner.cloud](https://doner.cloud) is `neuromorphism` in its own colors; the demo shows the seven variables it sets.
 `neuromorphism` is one color with a darker and a lighter shadow, so change them together: `--dnr-page` and
 `--dnr-surface` (the same color), `--dnr-shade`, `--dnr-glint`.
 

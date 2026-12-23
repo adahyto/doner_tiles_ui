@@ -155,7 +155,8 @@ import "doner-tiles-ui/badge.css";</code></pre>
         </div>
       </section>
       </div>
-      <section class="grid__element" aria-labelledby="quick-start">
+      <div class="grid__element grid__column">
+      <section aria-labelledby="quick-start">
         <div class="dnr-tile">
           <div class="dnr-tile-header">
             <h2 id="quick-start">Quick start</h2>
@@ -228,6 +229,41 @@ npm run start</code></pre>
           </div>
         </div>
       </section>
+      <section aria-labelledby="in-use">
+        <div class="dnr-tile">
+          <img
+            class="dnr-tile-img"
+            src="app/img/doner-cloud.webp"
+            width="1024"
+            height="640"
+            loading="lazy"
+            alt="The home page of doner.cloud: a cream page, raised switches at the top and two client posters with soft shadows"
+          />
+          <div class="dnr-tile-header">
+            <h2 id="in-use">In use: doner.cloud</h2>
+            <h3>The neuromorphism theme in the brand's own colors</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <p>Buttons, badges, the language switch and the privacy page come from the library. The colors are seven variables, both schemes at once, and the light/dark switch works without JavaScript.</p>
+            <div class="code">
+              <div class="code__bar"><span>CSS</span></div>
+              <pre><code>:root {
+  --dnr-page: light-dark(#f3efe6, #1f1c24);
+  --dnr-surface: light-dark(#f3efe6, #292530);
+  --dnr-text: light-dark(#1c1f2b, #f1ece2);
+  --dnr-accent: light-dark(#a83a1c, #f08a63);
+  --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b);
+  --dnr-shade: light-dark(#c8c0af, #0b0a0d);
+  --dnr-glint: light-dark(#ffffff, #3b3545);
+}</code></pre>
+            </div>
+          </div>
+          <div class="dnr-tile-actions">
+            <a class="dnr-btn dnr-btn--accent" href="https://doner.cloud/en/">Open doner.cloud</a>
+          </div>
+        </div>
+      </section>
+      </div>
     </div>
     </main>
 
