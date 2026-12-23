@@ -78,12 +78,18 @@
           </select>
         </div>
         <div class="config-box__element">
-          <span class="config-box__label" id="schemeLabel">Scheme</span>
-          <div class="dnr-segment" role="radiogroup" aria-labelledby="schemeLabel" id="schemeChange">
-            <label><input type="radio" name="scheme" value="" checked />auto</label>
-            <label><input type="radio" name="scheme" value="light" />light</label>
-            <label><input type="radio" name="scheme" value="dark" />dark</label>
-          </div>
+          <label for="colorChange">Accent</label>
+          <span class="config-box__color">
+            <input type="color" id="colorChange" value="#122446" />
+            <output for="colorChange">#122446</output>
+          </span>
+        </div>
+        <div class="config-box__element">
+          <label for="colorContrastChange">Accent text</label>
+          <span class="config-box__color">
+            <input type="color" id="colorContrastChange" value="#ffffff" />
+            <output for="colorContrastChange">#ffffff</output>
+          </span>
         </div>
         <div class="config-box__element">
           <label for="hoverChange">Hover</label>
@@ -97,19 +103,13 @@
             <option value="none">none</option>
           </select>
         </div>
-        <div class="config-box__element">
-          <label for="colorChange">Accent</label>
-          <span class="config-box__color">
-            <input type="color" id="colorChange" value="#122446" />
-            <output for="colorChange">#122446</output>
-          </span>
-        </div>
-        <div class="config-box__element">
-          <label for="colorContrastChange">Accent text</label>
-          <span class="config-box__color">
-            <input type="color" id="colorContrastChange" value="#ffffff" />
-            <output for="colorContrastChange">#ffffff</output>
-          </span>
+        <div class="config-box__element config-box__element--wide">
+          <span class="config-box__label" id="schemeLabel">Scheme</span>
+          <div class="dnr-segment" role="radiogroup" aria-labelledby="schemeLabel" id="schemeChange">
+            <label><input type="radio" name="scheme" value="" checked />auto</label>
+            <label><input type="radio" name="scheme" value="light" />light</label>
+            <label><input type="radio" name="scheme" value="dark" />dark</label>
+          </div>
         </div>
       </div>
     </header>

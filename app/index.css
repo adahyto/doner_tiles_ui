@@ -171,7 +171,6 @@ code {
 .nav h1 {
     font-size: clamp(1.4rem, 4vw, 2rem);
     line-height: 1.15;
-    white-space: nowrap;
 }
 
 .brand__tagline {
@@ -331,12 +330,18 @@ code {
 @media (max-width: 600px) {
     .config-box {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
+    }
+
+    /* a row of its own: the three choices need the room when the reader makes the text bigger */
+    .config-box__element--wide {
+        grid-column: 1 / -1;
     }
 
     .config-box select {
         width: 100%;
+        min-width: 0;
     }
 
     .config-box .dnr-segment > * {
