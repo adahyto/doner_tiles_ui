@@ -1,0 +1,38 @@
+/* What the small components share, worked out from the theme's own colors, so a theme never has to know them.
+   :where() = no specificity: a theme can set any of these itself, whatever the order of the files. */
+:where(:root, [data-dnr-theme]) {
+    /* quiet text and hairlines */
+    --dnr-muted: color-mix(in srgb, var(--dnr-text) 75%, transparent);
+    --dnr-line: color-mix(in srgb, var(--dnr-text) 18%, transparent);
+    /* the "well": what you type into; Canvas is white or near-black from the theme's color-scheme, so the text
+       stays readable on a translucent tile too */
+    --dnr-well: color-mix(in srgb, var(--dnr-text) 5%, Canvas);
+    --dnr-well-border: 1px solid color-mix(in srgb, var(--dnr-text) 55%, transparent);
+    --dnr-well-shadow: none;
+    /* states; light-dark() follows the color-scheme too */
+    --dnr-ok: light-dark(#28712e, #6fd99a);
+    --dnr-warn: light-dark(#8a5200, #f2c26b);
+    --dnr-danger: light-dark(#b42335, #ff8a8a);
+    --dnr-tone: var(--dnr-text);
+}
+
+[data-dnr-tone="accent"] {
+    --dnr-tone: var(--dnr-accent);
+}
+
+[data-dnr-tone="ok"] {
+    --dnr-tone: var(--dnr-ok);
+}
+
+[data-dnr-tone="warn"] {
+    --dnr-tone: var(--dnr-warn);
+}
+
+[data-dnr-tone="danger"] {
+    --dnr-tone: var(--dnr-danger);
+}
+
+/* the tone's pale background, opaque for the same reason as the well */
+:where(:root, [data-dnr-theme], [data-dnr-tone]) {
+    --dnr-tint: color-mix(in srgb, var(--dnr-tone) 12%, Canvas);
+}

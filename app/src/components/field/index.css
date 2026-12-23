@@ -1,0 +1,19 @@
+.dnr-field {
+    display: grid;
+    gap: .35em;
+}
+
+.dnr-field-hint {
+    justify-self: start;
+    font-size: .8125rem;
+    line-height: 1.4;
+    color: var(--dnr-muted);
+}
+
+/* a message with a tone, e.g. an error */
+.dnr-field-hint[data-dnr-tone] {
+    padding: .1em .5em;
+    color: var(--dnr-tone);
+    background-color: var(--dnr-tint);
+    border-radius: min(var(--dnr-btn-radius), .5em);
+}

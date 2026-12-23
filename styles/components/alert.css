@@ -1,0 +1,1 @@
+@layer doner{.dnr-alert{padding:.8em 1em;line-height:1.5;color:var(--dnr-text);background-color:var(--dnr-tint);border-inline-start:4px solid var(--dnr-tone);border-radius:min(var(--dnr-radius),14px);}.dnr-alert > *{margin:0;}}

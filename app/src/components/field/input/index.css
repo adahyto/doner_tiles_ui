@@ -1,0 +1,33 @@
+/* <input>, <select> and <textarea> */
+.dnr-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .65em .9em;
+    font: inherit;
+    /* under 16px iOS zooms the page in when the field gets the focus */
+    font-size: max(1em, 16px);
+    color: var(--dnr-text);
+    background-color: var(--dnr-well);
+    border: var(--dnr-well-border);
+    border-radius: min(var(--dnr-btn-radius), 1.4em);
+    box-shadow: var(--dnr-well-shadow);
+}
+
+.dnr-input::placeholder {
+    color: var(--dnr-muted);
+    opacity: 1;
+}
+
+.dnr-input:focus-visible {
+    outline: var(--dnr-focus-ring);
+    outline-offset: 1px;
+}
+
+/* :is() forgives a browser that does not know :user-invalid */
+.dnr-input:is([aria-invalid="true"], :user-invalid) {
+    border-color: var(--dnr-danger);
+}
+
+.dnr-input:disabled {
+    opacity: .5;
+}

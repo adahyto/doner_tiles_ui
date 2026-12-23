@@ -295,6 +295,22 @@ code {
     min-width: 0;
 }
 
+.grid__column {
+    display: grid;
+    gap: var(--demo-gutter);
+}
+
+.grid__column > * {
+    min-width: 0;
+}
+
+.samples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
 @media (min-width: 856px) {
     .grid {
         grid-template-columns: 1fr 1fr;

@@ -1,30 +1,42 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "fs";
+import { createRequire } from "module";
 import os from "os";
 import path from "path";
+import zlib from "zlib";
 import { fileURLToPath } from "url";
 import Doner, {
   DonerError,
   contrastRatio,
+  listBaseVariables,
   listComponents,
   listHoverPresets,
   listThemes,
   minifyCss,
   parseDeclarations,
 } from "../doner.js";
-import { stylesBuilds } from "../build-styles.js";
+import { stylesFiles } from "../build-styles.js";
 
 const APP_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STYLES_DIR = path.join(APP_DIR, "..", "styles");
 const baseConfig = JSON.parse(fs.readFileSync(path.join(APP_DIR, "config.json"), "utf8"));
 
-for (const [name, config] of stylesBuilds()) {
+const files = new Map(stylesFiles());
+
+for (const [name, css] of files) {
   test(`styles/${name} is up to date`, () => {
-    const committed = fs.readFileSync(path.join(STYLES_DIR, name), "utf8");
-    assert.equal(committed, new Doner({ config }).build(), "run npm run build:styles");
+    assert.equal(fs.readFileSync(path.join(STYLES_DIR, name), "utf8"), css, "run npm run build:styles");
   });
 }
+
+test("styles/ has no files left from removed components or themes", () => {
+  const found = fs
+    .readdirSync(STYLES_DIR, { recursive: true })
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => file.split(path.sep).join("/"));
+  assert.deepEqual(found.sort(), [...files.keys()].sort());
+});
 
 test("every theme defines every variable the components use, in both schemes", () => {
   const used = new Set();
@@ -35,6 +47,8 @@ test("every theme defines every variable the components use, in both schemes", (
   }
   // the button's own hover variables are set by the component, not by the themes
   for (const name of used) if (/^--dnr-btn-(hover-|fill-color$)/.test(name)) used.delete(name);
+  // the base works these out from the theme
+  for (const name of listBaseVariables()) used.delete(name);
   for (const theme of listThemes()) {
     const source = fs.readFileSync(path.join(APP_DIR, "src/themes", `${theme}.css`), "utf8");
     const light = parseDeclarations(source.match(/\[data-dnr-scheme="light"\]\s*{([^}]*)}/)[1]);
@@ -44,10 +58,14 @@ test("every theme defines every variable the components use, in both schemes", (
   }
 });
 
+// the base sets its variables again on every [data-dnr-theme], so a theme that changes one does not leak it either
 test("every theme declares the same variables, so none leaks in from the default theme on :root", () => {
+  const optional = listBaseVariables();
   const names = (theme) => {
     const source = fs.readFileSync(path.join(APP_DIR, "src/themes", `${theme}.css`), "utf8");
-    return [...parseDeclarations(source.match(/\[data-dnr-scheme="light"\]\s*{([^}]*)}/)[1]).keys()].sort();
+    return [...parseDeclarations(source.match(/\[data-dnr-scheme="light"\]\s*{([^}]*)}/)[1]).keys()]
+      .filter((name) => !optional.includes(name))
+      .sort();
   };
   const [first, ...rest] = listThemes();
   for (const theme of rest) assert.deepEqual(names(theme), names(first), `${theme} vs ${first}`);
@@ -169,4 +187,48 @@ test("config hover must be a known preset and needs the button", () => {
   assert.throws(() => new Doner({ config: { ...baseConfig, hover: "wobble" } }), /"hover" must be one of shadow, lift/);
   assert.throws(() => new Doner({ config: { ...baseConfig, hover: 1 } }), DonerError);
   assert.throws(() => new Doner({ config: { ...baseConfig, components: ["tile"], hover: "lift" } }), /needs the "button"/);
+});
+
+const gzip = (css) => zlib.gzipSync(css, { level: 9 }).length;
+
+test("a small component stays small: 350 B after gzip", () => {
+  // the button is older than the limit
+  for (const component of listComponents().filter((c) => c !== "button")) {
+    const css = minifyCss(fs.readFileSync(path.join(APP_DIR, "src/components", component, "index.css"), "utf8"));
+    assert.ok(gzip(css) <= 350, `${component}: ${gzip(css)} B`);
+  }
+  assert.ok(gzip(files.get("components/button.css")) <= 700, "button without the hover presets");
+  assert.ok(gzip(files.get("doner-tiles.css")) <= 3200, "everything");
+});
+
+test("the base joins a build by itself, only when a component needs it", () => {
+  const build = (components) => new Doner({ config: { ...baseConfig, components } }).build();
+  const base = "--dnr-tint:";
+  assert.ok(!build(["tile", "button", "button/accent"]).includes(base));
+  assert.ok(build(["button", "badge"]).includes(base));
+  assert.ok(build(["base", "button"]).includes(base));
+  assert.equal(build(["badge", "base"]), build(["badge"]));
+  assert.ok(build(["badge"]).indexOf(base) < build(["badge"]).indexOf(".dnr-badge"));
+});
+
+test("single files: the button without presets, the presets alone, a theme alone", () => {
+  const button = files.get("components/button.css");
+  assert.doesNotMatch(button, /data-dnr-hover/);
+  assert.match(button, /\.dnr-btn:hover\{/);
+  assert.match(button, /\.dnr-btn--accent\{/);
+  const presets = files.get("components/button-hover.css");
+  for (const hover of listHoverPresets()) assert.ok(presets.includes(`.dnr-btn[data-dnr-hover="${hover}"]{`), hover);
+  assert.doesNotMatch(presets, /\.dnr-btn:/);
+  for (const theme of listThemes()) assert.doesNotMatch(files.get(`themes/${theme}.css`), /\.dnr-/);
+});
+
+test("package exports lead to every single file", () => {
+  // a package may import itself by its name, so this is what a bundler gets
+  const require = createRequire(path.join(APP_DIR, "..", "index.js"));
+  const resolved = (name) => path.relative(STYLES_DIR, require.resolve(name)).split(path.sep).join("/");
+  assert.equal(resolved("doner-tiles-ui"), "doner-tiles.css");
+  assert.equal(resolved("doner-tiles-ui/styles/material-doner-tiles.css"), "material-doner-tiles.css");
+  for (const file of files.keys()) {
+    if (file.includes("/")) assert.equal(resolved(`doner-tiles-ui/${file.replace("components/", "")}`), file);
+  }
 });
