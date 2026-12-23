@@ -43,3 +43,5 @@ not committed.
 - The demo has a strict CSP: no inline scripts or `style` attributes, no requests to other sites.
 - Screenshots of the old fixture (`visual/fixture.html`) must not change when a component is added; new components go
   to a fixture of their own or to `visual/controls.html`.
+- The demo (ui.doner.cloud) is updated with every change of the library: new themes and components appear there in the same PR.
+  Pictures of the demo are in `app/img/` (deployed, not in the npm package).
