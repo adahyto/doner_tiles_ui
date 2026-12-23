@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Page for the visual tests of the controls added after 2.6: only styles/doner-tiles.css, no web fonts or remote images. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doner-tiles-ui controls fixture</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 32px; font-family: "DejaVu Sans", sans-serif; color: var(--dnr-text); background: var(--dnr-page); }
+      .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <div class="dnr-tile" id="controls">
+      <div class="row">
+        <nav class="dnr-segment" aria-label="Language">
+          <a href="#en" aria-current="page">EN</a>
+          <a href="#pl">PL</a>
+        </nav>
+        <div class="dnr-segment" role="radiogroup" aria-label="View">
+          <label><input type="radio" name="view" id="list" checked />List</label>
+          <label><input type="radio" name="view" id="map" />Map</label>
+          <label><input type="radio" name="view" id="plan" />Plan</label>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

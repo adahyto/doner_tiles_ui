@@ -193,7 +193,8 @@ code {
     gap: 4px;
 }
 
-.config-box__element label {
+.config-box__element > label,
+.config-box__label {
     font-size: 13px;
     font-weight: 600;
 }
@@ -236,6 +237,15 @@ code {
 .config-box__color:focus-within {
     outline: var(--dnr-focus-ring);
     outline-offset: 2px;
+}
+
+.config-box .dnr-segment {
+    align-self: start;
+}
+
+.config-box .dnr-segment > * {
+    font-size: 15px;
+    line-height: 36px;
 }
 
 .config-box__color {
@@ -327,6 +337,11 @@ code {
 
     .config-box select {
         width: 100%;
+    }
+
+    .config-box .dnr-segment > * {
+        padding: 0 .4em;
+        font-size: 14px;
     }
 }
 

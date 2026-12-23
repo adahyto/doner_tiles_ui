@@ -1,11 +1,10 @@
 /* Hard borders and offset shadows in the accent color. */
-[data-dnr-scheme="light"] {
-    color-scheme: light;
-    --dnr-page: #ffffff;
-    --dnr-surface: #ffffff;
-    --dnr-text: #111111;
-    --dnr-accent: #122446;
-    --dnr-accent-contrast: #ffffff;
+[data-dnr-theme="neobrutalism"] {
+    --dnr-page: light-dark(#ffffff, #121212);
+    --dnr-surface: light-dark(#ffffff, #1a1a1a);
+    --dnr-text: light-dark(#111111, #f5f5f5);
+    --dnr-accent: light-dark(#122446, #ffd23f);
+    --dnr-accent-contrast: light-dark(#ffffff, #111111);
     --dnr-focus-ring: 3px solid var(--dnr-accent);
     --dnr-space: clamp(20px, 5vw, 40px);
     --dnr-radius: 0px;
@@ -22,13 +21,4 @@
     --dnr-btn-filter-hover: none;
     --dnr-btn-accent-border: 2px solid var(--dnr-accent);
     --dnr-btn-accent-shadow-hover: 5px 5px 5px var(--dnr-accent);
-}
-
-[data-dnr-scheme="dark"] {
-    color-scheme: dark;
-    --dnr-page: #121212;
-    --dnr-surface: #1a1a1a;
-    --dnr-text: #f5f5f5;
-    --dnr-accent: #ffd23f;
-    --dnr-accent-contrast: #111111;
 }

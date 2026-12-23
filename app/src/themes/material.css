@@ -1,37 +1,35 @@
 /* Flat cards with soft elevation shadows. */
-[data-dnr-scheme="light"] {
-    color-scheme: light;
-    --dnr-page: #f5f5f5;
-    --dnr-surface: #ffffff;
-    --dnr-text: #1f1f1f;
-    --dnr-accent: #122446;
-    --dnr-accent-contrast: #ffffff;
+[data-dnr-theme="material"] {
+    --dnr-page: light-dark(#f5f5f5, #121212);
+    --dnr-surface: light-dark(#ffffff, #1e1e1e);
+    --dnr-text: light-dark(#1f1f1f, #e3e3e3);
+    --dnr-accent: light-dark(#122446, #a8c7fa);
+    --dnr-accent-contrast: light-dark(#ffffff, #062e6f);
     --dnr-focus-ring: 3px solid var(--dnr-accent);
     --dnr-space: clamp(20px, 5vw, 40px);
     --dnr-radius: 4px;
     --dnr-img-radius: 4px;
     --dnr-tile-backdrop: none;
     --dnr-tile-border: none;
-    --dnr-tile-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .24);
+    --dnr-tile-shadow:
+        0 1px 2px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)),
+        0 1px 2px light-dark(rgba(0, 0, 0, .12), transparent),
+        0 1px 3px light-dark(transparent, rgba(0, 0, 0, .6));
     --dnr-btn-bg: transparent;
     --dnr-btn-border: none;
     --dnr-btn-radius: 4px;
-    --dnr-btn-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .24);
-    --dnr-btn-shadow-hover: 0 4px 6px rgba(0, 0, 0, .12), 0 4px 6px rgba(0, 0, 0, .24);
+    --dnr-btn-shadow:
+        0 1px 2px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)),
+        0 1px 2px light-dark(rgba(0, 0, 0, .12), transparent),
+        0 1px 3px light-dark(transparent, rgba(0, 0, 0, .6));
+    --dnr-btn-shadow-hover:
+        0 4px 6px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)),
+        0 4px 6px light-dark(rgba(0, 0, 0, .12), transparent),
+        0 4px 8px light-dark(transparent, rgba(0, 0, 0, .6));
     --dnr-btn-filter-hover: brightness(1.05);
     --dnr-btn-accent-border: none;
-    --dnr-btn-accent-shadow-hover: 0 4px 6px rgba(0, 0, 0, .12), 0 4px 6px rgba(0, 0, 0, .24);
-}
-
-[data-dnr-scheme="dark"] {
-    color-scheme: dark;
-    --dnr-page: #121212;
-    --dnr-surface: #1e1e1e;
-    --dnr-text: #e3e3e3;
-    --dnr-accent: #a8c7fa;
-    --dnr-accent-contrast: #062e6f;
-    --dnr-tile-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 1px 2px rgba(0, 0, 0, .8);
-    --dnr-btn-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 1px 2px rgba(0, 0, 0, .8);
-    --dnr-btn-shadow-hover: 0 4px 8px rgba(0, 0, 0, .6), 0 4px 6px rgba(0, 0, 0, .8);
-    --dnr-btn-accent-shadow-hover: 0 4px 8px rgba(0, 0, 0, .6), 0 4px 6px rgba(0, 0, 0, .8);
+    --dnr-btn-accent-shadow-hover:
+        0 4px 6px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)),
+        0 4px 6px light-dark(rgba(0, 0, 0, .12), transparent),
+        0 4px 8px light-dark(transparent, rgba(0, 0, 0, .6));
 }

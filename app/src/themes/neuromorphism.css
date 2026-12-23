@@ -1,40 +1,28 @@
 /* Soft extruded surfaces; the page background should be var(--dnr-page), equal to the tile surface. */
-[data-dnr-scheme="light"] {
-    color-scheme: light;
-    --dnr-page: #e6e8ee;
-    --dnr-surface: #e6e8ee;
-    --dnr-text: #1f2430;
-    --dnr-accent: #122446;
-    --dnr-accent-contrast: #ffffff;
+[data-dnr-theme="neuromorphism"] {
+    --dnr-page: light-dark(#e6e8ee, #2a2d34);
+    --dnr-surface: light-dark(#e6e8ee, #2a2d34);
+    /* the two shadows of every raised or sunken surface: a darker and a lighter shade of --dnr-surface */
+    --dnr-shade: light-dark(#b8bcc6, #1c1e23);
+    --dnr-glint: light-dark(#ffffff, #383c45);
+    --dnr-text: light-dark(#1f2430, #e6e8ee);
+    --dnr-accent: light-dark(#122446, #9db8ff);
+    --dnr-accent-contrast: light-dark(#ffffff, #0d1a33);
     --dnr-focus-ring: 3px solid var(--dnr-accent);
     --dnr-space: clamp(20px, 5vw, 40px);
     --dnr-radius: clamp(24px, 6vw, 50px);
     --dnr-img-radius: clamp(24px, 6vw, 50px);
     --dnr-tile-backdrop: none;
     --dnr-tile-border: none;
-    --dnr-tile-shadow: 10px 10px 30px #b8bcc6, -10px -10px 30px #ffffff;
+    --dnr-tile-shadow: 10px 10px 30px var(--dnr-shade), -10px -10px 30px var(--dnr-glint);
     --dnr-well: var(--dnr-surface);
-    --dnr-well-shadow: inset 4px 4px 8px #b8bcc6, inset -4px -4px 8px #ffffff;
+    --dnr-well-shadow: inset 4px 4px 8px var(--dnr-shade), inset -4px -4px 8px var(--dnr-glint);
     --dnr-btn-bg: transparent;
     --dnr-btn-border: none;
     --dnr-btn-radius: 50px;
-    --dnr-btn-shadow: 6px 6px 16px #b8bcc6, -6px -6px 16px #ffffff;
-    --dnr-btn-shadow-hover: 8px 8px 20px #b8bcc6, -8px -8px 20px #ffffff;
+    --dnr-btn-shadow: 6px 6px 16px var(--dnr-shade), -6px -6px 16px var(--dnr-glint);
+    --dnr-btn-shadow-hover: 8px 8px 20px var(--dnr-shade), -8px -8px 20px var(--dnr-glint);
     --dnr-btn-filter-hover: brightness(1.05);
     --dnr-btn-accent-border: none;
-    --dnr-btn-accent-shadow-hover: 8px 8px 20px #b8bcc6, -8px -8px 20px #ffffff;
-}
-
-[data-dnr-scheme="dark"] {
-    color-scheme: dark;
-    --dnr-page: #2a2d34;
-    --dnr-surface: #2a2d34;
-    --dnr-text: #e6e8ee;
-    --dnr-accent: #9db8ff;
-    --dnr-accent-contrast: #0d1a33;
-    --dnr-tile-shadow: 10px 10px 30px #1c1e23, -10px -10px 30px #383c45;
-    --dnr-well-shadow: inset 4px 4px 8px #1c1e23, inset -4px -4px 8px #383c45;
-    --dnr-btn-shadow: 6px 6px 16px #1c1e23, -6px -6px 16px #383c45;
-    --dnr-btn-shadow-hover: 8px 8px 20px #1c1e23, -8px -8px 20px #383c45;
-    --dnr-btn-accent-shadow-hover: 8px 8px 20px #1c1e23, -8px -8px 20px #383c45;
+    --dnr-btn-accent-shadow-hover: 8px 8px 20px var(--dnr-shade), -8px -8px 20px var(--dnr-glint);
 }

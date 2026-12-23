@@ -1,8 +1,8 @@
 {
   "name": "doner-tiles-ui",
-  "version": "2.6.0",
-  "description": "Small composable CSS components (tile, button, badge, field, alert) in six themes: glassmorphism, neuromorphism, neobrutalism, material, minimal and pricetag, dark mode included, no JavaScript",
-  "keywords": ["css", "tiles", "cards", "ui", "components", "button", "badge", "input", "neumorphism", "neobrutalism", "material", "glassmorphism", "minimal", "pricetag", "dark-mode"],
+  "version": "3.0.0",
+  "description": "Small composable CSS components (tile, button, badge, field, alert, segment) in seven themes: glassmorphism, neuromorphism, neobrutalism, material, minimal, poster and pricetag, dark mode included, no JavaScript",
+  "keywords": ["css", "tiles", "cards", "ui", "components", "button", "badge", "input", "neumorphism", "neobrutalism", "material", "glassmorphism", "minimal", "pricetag", "poster", "dark-mode"],
   "homepage": "https://ui.doner.cloud/",
   "repository": {
     "type": "git",

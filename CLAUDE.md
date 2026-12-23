@@ -5,7 +5,7 @@ data, server addresses or keys in it. Code, comments, README and CHANGELOG are i
 
 ## Where things are
 
-- `app/src/themes/<name>.css` – a theme: variables only, a light and a dark block.
+- `app/src/themes/<name>.css` – a theme: variables only, one block, `light-dark()` where the schemes differ.
 - `app/src/components/base/` – what the small components share, worked out from the theme.
 - `app/src/components/<name>/index.css` – a component; subfolders are its parts and go into the same single file.
 - `app/doner.js` – the generator, `app/build-styles.js` – builds `styles/`, which is committed. Never edit `styles/` by hand.
@@ -27,17 +27,19 @@ not committed.
   new, it goes to the base with a default.
 - Classes, variables and file names are public API: add, do not rename or remove outside a major version.
 - Every change of `styles/` has a version in `package.json`, `app/package.json` and `CHANGELOG.md` (a test compares them).
-- `light-dark()` only for the state colors in the base; the themes keep their dark blocks until 3.0.
+- Light and dark come only from `color-scheme`: no `prefers-color-scheme` and no second block in themes or components.
 
 ## Traps
 
 - Text on a translucent tile (glassmorphism) has the page behind it: badges, alerts and fields have an opaque
   background mixed with `Canvas`, a tint mixed with `transparent` fails AA there.
 - Zero lengths used in `min()`/`calc()` need a unit (`0px`), a bare `0` makes the whole declaration invalid.
+- `light-dark()` takes only colors; for other differences list both versions and make one `transparent`.
+- A page rule outside of layers beats the library (`a { color: inherit }` hides the text of a link button); README has the fix.
 - Theme variables that read others (`--dnr-focus-ring`) are resolved where the theme is set, so change
   `--dnr-accent` on `:root` or on the element with `data-dnr-theme`, not deeper.
 - Everything has the same specificity inside `@layer doner`, so the order in a file matters: `button-hover.css` goes
   after `button.css`.
 - The demo has a strict CSP: no inline scripts or `style` attributes, no requests to other sites.
 - Screenshots of the old fixture (`visual/fixture.html`) must not change when a component is added; new components go
-  to `visual/components.html`.
+  to a fixture of their own or to `visual/controls.html`.
