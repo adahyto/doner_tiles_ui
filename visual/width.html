@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-dnr-theme="minimal">
+  <head>
+    <meta charset="utf-8">
+    <title>Fields in narrow places</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css">
+    <style>
+      body { margin: 0; }
+      .place { width: 120px; }
+      #select, #columns { width: 240px; }
+      #columns { display: grid; grid-template-columns: 1fr 1fr; }
+    </style>
+  </head>
+  <body>
+    <div class="place" id="select"><div class="dnr-tile"><div class="dnr-field"><label for="a">Select</label><select class="dnr-input" id="a"><option>A long option that is much wider than the field it is in</option></select></div></div></div>
+    <div class="place" id="columns">
+      <div class="dnr-field"><label for="b">Select</label><select class="dnr-input" id="b"><option>A long option that is much wider than the field it is in</option></select></div>
+      <div class="dnr-field"><label for="c">Date</label><input class="dnr-input" id="c" type="date" value="2026-12-24"></div>
+    </div>
+    <div class="place" id="date"><div class="dnr-field"><label for="d">Date</label><input class="dnr-input" id="d" type="date" value="2026-12-24"></div></div>
+    <div class="place" id="file"><div class="dnr-field"><label for="e">File</label><input class="dnr-input" id="e" type="file"></div></div>
+    <div class="place" id="area"><div class="dnr-field"><label for="f">Text</label><textarea class="dnr-input" id="f"></textarea></div></div>
+    <div class="place" id="hint"><div class="dnr-field"><label for="g">Hint</label><input class="dnr-input" id="g"><span class="dnr-field-hint">a-very-long-address-without-spaces@example.org</span></div></div>
+  </body>
+</html>

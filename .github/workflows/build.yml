@@ -38,6 +38,8 @@ jobs:
         working-directory: visual
         env:
           CI: "true"
+          # Firefox does not start when $HOME belongs to another user, as it does in a container job
+          HOME: /root
       # expected, actual and diff images of failed screenshots: open with `npx playwright show-report`
       - uses: actions/upload-artifact@v7
         if: failure()

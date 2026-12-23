@@ -1,12 +1,16 @@
 .dnr-field {
     display: grid;
+    /* never wider than its place, whatever is inside */
+    grid-template-columns: minmax(0, 1fr);
     gap: .35em;
+    min-width: 0;
 }
 
 .dnr-field-hint {
     justify-self: start;
     font-size: .8125rem;
     line-height: 1.4;
+    overflow-wrap: anywhere;
     color: var(--dnr-muted);
 }
 

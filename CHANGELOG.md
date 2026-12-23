@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.1
+
+- `dnr-field` and `dnr-input` never get wider than their place: a long option of a `<select>` (Safari), a date in a
+  narrow column (Chrome, Firefox) and a long address in a hint no longer make the page scroll sideways.
+
 ## 3.1.0
 
 New components, all on native elements and without JavaScript. Nothing that was there has changed.
