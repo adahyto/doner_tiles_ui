@@ -1,0 +1,50 @@
+/* on <meter>: how much of a limit is used. The browser picks the color from low, high and optimum.
+   In high contrast mode the meter of the browser stays. */
+.dnr-meter {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+@media (forced-colors: none) {
+    .dnr-meter {
+        appearance: none;
+        height: .75em;
+        overflow: hidden;
+        background: var(--dnr-well);
+        border: var(--dnr-well-border);
+        border-radius: min(var(--dnr-btn-radius), 1em);
+    }
+
+    /* Chrome puts the bar in the middle row of three */
+    .dnr-meter::-webkit-meter-bar {
+        grid-row: 1/4;
+        height: 100%;
+        background: none;
+        border: 0;
+    }
+
+    .dnr-meter::-webkit-meter-optimum-value {
+        background: var(--dnr-ok);
+    }
+
+    .dnr-meter::-webkit-meter-suboptimum-value {
+        background: var(--dnr-warn);
+    }
+
+    .dnr-meter::-webkit-meter-even-less-good-value {
+        background: var(--dnr-danger);
+    }
+
+    .dnr-meter::-moz-meter-bar {
+        background: var(--dnr-ok);
+    }
+
+    .dnr-meter:-moz-meter-sub-optimum::-moz-meter-bar {
+        background: var(--dnr-warn);
+    }
+
+    .dnr-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+        background: var(--dnr-danger);
+    }
+}

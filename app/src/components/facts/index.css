@@ -1,0 +1,18 @@
+/* on a <dl>: names on the left, what they are on the right. Straight in the list, no <div> around a pair. */
+.dnr-facts {
+    display: grid;
+    grid-template-columns: fit-content(45%) 1fr;
+    gap: .5em 1em;
+    margin: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dnr-facts dt {
+    color: var(--dnr-muted);
+}
+
+.dnr-facts dd {
+    grid-column: 2;
+    margin: 0;
+}

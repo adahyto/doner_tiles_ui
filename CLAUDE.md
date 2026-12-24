@@ -42,7 +42,7 @@ not committed.
   after `button.css`.
 - The demo has a strict CSP: no inline scripts or `style` attributes, no requests to other sites.
 - Screenshots of the old fixture (`visual/fixture.html`) must not change when a component is added; new components go
-  to a fixture of their own, to `visual/controls.html`, `visual/content.html`, `visual/lists.html` or `visual/parts.html`.
+  to a fixture of their own, to `visual/controls.html`, `visual/content.html`, `visual/lists.html`, `visual/parts.html` or `visual/data.html`.
 - High contrast mode (`forced-colors`) drops background pictures of form fields, so the select arrow is inside
   `@media (forced-colors: none)`.
 - The same goes for sliders and progress bars: `dnr-range` and `dnr-progress` draw their own only inside that query.
@@ -50,6 +50,13 @@ not committed.
   or the base: a component reads them as `var(--x, what it was)`, so nothing changes until a page sets them.
 - Safari does not lay out a grid item with a `min-height` again when the page gets wider or narrower (a phone is turned). So
   `dnr-check` gets its height from padding. Buttons and chips of many lines straight in a grid still have it: `align-self: start` helps.
+- The whole file has a limit of 5000 B after gzip and is close to it. Measure with the Node of the CI (22): another zlib gives another
+  size (Node 20 of Debian shows about 9 B less).
+- `dnr-menu` has no `display`: it would show a closed popover. A page that needs one sets it on `:popover-open`.
+- `justify-self: anchor-center` in `dnr-menu` looks needless in new browsers; Chrome before 144 and Firefox 147 need it, or the menu goes off the
+  screen (crbug.com/438334710). The Playwright of the tests has newer ones, so no test fails without it.
+- `dnr-hidden` is `position: absolute`, so browsers put a space before its text in the name of a button: no comma at its start.
+- Chrome lays the bar of a `<meter>` in the middle row of three: `grid-row: 1/4` makes it as tall as the meter.
 - No `overflow-wrap: anywhere` on buttons and badges: in a table it squeezes them to a few letters a line, and
   `break-word` does nothing inside a flex box.
 - Muted text and thin lines on a glassmorphism tile: measure them there, the page behind has very bright spots.
