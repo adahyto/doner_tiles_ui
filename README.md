@@ -273,7 +273,7 @@ These are not set by any theme. Without them everything is as it was:
 
 | Variable | Used for | Without it |
 | --- | --- | --- |
-| `--dnr-control-height` | smallest height of `dnr-btn`, `dnr-input`, `dnr-chip`, `dnr-check`, `dnr-segment`, `dnr-nav` and `dnr-range` | as tall as the text needs |
+| `--dnr-control-height` | smallest height of `dnr-btn`, `dnr-input`, `dnr-chip`, `dnr-check` (as room above and below its text), `dnr-segment`, `dnr-nav` and `dnr-range` | as tall as the text needs |
 | `--dnr-control-height-small` | the same for `dnr-btn--small` | as tall as the text needs |
 | `--dnr-btn-padding`, `--dnr-btn-weight` | padding and font weight of `dnr-btn` (the small button has its own padding) | `15px 25px`, the weight of the text around |
 | `--dnr-field-radius` | corners of `dnr-input` | those of the button, at most `1.4em` |

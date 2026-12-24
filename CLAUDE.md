@@ -48,6 +48,8 @@ not committed.
 - The same goes for sliders and progress bars: `dnr-range` and `dnr-progress` draw their own only inside that query.
 - Optional variables (`--dnr-control-height` and so on, README "Sizes and the chosen color") have no default in themes
   or the base: a component reads them as `var(--x, what it was)`, so nothing changes until a page sets them.
+- Safari does not lay out a grid item with a `min-height` again when the page gets wider or narrower (a phone is turned). So
+  `dnr-check` gets its height from padding. Buttons and chips of many lines straight in a grid still have it: `align-self: start` helps.
 - No `overflow-wrap: anywhere` on buttons and badges: in a table it squeezes them to a few letters a line, and
   `break-word` does nothing inside a flex box.
 - Muted text and thin lines on a glassmorphism tile: measure them there, the page behind has very bright spots.
