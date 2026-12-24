@@ -13,11 +13,6 @@
     box-shadow: var(--dnr-well-shadow);
 }
 
-/* Safari lets a long option stick out of the select and widen the page */
-select.dnr-input {
-    contain: paint;
-}
-
 .dnr-input::placeholder {
     color: var(--dnr-muted);
     opacity: 1;

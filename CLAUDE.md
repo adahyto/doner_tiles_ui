@@ -42,7 +42,10 @@ not committed.
   after `button.css`.
 - The demo has a strict CSP: no inline scripts or `style` attributes, no requests to other sites.
 - Screenshots of the old fixture (`visual/fixture.html`) must not change when a component is added; new components go
-  to a fixture of their own, to `visual/controls.html` or to `visual/content.html`.
+  to a fixture of their own, to `visual/controls.html`, `visual/content.html` or `visual/lists.html`.
+- High contrast mode (`forced-colors`) drops background pictures of form fields, so the select arrow is inside
+  `@media (forced-colors: none)`.
+- `dnr-check` and `dnr-empty` hold sentences with links: no `flex` or `grid` there, it cuts a sentence into columns.
 - The demo has a table with the size of every component file; a test compares it with the files.
 - The demo (ui.doner.cloud) is updated with every change of the library: new themes and components appear there in the same PR.
   Pictures of the demo are in `app/img/` (deployed, not in the npm package).

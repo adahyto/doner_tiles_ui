@@ -126,10 +126,10 @@
           />
           <div class="dnr-tile-header">
             <h2 id="about">A small CSS component library</h2>
-            <h3>Seven themes, light and dark, about 3.5 kB gzipped</h3>
+            <h3>Seven themes, light and dark, under 4 kB gzipped</h3>
           </div>
           <div class="dnr-tile-content">
-            <p>Tiles (cards), buttons, badges, form fields, alerts, switches, filters, tables, folded sections and dialogs as plain CSS classes on native HTML. Pick a theme above and everything on this page changes: glassmorphism, neuromorphism (soft UI, also called neumorphism), neobrutalism, material, minimal, poster or pricetag.</p>
+            <p>Tiles (cards), buttons, badges, form fields, checkboxes, alerts, switches, filters, tables, folded sections, breadcrumbs, empty states and dialogs as plain CSS classes on native HTML. Pick a theme above and everything on this page changes: glassmorphism, neuromorphism (soft UI, also called neumorphism), neobrutalism, material, minimal, poster or pricetag.</p>
             <p>Take one file with everything, only the components you use, or build your own set with your colors. MIT license.</p>
           </div>
           <div class="dnr-tile-actions">
@@ -219,12 +219,15 @@ import "doner-tiles-ui/badge.css";</code></pre>
                   <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">625</td></tr>
                   <tr><th scope="row">button-hover</th><td>Hover effects of the button</td><td class="dnr-table-num">367</td></tr>
                   <tr><th scope="row">badge</th><td>Short label with a tone</td><td class="dnr-table-num">182</td></tr>
-                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">453</td></tr>
+                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">610</td></tr>
+                  <tr><th scope="row">check</th><td>Checkbox or radio with its text</td><td class="dnr-table-num">282</td></tr>
                   <tr><th scope="row">alert</th><td>Message with a tone</td><td class="dnr-table-num">168</td></tr>
                   <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">341</td></tr>
                   <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">358</td></tr>
                   <tr><th scope="row">table</th><td>Table that scrolls on a phone</td><td class="dnr-table-num">276</td></tr>
                   <tr><th scope="row">details</th><td>Folded section, FAQ</td><td class="dnr-table-num">346</td></tr>
+                  <tr><th scope="row">crumbs</th><td>Breadcrumbs</td><td class="dnr-table-num">296</td></tr>
+                  <tr><th scope="row">empty</th><td>What stands where a list would be</td><td class="dnr-table-num">210</td></tr>
                   <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">241</td></tr>
                 </tbody>
               </table>
@@ -337,6 +340,57 @@ import "doner-tiles-ui/badge.css";</code></pre>
               <div class="code__bar"><span>Shell</span></div>
               <pre><code>cd app
 npm run start</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="lists">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="lists">Selects, checkboxes, breadcrumbs, empty lists</h2>
+            <h3>New in 3.2: check, crumbs, empty and an arrow for the select</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <nav aria-label="Sample breadcrumbs">
+              <ol class="dnr-crumbs">
+                <li><a href="#about">Home</a></li>
+                <li><a href="#lists">Plants</a></li>
+                <li aria-current="page">Basil</li>
+              </ol>
+            </nav>
+            <div class="dnr-field">
+              <label for="samplePlace">Place</label>
+              <select class="dnr-input" id="samplePlace">
+                <option>Kitchen</option>
+                <option>Living room</option>
+                <option>Balcony</option>
+              </select>
+            </div>
+            <div>
+              <label class="dnr-check"><input type="checkbox" checked />Remind me about water</label>
+              <label class="dnr-check"><input type="checkbox" />Tell me when it is too cold on the balcony, also at night and when I am away</label>
+            </div>
+            <div class="dnr-empty">
+              <p>No plants on the balcony yet.</p>
+              <a class="dnr-btn dnr-btn--small dnr-btn--accent" href="#samplePlace">Choose another place</a>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;nav aria-label="Breadcrumbs"&gt;
+  &lt;ol class="dnr-crumbs"&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-current="page"&gt;Basil&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;select class="dnr-input"&gt;…&lt;/select&gt;
+
+&lt;label class="dnr-check"&gt;
+  &lt;input type="checkbox"&gt;Remind me about water
+&lt;/label&gt;
+
+&lt;p class="dnr-empty"&gt;No plants yet.
+  &lt;a href="/new"&gt;Add one&lt;/a&gt;&lt;/p&gt;</code></pre>
             </div>
           </div>
         </div>
