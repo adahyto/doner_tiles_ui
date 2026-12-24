@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.3.0
+
+New components:
+
+- `dnr-nav`: a menu of pages or sections, the current one underlined.
+- `dnr-steps`: numbered steps, side by side when there is room. With `aria-current="step"` the steps before it get a check mark.
+- `dnr-range`: a slider in the colors of the theme, the same in every browser.
+- `dnr-progress`: a progress bar, with `data-dnr-tone` too.
+- `dnr-file`: a button that picks a file.
+
+New variables. None of them is set, so a page looks as before until it sets one:
+
+- `--dnr-control-height`, `--dnr-control-height-small`: the smallest height of buttons, fields, chips and the rest, e.g. `44px` for fingers.
+- `--dnr-btn-padding`, `--dnr-btn-weight`: the button. `--dnr-field-radius`: corners of the fields.
+- `--dnr-chosen`, `--dnr-chosen-contrast`: the chosen chip or segment, e.g. in the accent color.
+
+Changed:
+
+- A disabled `<button>` gets the pointer, so its `title` shows; before, a click went through it to what is behind. Links with
+  `aria-disabled="true"` still cannot be clicked.
+- A `<textarea>` with `dnr-input` has a line height of 1.5 and is resized only up and down.
+- `<fieldset class="dnr-field">` has no frame of the browser.
+- A very long word in a chip breaks instead of making the page wider.
+
 ## 3.2.0
 
 New:

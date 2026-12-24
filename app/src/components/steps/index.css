@@ -1,0 +1,45 @@
+/* on an <ol>: numbered steps, side by side when there is room. With aria-current="step" on one <li> the steps
+   before it are done. The numbers are those of the list, so start="" works too. */
+.dnr-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
+    gap: 1.25em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dnr-steps > * {
+    position: relative;
+    padding-block: .25em;
+    padding-inline-start: 2.75em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dnr-steps > * > * {
+    margin-block: 0 .25em;
+}
+
+.dnr-steps > ::before {
+    content: counter(list-item);
+    position: absolute;
+    inset: 0 auto auto 0;
+    box-sizing: border-box;
+    width: 2em;
+    line-height: calc(2em - 4px);
+    text-align: center;
+    color: var(--dnr-text);
+    background-color: var(--dnr-well);
+    border: 2px solid var(--dnr-accent);
+    border-radius: min(var(--dnr-btn-radius), 1em);
+}
+
+.dnr-steps > [aria-current]::before {
+    color: var(--dnr-accent-contrast);
+    background-color: var(--dnr-accent);
+}
+
+.dnr-steps > :has(~ [aria-current])::before {
+    content: "✓";
+}

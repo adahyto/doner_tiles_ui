@@ -2,6 +2,8 @@
    Not a flex box: that would cut a sentence with a link into columns. */
 .dnr-check {
     display: block;
+    min-height: var(--dnr-control-height, auto);
+    align-content: center;
     padding-inline-start: 1.85em;
     line-height: 1.5;
     overflow-wrap: anywhere;

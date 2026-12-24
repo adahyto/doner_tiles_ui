@@ -126,10 +126,10 @@
           />
           <div class="dnr-tile-header">
             <h2 id="about">A small CSS component library</h2>
-            <h3>Seven themes, light and dark, under 4 kB gzipped</h3>
+            <h3>Seven themes, light and dark, under 5 kB gzipped</h3>
           </div>
           <div class="dnr-tile-content">
-            <p>Tiles (cards), buttons, badges, form fields, checkboxes, alerts, switches, filters, tables, folded sections, breadcrumbs, empty states and dialogs as plain CSS classes on native HTML. Pick a theme above and everything on this page changes: glassmorphism, neuromorphism (soft UI, also called neumorphism), neobrutalism, material, minimal, poster or pricetag.</p>
+            <p>Tiles (cards), buttons, badges, form fields, checkboxes, sliders, alerts, switches, filters, tables, folded sections, menus, breadcrumbs, steps, progress bars, empty states and dialogs as plain CSS classes on native HTML. Pick a theme above and everything on this page changes: glassmorphism, neuromorphism (soft UI, also called neumorphism), neobrutalism, material, minimal, poster or pricetag.</p>
             <p>Take one file with everything, only the components you use, or build your own set with your colors. MIT license.</p>
           </div>
           <div class="dnr-tile-actions">
@@ -216,17 +216,22 @@ import "doner-tiles-ui/badge.css";</code></pre>
                 </thead>
                 <tbody>
                   <tr><th scope="row">tile</th><td>Card: picture, header, content, actions</td><td class="dnr-table-num">377</td></tr>
-                  <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">625</td></tr>
+                  <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">689</td></tr>
                   <tr><th scope="row">button-hover</th><td>Hover effects of the button</td><td class="dnr-table-num">367</td></tr>
                   <tr><th scope="row">badge</th><td>Short label with a tone</td><td class="dnr-table-num">182</td></tr>
-                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">610</td></tr>
-                  <tr><th scope="row">check</th><td>Checkbox or radio with its text</td><td class="dnr-table-num">282</td></tr>
+                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">702</td></tr>
+                  <tr><th scope="row">check</th><td>Checkbox or radio with its text</td><td class="dnr-table-num">311</td></tr>
+                  <tr><th scope="row">range</th><td>Slider</td><td class="dnr-table-num">380</td></tr>
+                  <tr><th scope="row">file</th><td>Button that picks a file</td><td class="dnr-table-num">204</td></tr>
                   <tr><th scope="row">alert</th><td>Message with a tone</td><td class="dnr-table-num">168</td></tr>
-                  <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">341</td></tr>
-                  <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">358</td></tr>
+                  <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">374</td></tr>
+                  <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">440</td></tr>
                   <tr><th scope="row">table</th><td>Table that scrolls on a phone</td><td class="dnr-table-num">276</td></tr>
                   <tr><th scope="row">details</th><td>Folded section, FAQ</td><td class="dnr-table-num">346</td></tr>
+                  <tr><th scope="row">nav</th><td>Menu with the current page</td><td class="dnr-table-num">359</td></tr>
                   <tr><th scope="row">crumbs</th><td>Breadcrumbs</td><td class="dnr-table-num">296</td></tr>
+                  <tr><th scope="row">steps</th><td>Numbered steps, done and current</td><td class="dnr-table-num">426</td></tr>
+                  <tr><th scope="row">progress</th><td>Progress bar</td><td class="dnr-table-num">279</td></tr>
                   <tr><th scope="row">empty</th><td>What stands where a list would be</td><td class="dnr-table-num">210</td></tr>
                   <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">241</td></tr>
                 </tbody>
@@ -348,7 +353,7 @@ npm run start</code></pre>
         <div class="dnr-tile">
           <div class="dnr-tile-header">
             <h2 id="lists">Selects, checkboxes, breadcrumbs, empty lists</h2>
-            <h3>New in 3.2: check, crumbs, empty and an arrow for the select</h3>
+            <h3>Check, crumbs, empty and a select with the same arrow in every browser</h3>
           </div>
           <div class="dnr-tile-content">
             <nav aria-label="Sample breadcrumbs">
@@ -391,6 +396,67 @@ npm run start</code></pre>
 
 &lt;p class="dnr-empty"&gt;No plants yet.
   &lt;a href="/new"&gt;Add one&lt;/a&gt;&lt;/p&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="parts">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="parts">Menus, steps, sliders, progress, files</h2>
+            <h3>New in 3.3: nav, steps, range, progress, file and sizes for fingers</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <nav class="dnr-nav" aria-label="Sample menu">
+              <a href="#parts" aria-current="page">Plants</a>
+              <a href="#lists">Places</a>
+              <a href="#content">Questions</a>
+            </nav>
+            <ol class="dnr-steps" role="list">
+              <li><strong>Pick a plant</strong><p>Done: basil.</p></li>
+              <li aria-current="step"><strong>Pick a pot</strong><p>With a hole at the bottom.</p></li>
+              <li><strong>Water it</strong><p>When the soil is dry.</p></li>
+            </ol>
+            <div class="dnr-field">
+              <label for="sampleLight">Light on the windowsill</label>
+              <input class="dnr-range" type="range" id="sampleLight" value="70" />
+            </div>
+            <div class="dnr-field">
+              <span id="sampleWatered">Watered today: 3 of 5</span>
+              <progress class="dnr-progress" value="3" max="5" aria-labelledby="sampleWatered">3 of 5</progress>
+            </div>
+            <div class="samples">
+              <label class="dnr-btn dnr-file">Add a photo<input type="file" accept="image/*" /></label>
+              <button type="button" class="dnr-btn" disabled title="Add a photo first">Send</button>
+            </div>
+            <p>The photo stays on your device, this page sends nothing. The second button is off, hold the pointer over it to see why.</p>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;nav class="dnr-nav" aria-label="Main"&gt;
+  &lt;a href="/plants" aria-current="page"&gt;Plants&lt;/a&gt;
+  &lt;a href="/places"&gt;Places&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;ol class="dnr-steps" role="list"&gt;
+  &lt;li&gt;Pick a plant&lt;/li&gt;
+  &lt;li aria-current="step"&gt;Pick a pot&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;input class="dnr-range" type="range"&gt;
+&lt;progress class="dnr-progress" value="3" max="5"&gt;&lt;/progress&gt;
+
+&lt;label class="dnr-btn dnr-file"&gt;Add a photo
+  &lt;input type="file"&gt;&lt;/label&gt;</code></pre>
+            </div>
+            <p>Bigger controls for fingers, and choices in the accent color:</p>
+            <div class="code">
+              <div class="code__bar"><span>CSS</span></div>
+              <pre><code>:root {
+  --dnr-control-height: 44px;
+  --dnr-btn-padding: 8px 18px;
+  --dnr-chosen: var(--dnr-accent);
+  --dnr-chosen-contrast: var(--dnr-accent-contrast);
+}</code></pre>
             </div>
           </div>
         </div>

@@ -14,8 +14,10 @@
     gap: .5em;
     font: inherit;
     font-size: .875rem;
+    font-weight: var(--dnr-btn-weight, inherit);
     line-height: 1.2;
-    padding: 15px 25px;
+    min-height: var(--dnr-control-height, auto);
+    padding: var(--dnr-btn-padding, 15px 25px);
     text-align: center;
     text-decoration: none;
     color: var(--dnr-btn-color, inherit);
@@ -31,7 +33,7 @@
     transition: box-shadow .2s, filter .2s, transform .2s, background-size .3s, color .3s;
 }
 
-.dnr-btn:hover {
+.dnr-btn:hover:where(:not(:disabled)) {
     box-shadow: var(--dnr-btn-hover-shadow);
     filter: var(--dnr-btn-hover-filter);
     transform: var(--dnr-btn-hover-transform);
@@ -110,13 +112,18 @@
     outline-offset: 3px;
 }
 
-.dnr-btn:active {
+.dnr-btn:active:where(:not(:disabled)) {
     transform: translateY(1px);
 }
 
+/* a disabled <button> still shows its title="", so it can say why; a link has to be kept from being clicked */
 .dnr-btn:disabled,
 .dnr-btn[aria-disabled="true"] {
     opacity: .5;
+    cursor: not-allowed;
+}
+
+.dnr-btn[aria-disabled="true"] {
     pointer-events: none;
 }
 

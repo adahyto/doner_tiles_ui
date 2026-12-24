@@ -1,11 +1,16 @@
 /* a filter or one of many choices: a <label> with a checkbox or radio inside, a <button aria-pressed> or a link */
 .dnr-chip {
     position: relative;
+    box-sizing: border-box;
     display: inline-block;
+    max-width: 100%;
+    min-height: var(--dnr-control-height, auto);
+    align-content: center;
     padding: .5em 1em;
     font: inherit;
     font-size: .875rem;
     line-height: 1.2;
+    overflow-wrap: break-word;
     color: var(--dnr-text);
     text-decoration: none;
     background-color: var(--dnr-well);
@@ -19,8 +24,8 @@
 }
 
 .dnr-chip:is([aria-pressed=true], [aria-current], :has(:checked)) {
-    color: Canvas;
-    background-color: var(--dnr-text);
+    color: var(--dnr-chosen-contrast, Canvas);
+    background-color: var(--dnr-chosen, var(--dnr-text));
     /* high contrast mode drops the background and shows this */
     outline: 2px solid transparent;
 }

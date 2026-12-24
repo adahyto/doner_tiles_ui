@@ -1,0 +1,12 @@
+/* a field of many choices: <fieldset class="dnr-field"> with a <legend>, without the frame of the browser.
+   A <legend> is not in the grid, so the gap under it is its own. */
+fieldset.dnr-field {
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+}
+
+fieldset.dnr-field > legend {
+    margin-block-end: .35em;
+    padding: 0;
+}

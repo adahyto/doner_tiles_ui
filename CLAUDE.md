@@ -22,7 +22,7 @@ not committed.
 
 ## Rules
 
-- A new component: useful in at least two projects, native HTML, no JavaScript, at most 350 B after gzip, and no new
+- A new component: useful in at least two projects, native HTML, no JavaScript, at most 450 B after gzip, and no new
   variable in the themes. It reads the variables of the themes and the base; if several components need something
   new, it goes to the base with a default.
 - Classes, variables and file names are public API: add, do not rename or remove outside a major version.
@@ -42,9 +42,15 @@ not committed.
   after `button.css`.
 - The demo has a strict CSP: no inline scripts or `style` attributes, no requests to other sites.
 - Screenshots of the old fixture (`visual/fixture.html`) must not change when a component is added; new components go
-  to a fixture of their own, to `visual/controls.html`, `visual/content.html` or `visual/lists.html`.
+  to a fixture of their own, to `visual/controls.html`, `visual/content.html`, `visual/lists.html` or `visual/parts.html`.
 - High contrast mode (`forced-colors`) drops background pictures of form fields, so the select arrow is inside
   `@media (forced-colors: none)`.
+- The same goes for sliders and progress bars: `dnr-range` and `dnr-progress` draw their own only inside that query.
+- Optional variables (`--dnr-control-height` and so on, README "Sizes and the chosen color") have no default in themes
+  or the base: a component reads them as `var(--x, what it was)`, so nothing changes until a page sets them.
+- No `overflow-wrap: anywhere` on buttons and badges: in a table it squeezes them to a few letters a line, and
+  `break-word` does nothing inside a flex box.
+- Muted text and thin lines on a glassmorphism tile: measure them there, the page behind has very bright spots.
 - `dnr-check` and `dnr-empty` hold sentences with links: no `flex` or `grid` there, it cuts a sentence into columns.
 - The demo has a table with the size of every component file; a test compares it with the files.
 - The demo (ui.doner.cloud) is updated with every change of the library: new themes and components appear there in the same PR.

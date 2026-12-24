@@ -2,6 +2,7 @@
 .dnr-input {
     box-sizing: border-box;
     width: 100%;
+    min-height: var(--dnr-control-height, auto);
     padding: .65em .9em;
     font: inherit;
     /* under 16px iOS zooms the page in when the field gets the focus */
@@ -9,7 +10,7 @@
     color: var(--dnr-text);
     background-color: var(--dnr-well);
     border: var(--dnr-well-border);
-    border-radius: min(var(--dnr-btn-radius), 1.4em);
+    border-radius: var(--dnr-field-radius, min(var(--dnr-btn-radius), 1.4em));
     box-shadow: var(--dnr-well-shadow);
 }
 

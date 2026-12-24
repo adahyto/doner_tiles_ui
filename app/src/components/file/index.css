@@ -1,0 +1,25 @@
+/* a button that picks a file: <label class="dnr-btn dnr-file">Add a photo<input type="file"></label>.
+   The input lies over the whole button, so a click, a keyboard and a file dropped on it work without a script. */
+.dnr-file {
+    position: relative;
+    overflow: hidden;
+}
+
+.dnr-file input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    font-size: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.dnr-file:has(:focus-visible) {
+    outline: var(--dnr-focus-ring);
+    outline-offset: 3px;
+}
+
+.dnr-file:has(:disabled) {
+    opacity: .5;
+    pointer-events: none;
+}
