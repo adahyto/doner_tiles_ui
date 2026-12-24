@@ -5,7 +5,7 @@
 Lightweight CSS library designed to help you build esthetic tile-based interfaces effortlessly.
 Check out the repo and add your themes to match your project or build tiles CSS excluding some components.
 
-Tiles, buttons, badges, form fields, alerts, switches, filters, tables, folded sections and dialogs in seven themes, each with a light and a dark scheme. No JavaScript.
+Tiles, buttons, badges, form fields, checkboxes, alerts, switches, filters, tables, folded sections, breadcrumbs, empty states and dialogs in seven themes, each with a light and a dark scheme. No JavaScript.
 Take one stylesheet with everything, or only the [files of the components you use](#only-what-you-use).
 
 [![The same tile in five of the themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
@@ -62,17 +62,20 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 
 | File | Classes |
 | --- | --- |
-| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table` and `details` (not needed for `tile`, `button`, `segment` and `dialog`) |
+| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table`, `details`, `crumbs` and `empty` (not needed for `tile`, `button`, `segment`, `check` and `dialog`) |
 | `tile.css` | `dnr-tile`, `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions` |
 | `button.css` | `dnr-btn`, `dnr-btn--accent`, `dnr-btn--small` |
 | `button-hover.css` | the [`data-dnr-hover`](#button-hover) values; goes after `button.css` |
 | `badge.css` | `dnr-badge` |
 | `alert.css` | `dnr-alert` |
 | `field.css` | `dnr-field`, `dnr-field-hint`, `dnr-input` |
+| `check.css` | `dnr-check` |
 | `segment.css` | `dnr-segment` |
 | `chip.css` | `dnr-chip` |
 | `table.css` | `dnr-table`, `dnr-table-num`, `dnr-table-scroll` |
 | `details.css` | `dnr-details` |
+| `crumbs.css` | `dnr-crumbs` |
+| `empty.css` | `dnr-empty` |
 | `dialog.css` | `dnr-dialog`; its inside is made of the parts of `tile.css` |
 
 A lone theme file styles the whole page. With more of them set `data-dnr-theme` on `<html>`; the order of the theme
@@ -91,6 +94,8 @@ files does not matter then.
   <span class="dnr-field-hint" id="mail-hint" data-dnr-tone="danger">The @ is missing.</span>
 </div>
 
+<label class="dnr-check"><input type="checkbox" required>I have read <a href="/rules">the rules</a></label>
+
 <button class="dnr-btn dnr-btn--small">Edit</button>
 
 <nav class="dnr-segment" aria-label="Language">
@@ -108,12 +113,29 @@ files does not matter then.
   inherit the tone. Say the state in words too, a color alone is not enough.
 - `dnr-input` works on `<input>`, `<select>` and `<textarea>`. The red edge comes with `aria-invalid="true"`, and by
   itself (`:user-invalid`) after someone leaves a field that the browser finds invalid.
+- A `<select>` with `dnr-input` has the library's arrow. A page that sets its own `padding` on selects leaves 2.3em on the right
+  for it, and uses `background-color`, not `background`.
+- `dnr-check` goes on the `<label>`, with the checkbox or the radio as its first child.
 - An alert that appears after the page has loaded needs `role="status"`, or `role="alert"` when it is urgent, to be
   read out by screen readers.
 
-## Tables, filters, folded sections, dialogs
+## Tables, filters, folded sections, breadcrumbs, dialogs
 
 ```html
+<nav aria-label="Breadcrumbs">
+  <ol class="dnr-crumbs">
+    <li><a href="/">Home</a></li>
+    <li><a href="/plants">Plants</a></li>
+    <li aria-current="page">Basil</li>
+  </ol>
+</nav>
+
+<div class="dnr-empty">
+  <h2>No plants yet</h2>
+  <a class="dnr-btn dnr-btn--accent" href="/plants/new">Add the first one</a>
+</div>
+<p class="dnr-empty">Nothing matches the filters. <a href="/plants">Show all plants</a>.</p>
+
 <label class="dnr-chip"><input type="checkbox" checked>Sunny</label>
 <button type="button" class="dnr-chip" aria-pressed="false">Shade</button>
 
@@ -144,6 +166,8 @@ files does not matter then.
 - `dnr-chip` is for any number of choices, `dnr-segment` for one of a few. A chosen chip has a checked input, `aria-pressed="true"`
   or, on a link, `aria-current`.
 - `dnr-table-scroll` keeps a wide table inside the page on a phone. `tabindex="0"` lets a keyboard scroll it, and the region needs a name.
+- `dnr-empty` says what is missing and what to do about it. When a filter empties a list without a new page, give the place of the
+  list `role="status"`, so a screen reader says so too.
 - `<details>` with the same `name` close each other.
 - `command="show-modal"` opens a dialog without JavaScript from Chrome 135, Firefox 144 and Safari 26.2. For older browsers add
   `button.onclick = () => dialog.showModal()`. Esc closes it, and `<form method="dialog">` puts the value of the button in `dialog.returnValue`.

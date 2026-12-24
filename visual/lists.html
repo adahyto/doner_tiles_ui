@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Page for the visual tests of the select arrow, check, crumbs and empty: only styles/doner-tiles.css, no web fonts or remote images. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doner-tiles-ui lists fixture</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 24px; font-family: "DejaVu Sans", sans-serif; color: var(--dnr-text); background: var(--dnr-page); }
+      body > *, .dnr-tile > * { max-width: 640px; margin-bottom: 20px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumbs">
+      <ol class="dnr-crumbs">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#plants">Plants</a></li>
+        <li aria-current="page">Basil on the green windowsill</li>
+      </ol>
+    </nav>
+    <div class="dnr-tile">
+      <div class="row">
+        <div class="dnr-field"><label for="place">Place</label><select class="dnr-input" id="place"><option>Kitchen</option><option>Living room, on the shelf by the big window</option></select></div>
+        <div class="dnr-field"><label for="off">Not now</label><select class="dnr-input" id="off" disabled><option>Living room, on the shelf by the big window</option></select></div>
+        <div class="dnr-field"><label for="many">Any number</label><select class="dnr-input" id="many" multiple size="2"><option selected>Sun</option><option>Shade</option></select></div>
+        <div class="dnr-field"><label for="name">Name</label><input class="dnr-input" id="name" value="Basil" /></div>
+      </div>
+      <div>
+        <label class="dnr-check"><input type="checkbox" id="water" checked />Remind me about water</label>
+        <label class="dnr-check"><input type="checkbox" id="terms" /> I have read <a href="#rules">the rules of the windowsill</a> and I know that a plant without water does not live long, also in winter</label>
+        <label class="dnr-check"><input type="checkbox" disabled />Not for this plant</label>
+        <label class="dnr-check"><input type="radio" name="pot" id="clay" checked />Clay pot</label>
+        <label class="dnr-check"><input type="radio" name="pot" id="plastic" />Plastic pot</label>
+      </div>
+      <div class="dnr-empty" id="with-button"><h2>No plants yet</h2><p>The first one is the hardest.</p><button type="button" class="dnr-btn dnr-btn--accent dnr-btn--small">Add a plant</button></div>
+    </div>
+    <p class="dnr-empty" id="sentence">Nothing matches the filters. <a href="#all">Show all plants</a>.</p>
+  </body>
+</html>

@@ -67,7 +67,7 @@ h1, h2, h3 {
     font-optical-sizing: auto;
 }
 
-p, a, span, button, label, select, input, output, summary, table {
+p, a, span, button, label, select, input, output, summary, table, li {
     font-family: "Gothic A1", sans-serif;
 }
 
@@ -209,7 +209,7 @@ code {
 }
 
 /* native selects size and place their arrow differently in every browser (tiny in Safari),
-   so the arrow is drawn here: a chevron of two gradients in the text color */
+   so the arrow is drawn here, the same as in the library's select */
 .config-box select {
     appearance: none;
     min-width: 8.5em;
@@ -218,12 +218,12 @@ code {
     line-height: 1.2;
     cursor: pointer;
     background-image:
-        linear-gradient(45deg, transparent 50%, currentColor 50%),
-        linear-gradient(135deg, currentColor 50%, transparent 50%);
+        linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%),
+        linear-gradient(-45deg, transparent 42%, currentColor 42% 58%, transparent 58%);
     background-position:
         calc(100% - 20px) 50%,
-        calc(100% - 15px) 50%;
-    background-size: 5px 5px;
+        calc(100% - 14px) 50%;
+    background-size: 6px 6px;
     background-repeat: no-repeat;
 }
 

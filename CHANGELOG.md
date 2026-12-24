@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.2.0
+
+New:
+
+- `dnr-check`: a checkbox or a radio with its text beside it, however many lines the text has.
+- `dnr-crumbs`: breadcrumbs, a list of links with arrows that screen readers do not read out.
+- `dnr-empty`: what stands where a list would be: a sentence, or a heading with a button.
+
+Changed:
+
+- `dnr-input` on a `<select>` has an arrow of its own, the same in every browser, and is as tall as an `<input>`. In high
+  contrast mode and on `multiple` or `size` lists nothing changes.
+- If your page sets its own `padding` on selects, leave 2.3em on the right for the arrow. If it sets `background`, change
+  it to `background-color`, or the arrow goes away.
+
 ## 3.1.1
 
 - `dnr-field` and `dnr-input` never get wider than their place: a long option of a `<select>` (Safari), a date in a
