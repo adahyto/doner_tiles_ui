@@ -2,8 +2,9 @@
    Not a flex box: that would cut a sentence with a link into columns. */
 .dnr-check {
     display: block;
-    min-height: var(--dnr-control-height, auto);
-    align-content: center;
+    /* up to the height of a control. Not a min-height: Safari keeps the old height of a grid item that has one
+       when the page gets wider or narrower, and the text runs over what is below. */
+    padding-block: max(0px, (var(--dnr-control-height, 0px) - 1.5em) / 2);
     padding-inline-start: 1.85em;
     line-height: 1.5;
     overflow-wrap: anywhere;

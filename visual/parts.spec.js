@@ -183,3 +183,45 @@ test("high contrast mode: the slider and the bar of the browser, a line only und
   const lines = await page.locator("nav.dnr-nav a").evaluateAll((all) => all.map((a) => getComputedStyle(a).textDecorationLine));
   expect(lines).toEqual(["underline", "none", "none"]);
 });
+
+// a page gets wider and narrower when a phone is turned: every part has to be as tall as on a page opened at that width.
+// Safari keeps the old height of a grid item that has a min-height. A button or a chip of many lines, straight in a grid,
+// still has that; a check does not, its text is the longest.
+for (const engine of [chromium, firefox, webkit]) {
+  test(`parts are laid out again after the width changes: ${engine.name()}`, async () => {
+    const browser = await engine.launch();
+    const heights = (page, but = "none") => page.evaluate((b) => [...document.querySelectorAll(`#turn > :not(${b})`)].map((e) => `${e.className}: ${Math.round(e.getBoundingClientRect().height)}`), but);
+    for (const [touch, display] of [[false, "block"], [false, "grid"], [true, "block"], [true, "grid"]]) {
+      const open = async (width) => {
+        const page = await browser.newPage({ viewport: { width, height: 900 } });
+        await page.goto(FIXTURE);
+        await page.evaluate(([t, d]) => {
+          const text = "Remind me about water also in winter, when the soil dries slowly and the days are short";
+          document.body.innerHTML = `<div id="turn"${t ? ' class="touch"' : ""}>
+            <label class="dnr-check"><input type="checkbox">${text}</label>
+            <label class="dnr-check"><input type="checkbox">${text}, <a href="#x">more about it</a></label>
+            <label class="dnr-chip"><input type="checkbox">${text}</label>
+            <nav class="dnr-nav"><a href="#a">${text}</a></nav>
+            <button class="dnr-btn">${text}</button>
+            <ol class="dnr-steps"><li>${text}</li><li>${text}</li></ol>
+            <div class="dnr-alert">${text}</div>
+            <p class="dnr-empty">${text}</p>
+          </div>`;
+          Object.assign(document.querySelector("#turn").style, { display: d, gap: "16px" });
+        }, [touch, display]);
+        return page;
+      };
+      const [narrow, wide] = [await open(320), await open(1200)];
+      const known = engine === webkit && touch && display === "grid" ? ".dnr-btn, .dnr-chip" : "none";
+      const [small, large] = [await heights(narrow, known), await heights(wide, known)];
+      expect(small).not.toEqual(large);
+      await narrow.setViewportSize({ width: 1200, height: 900 });
+      await wide.setViewportSize({ width: 320, height: 900 });
+      await narrow.waitForTimeout(150);
+      await wide.waitForTimeout(150);
+      expect.soft(await heights(narrow, known), `wider, touch ${touch}, ${display}`).toEqual(large);
+      expect.soft(await heights(wide, known), `narrower, touch ${touch}, ${display}`).toEqual(small);
+    }
+    await browser.close();
+  });
+}
