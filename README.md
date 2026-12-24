@@ -5,7 +5,7 @@
 Lightweight CSS library designed to help you build esthetic tile-based interfaces effortlessly.
 Check out the repo and add your themes to match your project or build tiles CSS excluding some components.
 
-Tiles, buttons, badges, form fields, checkboxes, alerts, switches, filters, tables, folded sections, breadcrumbs, empty states and dialogs in seven themes, each with a light and a dark scheme. No JavaScript.
+Tiles, buttons, badges, form fields, checkboxes, sliders, alerts, switches, filters, tables, folded sections, menus, breadcrumbs, steps, progress bars, empty states and dialogs in seven themes, each with a light and a dark scheme. No JavaScript.
 Take one stylesheet with everything, or only the [files of the components you use](#only-what-you-use).
 
 [![The same tile in five of the themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
@@ -62,7 +62,7 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 
 | File | Classes |
 | --- | --- |
-| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table`, `details`, `crumbs` and `empty` (not needed for `tile`, `button`, `segment`, `check` and `dialog`) |
+| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table`, `details`, `crumbs`, `steps`, `range`, `progress` and `empty` (not needed for `tile`, `button`, `file`, `segment`, `check`, `nav` and `dialog`) |
 | `tile.css` | `dnr-tile`, `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions` |
 | `button.css` | `dnr-btn`, `dnr-btn--accent`, `dnr-btn--small` |
 | `button-hover.css` | the [`data-dnr-hover`](#button-hover) values; goes after `button.css` |
@@ -70,11 +70,16 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 | `alert.css` | `dnr-alert` |
 | `field.css` | `dnr-field`, `dnr-field-hint`, `dnr-input` |
 | `check.css` | `dnr-check` |
+| `range.css` | `dnr-range` |
+| `file.css` | `dnr-file`, together with `dnr-btn` |
 | `segment.css` | `dnr-segment` |
 | `chip.css` | `dnr-chip` |
 | `table.css` | `dnr-table`, `dnr-table-num`, `dnr-table-scroll` |
 | `details.css` | `dnr-details` |
+| `nav.css` | `dnr-nav` |
 | `crumbs.css` | `dnr-crumbs` |
+| `steps.css` | `dnr-steps` |
+| `progress.css` | `dnr-progress` |
 | `empty.css` | `dnr-empty` |
 | `dialog.css` | `dnr-dialog`; its inside is made of the parts of `tile.css` |
 
@@ -116,6 +121,8 @@ files does not matter then.
 - A `<select>` with `dnr-input` has the library's arrow. A page that sets its own `padding` on selects leaves 2.3em on the right
   for it, and uses `background-color`, not `background`.
 - `dnr-check` goes on the `<label>`, with the checkbox or the radio as its first child.
+- Several choices under one name are a `<fieldset class="dnr-field">` with a `<legend>`.
+- The `title` of a disabled `<button>` shows under a mouse only. A phone and a keyboard never see it, so what matters goes into the text of the page too.
 - An alert that appears after the page has loaded needs `role="status"`, or `role="alert"` when it is urgent, to be
   read out by screen readers.
 
@@ -172,6 +179,38 @@ files does not matter then.
 - `command="show-modal"` opens a dialog without JavaScript from Chrome 135, Firefox 144 and Safari 26.2. For older browsers add
   `button.onclick = () => dialog.showModal()`. Esc closes it, and `<form method="dialog">` puts the value of the button in `dialog.returnValue`.
 
+## Menus, steps, sliders, progress, files
+
+```html
+<nav class="dnr-nav" aria-label="Main">
+  <a href="/plants" aria-current="page">Plants</a>
+  <a href="/water">Watering</a>
+</nav>
+
+<ol class="dnr-steps" role="list">
+  <li><h3>Pick a plant</h3><p>Basil is easy.</p></li>
+  <li aria-current="step"><h3>Pick a pot</h3></li>
+  <li><h3>Water it</h3></li>
+</ol>
+
+<div class="dnr-field">
+  <label for="light">Light</label>
+  <input class="dnr-range" type="range" id="light" min="0" max="10">
+</div>
+
+<progress class="dnr-progress" value="3" max="5" aria-label="Plants watered">3 of 5</progress>
+
+<label class="dnr-btn dnr-file">Add a photo<input type="file" accept="image/*"></label>
+```
+
+- `dnr-nav` goes on `<nav>` or on a `<ul>` in it. It wraps on a phone instead of scrolling. It also styles buttons with `role="tab"` and
+  `aria-selected`; switching the panels is up to your script.
+- `dnr-steps` without `aria-current` is a plain numbered list, for "how it works". The numbers are those of the `<ol>`, `start` included.
+  `role="list"` is for Safari, which forgets that a list without bullets is a list. A check mark alone does not tell everyone that a step is done, a word does.
+- `dnr-range` shows no value: put it in the text next to the label, or in an `<output>` that your script fills.
+- A `<progress>` without `value` keeps the moving bar of the browser, in the accent color. `data-dnr-tone="ok"` and the other tones color a bar.
+- `dnr-file` does not show the name of the picked file, that takes a script. Without one use `<input type="file" class="dnr-input">`, the browser shows the name there.
+
 ## Themes and dark mode
 
 | Theme | Look |
@@ -227,6 +266,30 @@ Set the variables on the same element as the theme, both schemes at once:
 [doner.cloud](https://doner.cloud) is `neuromorphism` in its own colors; the demo shows the seven variables it sets.
 `neuromorphism` is one color with a darker and a lighter shadow, so change them together: `--dnr-page` and
 `--dnr-surface` (the same color), `--dnr-shade`, `--dnr-glint`.
+
+### Sizes and the chosen color
+
+These are not set by any theme. Without them everything is as it was:
+
+| Variable | Used for | Without it |
+| --- | --- | --- |
+| `--dnr-control-height` | smallest height of `dnr-btn`, `dnr-input`, `dnr-chip`, `dnr-check`, `dnr-segment`, `dnr-nav` and `dnr-range` | as tall as the text needs |
+| `--dnr-control-height-small` | the same for `dnr-btn--small` | as tall as the text needs |
+| `--dnr-btn-padding`, `--dnr-btn-weight` | padding and font weight of `dnr-btn` (the small button has its own padding) | `15px 25px`, the weight of the text around |
+| `--dnr-field-radius` | corners of `dnr-input` | those of the button, at most `1.4em` |
+| `--dnr-chosen`, `--dnr-chosen-contrast` | background and text of a chosen `dnr-chip` or `dnr-segment` | text and background swapped |
+
+For a page used with fingers, with choices in the accent color:
+
+```css
+:root {
+  --dnr-control-height: 44px;
+  --dnr-control-height-small: 36px;
+  --dnr-btn-padding: 8px 18px; /* the default is already taller than 44px */
+  --dnr-chosen: var(--dnr-accent);
+  --dnr-chosen-contrast: var(--dnr-accent-contrast);
+}
+```
 
 ### Rules of your page win
 
@@ -344,7 +407,7 @@ Create `app/src/components/<name>/index.css`. A component
 
 - reads only variables of the themes and of the base, so no theme has to change,
 - works without JavaScript, on the native HTML element when there is one,
-- has at most 350 B after gzip and AA contrast in every theme (both are tested).
+- has at most 450 B after gzip and AA contrast in every theme (both are tested).
 
 ## Migrating from 2.x
 

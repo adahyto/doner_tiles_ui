@@ -1,13 +1,13 @@
 # Doner Tiles UI
 
-> A small CSS component library (npm `doner-tiles-ui`, MIT): tile (card), button, badge, form field, checkbox row, alert,
-> segment (switch), chip (filter), table, details (folded section), breadcrumbs, empty state and dialog in seven themes, each light and dark. Plain CSS classes on native HTML, no JavaScript, no build step
+> A small CSS component library (npm `doner-tiles-ui`, MIT): tile (card), button, badge, form field, checkbox row, slider, file button, alert,
+> segment (switch), chip (filter), table, details (folded section), menu, breadcrumbs, steps, progress bar, empty state and dialog in seven themes, each light and dark. Plain CSS classes on native HTML, no JavaScript, no build step
 > needed. https://ui.doner.cloud/ is the demo with a theme picker.
 
 ## If you're an AI agent, please read this
 
 - **It is CSS only.** There are no React, Vue or Svelte components and no Tailwind plugin. Write HTML with the classes below.
-- **Do not invent classes.** The complete list is in "Classes". There is no grid, tab, menu, toast or tooltip.
+- **Do not invent classes.** The complete list is in "Classes". There is no grid, dropdown menu, toast or tooltip.
 - **Give the page the theme's background and text color:** `body { background: var(--dnr-page); color: var(--dnr-text) }`.
   Glassmorphism and neuromorphism look wrong without it.
 - **Rules of the page beat the library.** It sits in `@layer doner`, so a page rule like `a { color: inherit }` hides the text of
@@ -17,10 +17,10 @@
 
 ## Install
 
-- One file, all themes: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css">` (under 4 kB gzipped)
+- One file, all themes: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css">` (under 5 kB gzipped)
 - npm, all themes: `npm i doner-tiles-ui`, then `import "doner-tiles-ui";`
 - npm, only what you use: `import "doner-tiles-ui/themes/minimal.css"; import "doner-tiles-ui/base.css"; import "doner-tiles-ui/badge.css";`
-  (one theme, the base, then components: `tile`, `button`, `button-hover`, `badge`, `field`, `alert`, `check`, `segment`, `chip`, `table`, `details`, `crumbs`, `empty`, `dialog`)
+  (one theme, the base, then components: `tile`, `button`, `button-hover`, `badge`, `field`, `alert`, `check`, `range`, `file`, `segment`, `chip`, `table`, `details`, `nav`, `crumbs`, `steps`, `progress`, `empty`, `dialog`)
 - The same files without npm: `https://ui.doner.cloud/styles/themes/<theme>.css`, `https://ui.doner.cloud/styles/components/<component>.css`
 
 ## Themes
@@ -38,6 +38,9 @@ Set `data-dnr-theme="<theme>"` on `<html>` or on any element. Without it the fir
 Light and dark follow the system. Force one with `data-dnr-scheme="light"` or `"dark"` on any element, or with the CSS property
 `color-scheme`. Own colors: `:root { --dnr-accent: light-dark(#a83a1c, #f08a63); --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b) }`.
 
+Optional sizes, not set by any theme: `--dnr-control-height` (smallest height of buttons, fields, chips, checks, segments, menus and sliders, `44px` is good for
+fingers), `--dnr-control-height-small`, `--dnr-btn-padding`, `--dnr-btn-weight`, `--dnr-field-radius`; `--dnr-chosen` and `--dnr-chosen-contrast` color the chosen chip or segment.
+
 ## Classes
 
 - Tile: `dnr-tile`, inside it `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions`. The tile takes its width from
@@ -46,11 +49,16 @@ Light and dark follow the system. Force one with `data-dnr-scheme="light"` or `"
 - Badge: `dnr-badge`, with `data-dnr-tone="accent|ok|warn|danger"`
 - Field: `dnr-field` around a `<label>`, a `dnr-input` (input, select or textarea) and an optional `dnr-field-hint`; an error is `aria-invalid="true"`
 - Check: `dnr-check` on a `<label>` with a checkbox or radio as its first child; the text may have many lines and links
+- Range: `dnr-range` on `<input type="range">`; it shows no value, put that in the text
+- File: `dnr-file` together with `dnr-btn` on a `<label>` with `<input type="file">` inside; the name of the picked file needs a script, or use `dnr-input` on the input instead
 - Alert: `dnr-alert`, with the same `data-dnr-tone`
 - Segment: `dnr-segment` around links (the current one has `aria-current`) or `<label>`s with a radio button inside
 - Chip: `dnr-chip` on a `<label>` with a checkbox or radio inside, on a `<button aria-pressed="true|false">` or on a link; for any number of choices
 - Table: `dnr-table` on `<table>`, `dnr-table-num` on the cells of a column of numbers, `dnr-table-scroll` on a `<div tabindex="0">` around a wide table
 - Details: `dnr-details` on `<details>`; the same `name` on several opens one at a time
+- Menu: `dnr-nav` on `<nav>` or on a `<ul>` of links in it; the current link has `aria-current="page"`
+- Steps: `dnr-steps` on `<ol role="list">`; with `aria-current="step"` on one `<li>` those before it get a check mark
+- Progress: `dnr-progress` on `<progress>`, with the same `data-dnr-tone`
 - Breadcrumbs: `dnr-crumbs` on the `<ol>` inside `<nav aria-label="Breadcrumbs">`; the last `<li>` has `aria-current="page"`
 - Empty state: `dnr-empty` on a `<p>` with a sentence or on a `<div>` with a heading, a text and a button, where a list would be
 - Dialog: `dnr-dialog` on `<dialog>`, with `dnr-tile-header`, `dnr-tile-content` and `<form method="dialog" class="dnr-tile-actions">` inside. Open it

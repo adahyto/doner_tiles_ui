@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Page for the visual tests of file, nav, steps, range, progress and the size variables: only styles/doner-tiles.css, no web fonts or remote images. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doner-tiles-ui parts fixture</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 24px; font-family: "DejaVu Sans", sans-serif; color: var(--dnr-text); background: var(--dnr-page); }
+      body > *, .dnr-tile > * { max-width: 640px; margin-bottom: 20px; }
+      .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+      /* what a page made for fingers sets */
+      .touch { --dnr-control-height: 44px; --dnr-control-height-small: 36px; --dnr-btn-padding: 8px 18px; --dnr-btn-weight: 700; --dnr-field-radius: 6px; --dnr-chosen: var(--dnr-accent); --dnr-chosen-contrast: var(--dnr-accent-contrast); }
+    </style>
+  </head>
+  <body>
+    <nav class="dnr-nav" aria-label="Main">
+      <a href="#plants" aria-current="page">Plants</a>
+      <a href="#water">Watering</a>
+      <a href="#shop">Shopping list</a>
+    </nav>
+    <div class="dnr-tile">
+      <ul class="dnr-nav" id="list-nav">
+        <li><a href="#week">Week</a></li>
+        <li><button type="button" aria-current="true">Month</button></li>
+      </ul>
+      <ol class="dnr-steps" role="list" id="progressing">
+        <li><strong>Pick a plant</strong><p>Basil is easy.</p></li>
+        <li aria-current="step"><strong>Pick a pot</strong><p>With a hole at the bottom.</p></li>
+        <li><strong>Water it</strong><p>When the top of the soil is dry.</p></li>
+      </ol>
+      <ol class="dnr-steps" role="list" id="plain" start="4">
+        <li>Turn it to the light</li>
+        <li>Pick the leaves</li>
+      </ol>
+      <div class="dnr-field"><label for="light">Light</label><input class="dnr-range" type="range" id="light" value="30" /></div>
+      <input class="dnr-range" type="range" id="off" aria-label="Not now" disabled />
+      <progress class="dnr-progress" id="watered" value="60" max="100" aria-label="Watered">60%</progress>
+      <progress class="dnr-progress" data-dnr-tone="ok" value="1" aria-label="Fed">all</progress>
+      <div class="row">
+        <label class="dnr-btn dnr-file" id="photo">Add a photo<input type="file" id="photo-input" accept="image/*" /></label>
+        <label class="dnr-btn dnr-btn--accent dnr-btn--small dnr-file">Small one<input type="file" /></label>
+        <label class="dnr-btn dnr-file" id="photo-off">Not now<input type="file" disabled /></label>
+        <button type="button" class="dnr-btn" id="disabled" disabled title="Pick a plant first">Water</button>
+      </div>
+    </div>
+    <div class="dnr-tile touch">
+      <div class="row">
+        <button type="button" class="dnr-btn" id="t-btn">Save</button>
+        <button type="button" class="dnr-btn dnr-btn--small" id="t-small">Edit</button>
+        <label class="dnr-chip" id="t-chip"><input type="checkbox" checked />Sunny</label>
+        <button type="button" class="dnr-chip" aria-pressed="false">Shade</button>
+        <span class="dnr-segment" role="radiogroup" aria-label="View"><label><input type="radio" name="view" checked />List</label><label><input type="radio" name="view" />Map</label></span>
+        <label class="dnr-check" id="t-check"><input type="checkbox" checked />Remind me</label>
+      </div>
+      <fieldset class="dnr-field" id="group">
+        <legend>Place</legend>
+        <input class="dnr-input" id="t-input" value="Kitchen" aria-label="Room" />
+        <select class="dnr-input" id="t-select" aria-label="Window"><option>South</option></select>
+        <textarea class="dnr-input" aria-label="Notes" rows="2">Basil on the green windowsill, next to the mint</textarea>
+      </fieldset>
+    </div>
+  </body>
+</html>

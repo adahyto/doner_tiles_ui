@@ -78,7 +78,7 @@ test("llms.txt and the theme picker know every theme, llms.txt every component a
   for (const component of names("styles/components")) assert.ok(llms.includes(component), `llms.txt misses ${component}`);
   const classes = new Set(read("styles/doner-tiles.css").match(/(?<=\.)dnr-[\w-]+/g));
   for (const name of classes) assert.ok(llms.includes(`\`${name}\``), `llms.txt misses the class ${name}`);
-  for (const [name] of llms.matchAll(/\bdnr-[a-z-]+(?<!-)(?=[`" ])/g)) {
+  for (const [name] of llms.matchAll(/(?<!--)\bdnr-[a-z-]+(?<!-)(?=[`" ])/g)) {
     assert.ok(classes.has(name) || /^dnr-(theme|scheme|tone)$/.test(name), `llms.txt has an unknown class ${name}`);
   }
 });

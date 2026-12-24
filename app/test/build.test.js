@@ -219,14 +219,14 @@ test("config hover must be a known preset and needs the button", () => {
 
 const gzip = (css) => zlib.gzipSync(css, { level: 9 }).length;
 
-test("a small component stays small: 350 B after gzip", () => {
+test("a small component stays small: 450 B after gzip", () => {
   // the button is older than the limit
   for (const component of listComponents().filter((c) => c !== "button")) {
     const css = minifyCss(fs.readFileSync(path.join(APP_DIR, "src/components", component, "index.css"), "utf8"));
-    assert.ok(gzip(css) <= 350, `${component}: ${gzip(css)} B`);
+    assert.ok(gzip(css) <= 450, `${component}: ${gzip(css)} B`);
   }
-  assert.ok(gzip(files.get("components/button.css")) <= 700, "button without the hover presets");
-  assert.ok(gzip(files.get("doner-tiles.css")) <= 4000, "everything");
+  assert.ok(gzip(files.get("components/button.css")) <= 750, "button without the hover presets");
+  assert.ok(gzip(files.get("doner-tiles.css")) <= 5000, "everything");
 });
 
 test("the base joins a build by itself, only when a component needs it", () => {

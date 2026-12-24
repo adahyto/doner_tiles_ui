@@ -12,7 +12,7 @@
 .dnr-segment > * {
     position: relative;
     padding: 0 .9em;
-    line-height: 2.5rem;
+    line-height: max(2.5rem, var(--dnr-control-height, 0px));
     color: inherit;
     text-decoration: none;
 }
@@ -22,8 +22,8 @@
 }
 
 .dnr-segment > :is([aria-current], :has(:checked)) {
-    color: Canvas;
-    background-color: var(--dnr-text);
+    color: var(--dnr-chosen-contrast, Canvas);
+    background-color: var(--dnr-chosen, var(--dnr-text));
 }
 
 .dnr-segment > :is(:focus-visible, :has(:focus-visible)) {
