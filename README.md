@@ -288,8 +288,8 @@ A closed `dnr-details` is printed closed. Colors that your page sets itself shou
 | `material` | flat cards with soft elevation |
 | `glassmorphism` | frosted translucent tiles over a gradient page |
 | `minimal` | hairline borders, no shadows |
-| `poster` | flat paper and ink, thick lines, square corners (the look of [doner.cloud](https://doner.cloud) until December 2026) |
-| `pricetag` | a shop shelf label: white tiles on a grey-green shelf, petrol accent ([urlhub.cloud](https://urlhub.cloud) uses it) |
+| `poster` | a printed poster: tiles are fields of one color, yellow or, in the dark scheme, brick; no frames, square corners |
+| `pricetag` | a shop shelf label: a yellow strip along the top, a dashed edge, a petrol accent |
 
 The first theme of a build applies to the whole page. Any other theme in the file can be set on `<html>` or on any element:
 
@@ -419,6 +419,7 @@ The base works these out from the ones above. A theme or a page may set them too
 | --- | --- |
 | `--dnr-muted`, `--dnr-line` | quiet text (hints, placeholders), hairlines |
 | `--dnr-well`, `--dnr-well-border`, `--dnr-well-shadow` | what you type into: background, border, shadow |
+| `--dnr-menu-shadow` | shadow of `dnr-menu`, that of the tile unless set |
 | `--dnr-ok`, `--dnr-warn`, `--dnr-danger` | state colors |
 | `--dnr-tone`, `--dnr-tint` | the color picked with `data-dnr-tone` and its pale background |
 

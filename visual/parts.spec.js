@@ -102,6 +102,8 @@ for (const engine of [chromium, firefox, webkit]) {
   test(`a file button, a slider and a disabled button: ${engine.name()}`, async () => {
     const browser = await engine.launch();
     const page = await browser.newPage({ viewport: { width: 700, height: 900 }, reducedMotion: "reduce" });
+    // Playwright catches the file picker only once something listens: a listener added together with the click may be too late
+    page.on("filechooser", () => {});
     await page.goto(FIXTURE);
 
     // a click at the very edge of the button opens the file picker

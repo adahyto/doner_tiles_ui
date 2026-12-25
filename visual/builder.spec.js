@@ -4,6 +4,8 @@ import { DEMO, openDemo } from "./demo.js";
 
 for (const engine of [chromium, firefox, webkit]) {
   test(`build your own set: ${engine.name()}`, async () => {
+    // one long walk through the whole form: over 30 s in WebKit on a busy machine
+    test.slow();
     const browser = await engine.launch();
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
     const problems = await openDemo(page);
@@ -25,7 +27,7 @@ for (const engine of [chromium, firefox, webkit]) {
     // the theme, more themes, the hover
     await page.locator("#builderTheme").selectOption("poster");
     await expect(code).toContainText(':root,[data-dnr-theme="poster"]{');
-    await expect.poll(background).toBe("rgb(168, 58, 28)");
+    await expect.poll(background).toBe("rgb(28, 26, 36)");
     await page.locator("#builder summary", { hasText: "More themes" }).click();
     await expect(page.locator('[name="moreThemes"][value="poster"]')).toBeDisabled();
     await page.locator('[name="moreThemes"][value="minimal"]').check();
@@ -38,11 +40,11 @@ for (const engine of [chromium, firefox, webkit]) {
 
     // own colors start from those of the theme; a pair that is hard to read gets a warning
     await page.locator('[name="ownColors"]').check();
-    await expect(page.locator("#builderAccent")).toHaveValue("#a83a1c");
+    await expect(page.locator("#builderAccent")).toHaveValue("#1c1a24");
     await page.locator("#builderAccent").fill("#ffd23f");
-    await expect(code).toContainText("--dnr-accent:light-dark(#ffd23f,#f08a63)");
+    await expect(code).toContainText("--dnr-accent:light-dark(#ffd23f,#f6c935)");
     await expect.poll(background).toBe("rgb(255, 210, 63)");
-    await expect(page.locator("#builderWarning")).toContainText("light 1.44:1");
+    await expect(page.locator("#builderWarning")).toContainText("light 1.30:1");
     await page.locator("#builderAccentText").fill("#111111");
     await expect(page.locator("#builderWarning")).toBeHidden();
 
