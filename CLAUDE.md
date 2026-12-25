@@ -9,7 +9,8 @@ data, server addresses or keys in it. Code, comments, README and CHANGELOG are i
 - `app/src/components/base/` – what the small components share, worked out from the theme.
 - `app/src/components/<name>/index.css` – a component; subfolders are its parts and go into the same single file.
 - `app/doner.js` – the generator, `app/build-styles.js` – builds `styles/`, which is committed. Never edit `styles/` by hand.
-- `index.html`, `app/index.css`, `app/demo.js` – the demo. `visual/` – screenshot and contrast tests.
+- `app/css.js` – what the generator and the demo share, without imports of Node; `composeCss` makes one file of the single ones.
+- `index.html`, `app/index.css`, `app/demo.js`, `app/builder.js` ("Build your own set") – the demo. `visual/` – screenshot and contrast tests.
 
 ## Commands
 
@@ -42,7 +43,7 @@ not committed.
   after `button.css`.
 - The demo has a strict CSP: no inline scripts or `style` attributes, no requests to other sites.
 - Screenshots of the old fixture (`visual/fixture.html`) must not change when a component is added; new components go
-  to a fixture of their own, to `visual/controls.html`, `visual/content.html`, `visual/lists.html`, `visual/parts.html` or `visual/data.html`.
+  to a fixture of their own, to `visual/controls.html`, `visual/content.html`, `visual/lists.html`, `visual/parts.html`, `visual/data.html` or `visual/print.html`.
 - High contrast mode (`forced-colors`) drops background pictures of form fields, so the select arrow is inside
   `@media (forced-colors: none)`.
 - The same goes for sliders and progress bars: `dnr-range` and `dnr-progress` draw their own only inside that query.
@@ -52,6 +53,11 @@ not committed.
   `dnr-check` gets its height from padding. Buttons and chips of many lines straight in a grid still have it: `align-self: start` helps.
 - The whole file has a limit of 5000 B after gzip and is close to it. Measure with the Node of the CI (22): another zlib gives another
   size (Node 20 of Debian shows about 9 B less).
+- `print` is an extra (`EXTRA_COMPONENTS` in `app/doner.js`): a file of its own, always last, not in the files with everything, so it does not count for their limit.
+- In `print` only `color-scheme` is `!important`: an important rule of a layer beats the page, so nobody could change it back.
+- A new component also needs a chip and a sample in "Build your own set" (`index.html`); tests check the chips, the samples, the version in
+  `data-version` and that the builder makes the same CSS as the generator.
+- `app/builder.js` is a module and fetches files, so it does nothing from `file://`: tests open the demo with `visual/demo.js`, which has the CSP of the real page.
 - `dnr-menu` has no `display`: it would show a closed popover. A page that needs one sets it on `:popover-open`.
 - `justify-self: anchor-center` in `dnr-menu` looks needless in new browsers; Chrome before 144 and Firefox 147 need it, or the menu goes off the
   screen (crbug.com/438334710). The Playwright of the tests has newer ones, so no test fails without it.

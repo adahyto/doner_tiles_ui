@@ -10,7 +10,7 @@ Take one stylesheet with everything, or only the [files of the components you us
 
 [![The same tile in five of the themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
 
-Demo, with a theme picker and a generator for your own build: https://ui.doner.cloud/
+Demo, with a theme picker and a [builder that puts your own set in one file](https://ui.doner.cloud/#build): https://ui.doner.cloud/
 
 ## Install
 
@@ -58,6 +58,8 @@ import "doner-tiles-ui/button.css";
 import "doner-tiles-ui/badge.css";
 ```
 
+Or pick them on the demo and download one file: [Build your own set](https://ui.doner.cloud/#build).
+
 Without a bundler link the same files from `https://ui.doner.cloud/styles/themes/` and `https://ui.doner.cloud/styles/components/`.
 
 | File | Classes |
@@ -87,6 +89,7 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 | `hidden.css` | `dnr-hidden` |
 | `empty.css` | `dnr-empty` |
 | `dialog.css` | `dnr-dialog`; its inside is made of the parts of `tile.css` |
+| `print.css` | no classes; [the page on paper](#on-paper), goes after all the others and is not in `doner-tiles.css` |
 
 A lone theme file styles the whole page. With more of them set `data-dnr-theme` on `<html>`; the order of the theme
 files does not matter then.
@@ -259,6 +262,23 @@ files does not matter then.
 - Do not set `display` on a `dnr-menu`, a closed one would show. Use `.dnr-menu:popover-open { display: … }`.
 - `dnr-hidden` on a link that is not a "skip" link still shows it when it gets the focus, so nobody lands on something invisible.
 
+## On paper
+
+```js
+import "doner-tiles-ui";
+import "doner-tiles-ui/print.css";
+```
+
+Without a bundler: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/components/print.css">` after the other files. It works only when the
+page is printed or saved as a PDF:
+
+- dark text on white in every theme, also when the page is dark on the screen; shadows and frosted glass are gone, tiles get a thin border,
+- `dnr-btn`, `dnr-nav`, `dnr-menu` and `dnr-tile-actions` are not printed. To keep one: `@media print { .my-link { display: inline-flex } }`,
+- a tile, an alert or a table row goes to the next page in one piece if it fits there, and a wide table is not cut at its scroll box,
+- bars, sliders, steps and chosen chips keep their colors, which browsers otherwise leave out to save ink.
+
+A closed `dnr-details` is printed closed. Colors that your page sets itself should use `light-dark()`: a color for dark screens only stays as it is.
+
 ## Themes and dark mode
 
 | Theme | Look |
@@ -403,6 +423,8 @@ The base works these out from the ones above. A theme or a page may set them too
 | `--dnr-tone`, `--dnr-tint` | the color picked with `data-dnr-tone` and its pale background |
 
 ## Build your own CSS
+
+The quickest way is [on the demo](https://ui.doner.cloud/#build). The generator below makes the same file and also takes your own themes and components.
 
 Requires Node.js 18.17+, no dependencies.
 

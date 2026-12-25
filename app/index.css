@@ -371,3 +371,92 @@ code {
 .theme-css p {
     margin: 0 0 1em;
 }
+
+/* build your own set */
+
+.builder {
+    display: grid;
+    gap: 1.25em;
+}
+
+/* the display above would show it before the script is ready */
+.builder[hidden],
+.builder [hidden] {
+    display: none;
+}
+
+.builder > * {
+    min-width: 0;
+    margin: 0;
+}
+
+.builder__group {
+    display: grid;
+    gap: 1em;
+    padding: 0;
+    border: 0;
+}
+
+.builder__group legend {
+    margin-bottom: .6em;
+    padding: 0;
+    font-family: "Gothic A1", sans-serif;
+    font-weight: 600;
+}
+
+.builder .samples {
+    gap: 8px;
+}
+
+.builder .dnr-chip:has(:disabled) {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.builder__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
+    gap: 1em;
+}
+
+.builder input[type="color"] {
+    height: 2.75em;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.builder__preview {
+    overflow: hidden;
+    border: 1px solid var(--demo-line);
+    border-radius: var(--demo-radius);
+}
+
+.builder__result {
+    display: grid;
+    gap: .5em;
+}
+
+.builder__result > .dnr-btn {
+    justify-self: start;
+}
+
+/* on paper: the library's print.css does the rest */
+@media print {
+    .nav .config-box,
+    section:has(.builder),
+    .footer {
+        display: none;
+    }
+
+    .nav {
+        position: static;
+    }
+
+    .grid {
+        display: block;
+    }
+
+    .grid__element > section {
+        margin-bottom: 1.5rem;
+    }
+}

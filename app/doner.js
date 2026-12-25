@@ -1,6 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { BASE_VARIABLE, COLOR_VARS, contrastRatio, minifyCss, parseDeclarations, schemeValues } from "./css.js";
+
+export { contrastRatio, minifyCss, parseDeclarations, schemeValues };
 
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 
@@ -8,18 +11,14 @@ const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 const COLOR_PATTERN =
   /^(#[0-9a-f]{3,8}|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^;{}()]*\)|[a-z]+)$/i;
 
-const COLOR_VARS = {
-  accent: "--dnr-accent",
-  accentContrast: "--dnr-accent-contrast",
-  surface: "--dnr-surface",
-  text: "--dnr-text",
-};
-
 // pairs checked against WCAG AA for normal text
 const CONTRAST_PAIRS = [
   ["--dnr-accent-contrast", "--dnr-accent"],
   ["--dnr-text", "--dnr-surface"],
 ];
+
+// not in the files with everything: a page that is never printed does not need it
+export const EXTRA_COMPONENTS = ["print"];
 
 const HOVER_PRESET = /\.dnr-btn\[data-dnr-hover="([\w-]+)"\]\s*{([^}]*)}/g;
 const HOVER_PRESET_RULE =
@@ -33,59 +32,6 @@ const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 export class DonerError extends Error {}
 
-export function minifyCss(input) {
-  return input
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\s+/g, " ")
-    // a space before ":" may be a descendant combinator (".a :is(b)"), so only the space after it goes
-    .replace(/\s*([{};,>])\s*/g, "$1")
-    .replace(/;}/g, "}")
-    .replace(/:\s+/g, ":")
-    .replace(/\s*!\s*important/gi, "!important")
-    .trim();
-}
-
-export function parseDeclarations(body) {
-  const declarations = new Map();
-  for (const declaration of body.split(";")) {
-    const colon = declaration.indexOf(":");
-    if (colon === -1) continue;
-    const key = declaration.slice(0, colon).trim();
-    const value = declaration.slice(colon + 1).trim();
-    if (key && value) declarations.set(key, value);
-  }
-  return declarations;
-}
-
-// the light and the dark side of a value that is one whole light-dark(), or the value itself for both
-export function schemeValues(value) {
-  const inner = value.match(/^light-dark\((.*)\)$/s)?.[1];
-  if (inner === undefined) return [value, value];
-  let depth = 0;
-  let comma = -1;
-  for (let i = 0; i < inner.length; i++) {
-    if (inner[i] === "(") depth++;
-    if (inner[i] === ")") depth--;
-    // the first light-dark() has ended: the value has more parts
-    if (depth < 0) return [value, value];
-    if (inner[i] === "," && !depth) comma = i;
-  }
-  return [inner.slice(0, comma).trim(), inner.slice(comma + 1).trim()];
-}
-
-export function contrastRatio(a, b) {
-  const luminance = (hex) => {
-    const full = hex.length === 4 ? hex.replace(/\w/g, (c) => c + c) : hex;
-    const [r, g, b] = [1, 3, 5].map((i) => {
-      const c = parseInt(full.slice(i, i + 2), 16) / 255;
-      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
 export function listThemes(root = APP_DIR) {
   return fs
     .readdirSync(path.join(root, "src/themes"))
@@ -93,6 +39,8 @@ export function listThemes(root = APP_DIR) {
     .map((file) => file.slice(0, -4))
     .sort();
 }
+
+const isExtra = (component) => EXTRA_COMPONENTS.includes(component);
 
 // hover presets of the button component, in the order of the file
 export function listHoverPresets(root = APP_DIR) {
@@ -105,14 +53,14 @@ export function listComponents(root = APP_DIR) {
     .readdirSync(path.join(root, "src/components"), { recursive: true })
     .filter((file) => path.basename(file) === "index.css")
     .map((file) => path.dirname(file).split(path.sep).join("/"))
-    // the base comes first, the rest in alphabetical order
-    .sort((a, b) => (b === "base") - (a === "base") || (a < b ? -1 : 1));
+    // the base comes first, the extras that change other components last, the rest in alphabetical order
+    .sort((a, b) => (b === "base") - (a === "base") || isExtra(a) - isExtra(b) || (a < b ? -1 : 1));
 }
 
 // variables that src/components/base works out from the theme; a theme may set them itself
 export function listBaseVariables(root = APP_DIR) {
   const css = fs.readFileSync(path.join(root, "src/components/base/index.css"), "utf8");
-  return [...new Set([...css.matchAll(/(--dnr-[\w-]+)\s*:/g)].map(([, name]) => name))];
+  return [...new Set([...css.matchAll(BASE_VARIABLE)].map(([, name]) => name))];
 }
 
 const declarationsCss = (declarations) =>
@@ -174,7 +122,7 @@ export default class DonerClass {
 
   // the base is added by itself when a chosen component reads its variables
   #componentsWithBase() {
-    const components = this.#configJson.components.filter((c) => c !== "base");
+    const components = this.#configJson.components.filter((c) => c !== "base").sort((a, b) => isExtra(a) - isExtra(b));
     const css = components.map((c) => this.#componentCss(c)).join("");
     const needed =
       components.length < this.#configJson.components.length ||

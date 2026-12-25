@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-dnr-scheme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fixture: the page on paper</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <link rel="stylesheet" href="../styles/components/print.css" />
+    <style>
+      /* a page that sets its scheme itself */
+      :root { color-scheme: dark; }
+      body { margin: 0; padding: 16px; font: 16px/1.4 Arial, sans-serif; color: var(--dnr-text); background: var(--dnr-page); }
+      main { display: grid; gap: 16px; }
+      h2, h3 { font-size: 18px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="dnr-nav" aria-label="Pages"><a href="#a" aria-current="page">Plants</a><a href="#b">Watering</a></nav>
+      <div class="dnr-tile" id="tile">
+        <div class="dnr-tile-header"><h2>Green windowsill</h2></div>
+        <div class="dnr-tile-content">
+          <p>Six pots, two of them with <a href="#basil">basil</a>. <span class="dnr-badge" data-dnr-tone="ok">watered</span></p>
+          <div><label class="dnr-chip"><input type="checkbox" checked />Sunny</label> <label class="dnr-chip"><input type="checkbox" />Shade</label></div>
+          <dl class="dnr-facts"><dt>Place</dt><dd>Kitchen</dd><dt>Light</dt><dd>South</dd></dl>
+          <meter class="dnr-meter" id="meter" max="100" low="60" high="85" optimum="0" value="70" aria-label="Rain water used"></meter>
+          <progress class="dnr-progress" max="100" value="60" aria-label="Watered"></progress>
+          <ol class="dnr-steps" role="list"><li>Pick a plant</li><li aria-current="step">Pick a pot</li><li>Water it</li></ol>
+          <p class="dnr-alert" data-dnr-tone="warn">Water the basil today.</p>
+        </div>
+        <div class="dnr-tile-actions"><button type="button" class="dnr-btn">Edit</button></div>
+      </div>
+      <dl class="dnr-stats"><div><dt>Plants</dt><dd>124</dd></div><div data-dnr-tone="danger"><dt>Dry</dt><dd>7</dd></div></dl>
+      <div class="dnr-table-scroll" tabindex="0" role="region" aria-label="Watering">
+        <table class="dnr-table" data-dnr-scheme="dark">
+          <thead><tr><th scope="col">Plant</th><th scope="col">Place</th><th scope="col" class="dnr-table-num">Water, ml</th></tr></thead>
+          <tbody><tr><td>Basil</td><td>Kitchen</td><td class="dnr-table-num">120</td></tr><tr><td>Aloe</td><td>Living room</td><td class="dnr-table-num">40</td></tr></tbody>
+        </table>
+      </div>
+      <button type="button" class="dnr-btn dnr-btn--accent">Print</button>
+    </main>
+  </body>
+</html>

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { listComponents, listHoverPresets } from "../doner.js";
 
 // what search engines, link previews and AI assistants read of the demo, https://ui.doner.cloud
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -81,4 +82,18 @@ test("llms.txt and the theme picker know every theme, llms.txt every component a
   for (const [name] of llms.matchAll(/(?<!--)\bdnr-[a-z-]+(?<!-)(?=[`" ])/g)) {
     assert.ok(classes.has(name) || /^dnr-(theme|scheme|tone)$/.test(name), `llms.txt has an unknown class ${name}`);
   }
+});
+
+test("the builder on the demo offers every component and theme of this version", () => {
+  const values = (name) => [...html.matchAll(new RegExp(`name="${name}" value="([\\w-]+)"`, "g"))].map((match) => match[1]);
+  const order = [...new Set(listComponents().map((component) => component.split("/")[0]))].filter((name) => name !== "base");
+  // the order of the chips is the order in the file
+  order.splice(order.indexOf("button") + 1, 0, "button-hover");
+  assert.deepEqual(values("component"), order);
+  assert.deepEqual(values("moreThemes").sort(), names("styles/themes").sort());
+  const samples = [...html.matchAll(/data-for="([\w-]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(samples.sort(), order.filter((name) => name !== "button-hover").sort());
+  const hovers = html.match(/<select[^>]*id="builderHover"[\s\S]*?<\/select>/)[0].matchAll(/value="([\w-]+)"/g);
+  assert.deepEqual([...hovers].map((match) => match[1]), listHoverPresets());
+  assert.equal(html.match(/data-version="([^"]+)"/)[1], JSON.parse(read("package.json")).version);
 });
