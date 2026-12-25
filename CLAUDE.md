@@ -11,7 +11,8 @@ data, server addresses or keys in it. Code, comments, README and CHANGELOG are i
 - `app/doner.js` – the generator, `app/build-styles.js` – builds `styles/`, which is committed. Never edit `styles/` by hand.
 - `app/build-manifest.js` – builds `manifest.json` (committed, in the npm package) from the CSS, `src/components/<name>/about.json` and `src/variables.json`.
 - `app/css.js` – what the generator and the demo share, without imports of Node; `composeCss` makes one file of the single ones.
-- `index.html`, `app/index.css`, `app/demo.js`, `app/builder.js` ("Build your own set") – the demo. `visual/` – screenshot and contrast tests.
+- `index.html`, `app/index.css`, `app/demo.js`, `app/builder.js` ("Build your own set") – the demo. `app/recipes.js` – scripts for
+  people to copy (README, "Recipes"), not in the npm package: each block works alone, the same text is in the README and on the demo (a test compares). `visual/` – screenshot and contrast tests.
 
 ## Commands
 

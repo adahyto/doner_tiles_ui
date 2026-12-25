@@ -97,3 +97,15 @@ test("the builder on the demo offers every component and theme of this version",
   assert.deepEqual([...hovers].map((match) => match[1]), listHoverPresets());
   assert.equal(html.match(/data-version="([^"]+)"/)[1], JSON.parse(read("package.json")).version);
 });
+
+test("the recipes in the README and on the demo are the ones that run", () => {
+  const scripts = read("app/recipes.js").split(/\n(?=\/\/ (?:Tabs|File button|Slider):)/).map((script) => script.trim());
+  assert.equal(scripts.length, 3);
+  const readme = read("README.md").split("\n## Recipes\n")[1].split("\n## ")[0];
+  const page = html.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+  for (const script of scripts) for (const [name, text] of Object.entries({ readme, page })) assert.ok(text.includes(script), `${name}: ${script.split("\n")[0]}`);
+  const examples = [...readme.matchAll(/```html\n([\s\S]*?)\n```/g)].map((match) => match[1]);
+  assert.equal(examples.length, 4);
+  for (const example of examples) assert.ok(page.includes(example), example);
+  assert.ok(html.includes('<script src="app/recipes.js"></script>'));
+});
