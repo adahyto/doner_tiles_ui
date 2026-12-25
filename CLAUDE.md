@@ -58,6 +58,8 @@ not committed.
 - A new component also needs a chip and a sample in "Build your own set" (`index.html`); tests check the chips, the samples, the version in
   `data-version` and that the builder makes the same CSS as the generator.
 - `app/builder.js` is a module and fetches files, so it does nothing from `file://`: tests open the demo with `visual/demo.js`, which has the CSP of the real page.
+- A new theme has to differ in shape, not only in colors: put it next to the others before it goes in. The menu opens over a tile of the same
+  color, so a theme without a tile border needs a `--dnr-menu-shadow` that shows its edge.
 - `dnr-menu` has no `display`: it would show a closed popover. A page that needs one sets it on `:popover-open`.
 - `justify-self: anchor-center` in `dnr-menu` looks needless in new browsers; Chrome before 144 and Firefox 147 need it, or the menu goes off the
   screen (crbug.com/438334710). The Playwright of the tests has newer ones, so no test fails without it.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.6.0
+
+Two themes have a new look, they were too close to `neobrutalism` and `minimal`. If you use one of them, look at your pages after the update;
+to keep the old look stay on 3.5. Other themes and all classes are as before.
+
+- `poster`: every tile is a field of one color, yellow in the light scheme and brick in the dark one, without a frame. The accent is
+  ink in the light scheme and yellow in the dark one.
+- `pricetag`: a yellow strip along the top of a tile and a dashed edge, like a shelf label. Corners are 6px and not 12px, tiles have more
+  room inside.
+- `--dnr-menu-shadow`: the shadow of `dnr-menu`, the same as that of a tile unless a theme or your page sets another.
+
 ## 3.5.0
 
 Nothing that was there has changed, the file with everything is the same as in 3.4.0.

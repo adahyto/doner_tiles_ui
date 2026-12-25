@@ -34,8 +34,8 @@ Set `data-dnr-theme="<theme>"` on `<html>` or on any element. Without it the fir
 - `neobrutalism`: thick borders and hard shadows
 - `material`: flat surfaces with small shadows
 - `minimal`: thin borders, no shadows
-- `poster`: paper and ink, thick lines, square corners
-- `pricetag`: white tiles on a grey-green page, a petrol accent
+- `poster`: tiles are flat fields of color, yellow or (dark scheme) brick, without frames
+- `pricetag`: a shelf label: a yellow strip along the top of a tile, a dashed edge, a petrol accent
 
 Light and dark follow the system. Force one with `data-dnr-scheme="light"` or `"dark"` on any element, or with the CSS property
 `color-scheme`. Own colors: `:root { --dnr-accent: light-dark(#a83a1c, #f08a63); --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b) }`.

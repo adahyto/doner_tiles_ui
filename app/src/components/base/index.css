@@ -9,6 +9,8 @@
     --dnr-well: color-mix(in srgb, var(--dnr-text) 5%, Canvas);
     --dnr-well-border: 1px solid color-mix(in srgb, var(--dnr-text) 55%, transparent);
     --dnr-well-shadow: none;
+    /* a theme whose tile has no edge, or a drawing in its shadow, sets another one */
+    --dnr-menu-shadow: var(--dnr-tile-shadow);
     /* states; light-dark() follows the color-scheme too */
     --dnr-ok: light-dark(#28712e, #6fd99a);
     --dnr-warn: light-dark(#8a5200, #f2c26b);
