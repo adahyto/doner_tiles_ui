@@ -1,0 +1,32 @@
+{
+  "summary": "Names on the left, what they are on the right",
+  "classes": {
+    "dnr-facts": {
+      "summary": "the list, with dt and dd straight inside",
+      "on": [
+        "dl"
+      ],
+      "requires": [
+        {
+          "rule": "child",
+          "selector": "dt",
+          "level": "error"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "No <div> around a pair. One name may have several <dd>."
+  ],
+  "examples": [
+    {
+      "title": "Two facts",
+      "html": [
+        "<dl class=\"dnr-facts\">",
+        "  <dt>Place</dt><dd>Kitchen windowsill</dd>",
+        "  <dt>Light</dt><dd>South</dd>",
+        "</dl>"
+      ]
+    }
+  ]
+}

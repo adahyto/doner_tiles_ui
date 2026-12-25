@@ -1,0 +1,24 @@
+{
+  "summary": "A short label, e.g. a state",
+  "classes": {
+    "dnr-badge": {
+      "summary": "the label",
+      "attributes": [
+        {
+          "name": "data-dnr-tone"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Say the state in words too, a color alone is not enough."
+  ],
+  "examples": [
+    {
+      "title": "A state",
+      "html": [
+        "<span class=\"dnr-badge\" data-dnr-tone=\"ok\">Free</span>"
+      ]
+    }
+  ]
+}

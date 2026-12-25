@@ -1,0 +1,76 @@
+{
+  "summary": "A label, what you type into and a hint",
+  "classes": {
+    "dnr-field": {
+      "summary": "around them; a fieldset with a legend for several choices"
+    },
+    "dnr-input": {
+      "summary": "what you type into",
+      "on": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "attributes": [
+        {
+          "name": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "text": "the value is wrong; without it the browser marks it by itself after someone leaves the field"
+        },
+        {
+          "name": "aria-describedby",
+          "text": "the id of the hint"
+        },
+        {
+          "name": "multiple",
+          "text": "a select with it has no arrow"
+        },
+        {
+          "name": "size",
+          "text": "a select with it has no arrow"
+        }
+      ],
+      "requires": [
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "Give it a <label for> with its id."
+        }
+      ]
+    },
+    "dnr-field-hint": {
+      "summary": "a hint, or an error with the danger tone",
+      "attributes": [
+        {
+          "name": "data-dnr-tone"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "A page that sets its own padding on selects leaves 2.3em on the right for the arrow, and uses background-color, not background."
+  ],
+  "examples": [
+    {
+      "title": "An error",
+      "html": [
+        "<div class=\"dnr-field\">",
+        "  <label for=\"mail\">E-mail</label>",
+        "  <input class=\"dnr-input\" id=\"mail\" type=\"email\" autocomplete=\"email\" aria-invalid=\"true\" aria-describedby=\"mail-hint\">",
+        "  <span class=\"dnr-field-hint\" id=\"mail-hint\" data-dnr-tone=\"danger\">The @ is missing.</span>",
+        "</div>"
+      ]
+    },
+    {
+      "title": "A choice",
+      "html": [
+        "<div class=\"dnr-field\">",
+        "  <label for=\"pot\">Pot</label>",
+        "  <select class=\"dnr-input\" id=\"pot\"><option>Small</option><option>Large</option></select>",
+        "</div>"
+      ]
+    }
+  ]
+}

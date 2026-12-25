@@ -1,0 +1,49 @@
+{
+  "summary": "One of a few choices, side by side",
+  "classes": {
+    "dnr-segment": {
+      "summary": "around links, or around labels with a radio button",
+      "on": [
+        "nav",
+        "fieldset",
+        "div"
+      ],
+      "requires": [
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "Give it an aria-label, or a <legend>."
+        }
+      ]
+    }
+  },
+  "childAttributes": [
+    {
+      "name": "aria-current",
+      "text": "on the link of the current choice"
+    }
+  ],
+  "notes": [
+    "For more choices, or several at once, take chip."
+  ],
+  "examples": [
+    {
+      "title": "Links",
+      "html": [
+        "<nav class=\"dnr-segment\" aria-label=\"Language\">",
+        "  <a href=\"/\" aria-current=\"page\">EN</a>",
+        "  <a href=\"/pl/\" lang=\"pl\">PL</a>",
+        "</nav>"
+      ]
+    },
+    {
+      "title": "Radio buttons",
+      "html": [
+        "<fieldset class=\"dnr-segment\" aria-label=\"View\">",
+        "  <label><input type=\"radio\" name=\"view\" checked>List</label>",
+        "  <label><input type=\"radio\" name=\"view\">Map</label>",
+        "</fieldset>"
+      ]
+    }
+  ]
+}

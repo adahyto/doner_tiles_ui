@@ -1,0 +1,28 @@
+{
+  "summary": "What stands where a list would be: what is missing and what to do about it",
+  "classes": {
+    "dnr-empty": {
+      "summary": "a sentence, or a heading with a text and a button"
+    }
+  },
+  "notes": [
+    "When a filter empties a list without a new page, give the place of the list role=\"status\"."
+  ],
+  "examples": [
+    {
+      "title": "Nothing yet",
+      "html": [
+        "<div class=\"dnr-empty\">",
+        "  <h2>No plants yet</h2>",
+        "  <a class=\"dnr-btn dnr-btn--accent\" href=\"/plants/new\">Add the first one</a>",
+        "</div>"
+      ]
+    },
+    {
+      "title": "Nothing found",
+      "html": [
+        "<p class=\"dnr-empty\">Nothing matches the filters. <a href=\"/plants\">Show all plants</a>.</p>"
+      ]
+    }
+  ]
+}

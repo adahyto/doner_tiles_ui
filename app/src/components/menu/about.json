@@ -1,0 +1,42 @@
+{
+  "summary": "A list of actions under a button",
+  "needs": [
+    "button"
+  ],
+  "classes": {
+    "dnr-menu": {
+      "summary": "the list, with buttons and links inside",
+      "requires": [
+        {
+          "rule": "attribute",
+          "name": "popover",
+          "level": "error",
+          "text": "The browser opens and closes it by this attribute."
+        },
+        {
+          "rule": "attribute",
+          "name": "id",
+          "level": "error",
+          "text": "A button opens it with popovertarget and this id."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Do not set display on it, a closed one would show. Use .dnr-menu:popover-open { display: … }.",
+    "A choice does not close it: add popovertarget with its id and popovertargetaction=\"hide\" to the button inside.",
+    "It hangs under its button in Chrome 133, Safari 26 and Firefox 147; older browsers show it in the middle of the screen."
+  ],
+  "examples": [
+    {
+      "title": "Actions of one plant",
+      "html": [
+        "<button type=\"button\" class=\"dnr-btn\" popovertarget=\"basil\">Basil <span class=\"dnr-hidden\">actions</span></button>",
+        "<div class=\"dnr-menu\" id=\"basil\" popover>",
+        "  <button type=\"button\" popovertarget=\"basil\" popovertargetaction=\"hide\">Water now</button>",
+        "  <a href=\"/plants/basil/edit\">Edit</a>",
+        "</div>"
+      ]
+    }
+  ]
+}

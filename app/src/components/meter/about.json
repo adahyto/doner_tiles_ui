@@ -1,0 +1,45 @@
+{
+  "summary": "How much of a known limit is used",
+  "classes": {
+    "dnr-meter": {
+      "summary": "the bar",
+      "on": [
+        "meter"
+      ],
+      "attributes": [
+        {
+          "name": "low",
+          "text": "up to it the bar is green, when optimum is below it"
+        },
+        {
+          "name": "high",
+          "text": "up to it the bar is amber, above it red"
+        },
+        {
+          "name": "optimum",
+          "text": "where the best value is"
+        }
+      ],
+      "requires": [
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "Give it a <label for> with its id, or an aria-label."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "For something that goes on take progress.",
+    "Say the numbers in the text too, a color alone is not enough."
+  ],
+  "examples": [
+    {
+      "title": "A limit",
+      "html": [
+        "<label for=\"tank\">Water in use: 70 of 100 l</label>",
+        "<meter class=\"dnr-meter\" id=\"tank\" max=\"100\" low=\"60\" high=\"85\" optimum=\"0\" value=\"70\">70 of 100 l</meter>"
+      ]
+    }
+  ]
+}

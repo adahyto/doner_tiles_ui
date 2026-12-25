@@ -1,0 +1,7 @@
+{
+  "summary": "The page on paper: dark on white, no buttons and menus. It goes last and is not in doner-tiles.css.",
+  "notes": [
+    "It works only when the page is printed or saved as a PDF."
+  ],
+  "examples": []
+}

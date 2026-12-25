@@ -1,0 +1,47 @@
+{
+  "summary": "A filter, or one of any number of choices",
+  "classes": {
+    "dnr-chip": {
+      "summary": "on a label with an input, a button or a link",
+      "on": [
+        "label",
+        "button",
+        "a"
+      ],
+      "attributes": [
+        {
+          "name": "aria-pressed",
+          "values": [
+            "true",
+            "false"
+          ],
+          "text": "on a button: chosen or not"
+        },
+        {
+          "name": "aria-current",
+          "text": "on the link of the current choice"
+        }
+      ],
+      "requires": [
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "A chip needs a text."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "For one of a few choices take segment."
+  ],
+  "examples": [
+    {
+      "title": "Filters",
+      "html": [
+        "<label class=\"dnr-chip\"><input type=\"checkbox\" checked>Sunny</label>",
+        "<button type=\"button\" class=\"dnr-chip\" aria-pressed=\"false\">Shade</button>",
+        "<a class=\"dnr-chip\" href=\"/plants?new\" aria-current=\"true\">New</a>"
+      ]
+    }
+  ]
+}

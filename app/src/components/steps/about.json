@@ -1,0 +1,44 @@
+{
+  "summary": "Numbered steps",
+  "classes": {
+    "dnr-steps": {
+      "summary": "the list",
+      "on": [
+        "ol"
+      ],
+      "requires": [
+        {
+          "rule": "attribute",
+          "name": "role",
+          "value": "list",
+          "level": "warning",
+          "text": "Safari forgets that a list without bullets is a list."
+        }
+      ]
+    }
+  },
+  "childAttributes": [
+    {
+      "name": "aria-current",
+      "values": [
+        "step"
+      ],
+      "text": "on one item: those before it get a check mark"
+    }
+  ],
+  "notes": [
+    "A check mark alone does not tell everyone that a step is done, a word does."
+  ],
+  "examples": [
+    {
+      "title": "The second of three",
+      "html": [
+        "<ol class=\"dnr-steps\" role=\"list\">",
+        "  <li><h3>Pick a plant</h3><p>Basil is easy.</p></li>",
+        "  <li aria-current=\"step\"><h3>Pick a pot</h3></li>",
+        "  <li><h3>Water it</h3></li>",
+        "</ol>"
+      ]
+    }
+  ]
+}

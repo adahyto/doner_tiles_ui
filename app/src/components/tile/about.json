@@ -1,0 +1,71 @@
+{
+  "summary": "A card: picture, header, content, actions",
+  "classes": {
+    "dnr-tile": {
+      "summary": "the card; it takes its width from the layout, not from its content"
+    },
+    "dnr-tile-img": {
+      "summary": "the picture",
+      "on": [
+        "img"
+      ],
+      "requires": [
+        {
+          "rule": "attribute",
+          "name": "alt",
+          "level": "error",
+          "text": "Empty when the picture says nothing new."
+        }
+      ]
+    },
+    "dnr-tile-header": {
+      "summary": "headings",
+      "requires": [
+        {
+          "rule": "inside",
+          "selector": ".dnr-tile,.dnr-dialog",
+          "level": "warning"
+        }
+      ]
+    },
+    "dnr-tile-content": {
+      "summary": "the text",
+      "requires": [
+        {
+          "rule": "inside",
+          "selector": ".dnr-tile,.dnr-dialog",
+          "level": "warning"
+        }
+      ]
+    },
+    "dnr-tile-actions": {
+      "summary": "buttons, in a row when the tile has 480px",
+      "requires": [
+        {
+          "rule": "inside",
+          "selector": ".dnr-tile,.dnr-dialog",
+          "level": "warning"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "The page needs background: var(--dnr-page) and color: var(--dnr-text), glassmorphism and neuromorphism look wrong without it."
+  ],
+  "examples": [
+    {
+      "title": "A tile with a picture and two buttons",
+      "html": [
+        "<div class=\"dnr-tile\">",
+        "  <img class=\"dnr-tile-img\" src=\"/img/windowsill.jpg\" alt=\"Six pots of herbs on a windowsill\">",
+        "  <div class=\"dnr-tile-header\"><h2>Green windowsill</h2></div>",
+        "  <div class=\"dnr-tile-content\"><p>Six pots.</p></div>",
+        "  <div class=\"dnr-tile-actions\">",
+        "    <a class=\"dnr-btn\" href=\"/plants\">Open</a>",
+        "    <button type=\"button\" class=\"dnr-btn dnr-btn--accent\">Water</button>",
+        "  </div>",
+        "</div>"
+      ]
+    }
+  ]
+}

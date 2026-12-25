@@ -1,13 +1,13 @@
 {
   "name": "doner-tiles-ui-generator",
   "private": true,
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Builds doner-tiles-ui CSS from config.json",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "build:styles": "node build-styles.js",
+    "build:styles": "node build-styles.js && node build-manifest.js",
     "test": "node --test"
   },
   "author": "https://github.com/adahyto",

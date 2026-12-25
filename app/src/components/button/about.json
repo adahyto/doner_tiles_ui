@@ -1,0 +1,89 @@
+{
+  "summary": "A button or a link that looks like one",
+  "classes": {
+    "dnr-btn": {
+      "summary": "the button",
+      "on": [
+        "button",
+        "a",
+        "label",
+        "summary",
+        "input"
+      ],
+      "requires": [
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "A button with only an icon needs a text in dnr-hidden or an aria-label."
+        }
+      ],
+      "attributes": [
+        {
+          "name": "data-dnr-hover",
+          "text": "also on a container or on <html>"
+        },
+        {
+          "name": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "text": "a link that is off; take its href away too"
+        }
+      ]
+    },
+    "dnr-btn--accent": {
+      "summary": "the main button",
+      "requires": [
+        {
+          "rule": "class",
+          "name": "dnr-btn",
+          "level": "error"
+        }
+      ]
+    },
+    "dnr-btn--small": {
+      "summary": "a smaller button",
+      "requires": [
+        {
+          "rule": "class",
+          "name": "dnr-btn",
+          "level": "error"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "The title of a disabled button shows under a mouse only, so what matters goes into the text of the page."
+  ],
+  "examples": [
+    {
+      "title": "Two buttons",
+      "html": [
+        "<button type=\"button\" class=\"dnr-btn\">Edit</button>",
+        "<button type=\"button\" class=\"dnr-btn dnr-btn--accent\">Save</button>"
+      ]
+    },
+    {
+      "title": "A small link",
+      "html": [
+        "<a class=\"dnr-btn dnr-btn--small\" href=\"/plants\">All plants</a>"
+      ]
+    }
+  ],
+  "hover": {
+    "summary": "What buttons do under the pointer, picked with data-dnr-hover. It goes after button.css.",
+    "notes": [
+      "Without this file and without the attribute buttons use shadow.",
+      "The attribute of a button wins over the one of a container."
+    ],
+    "examples": [
+      {
+        "title": "One button and a whole part of the page",
+        "html": [
+          "<button type=\"button\" class=\"dnr-btn\" data-dnr-hover=\"glow\">Water</button>",
+          "<div data-dnr-hover=\"lift\"><button type=\"button\" class=\"dnr-btn\">Edit</button></div>"
+        ]
+      }
+    ]
+  }
+}

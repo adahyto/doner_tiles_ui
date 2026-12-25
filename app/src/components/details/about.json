@@ -1,0 +1,42 @@
+{
+  "summary": "A folded section",
+  "classes": {
+    "dnr-details": {
+      "summary": "the section",
+      "on": [
+        "details"
+      ],
+      "attributes": [
+        {
+          "name": "open",
+          "text": "unfolded"
+        },
+        {
+          "name": "name",
+          "text": "the same on several: opening one closes the others"
+        }
+      ],
+      "requires": [
+        {
+          "rule": "child",
+          "selector": "summary",
+          "level": "error"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "A closed one is printed closed."
+  ],
+  "examples": [
+    {
+      "title": "A question",
+      "html": [
+        "<details class=\"dnr-details\" name=\"faq\">",
+        "  <summary>How often do I water?</summary>",
+        "  <p>When the top of the soil is dry.</p>",
+        "</details>"
+      ]
+    }
+  ]
+}

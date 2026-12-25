@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.0
+
+No change in the styles: every file in `styles/` is the same as in 4.0.0.
+
+- **New file `manifest.json`** (`doner-tiles-ui/manifest.json`): what is in the package, for tools such as editors, checkers and AI assistants.
+  Every component with its file, classes, the elements they go on, attributes, what they need to be accessible and examples of HTML; every
+  theme with its variables. See [For tools](README.md#for-tools-manifestjson) in the README.
+
 ## 4.0.0
 
 Two themes are gone and two new ones take their place. If you use neither `poster` nor `pricetag`, nothing changes for you.

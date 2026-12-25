@@ -1,0 +1,38 @@
+{
+  "summary": "A slider",
+  "classes": {
+    "dnr-range": {
+      "summary": "the slider",
+      "on": [
+        "input"
+      ],
+      "requires": [
+        {
+          "rule": "attribute",
+          "name": "type",
+          "value": "range",
+          "level": "error"
+        },
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "Give it a <label for> with its id."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "It shows no value: put it in the text next to the label, or in an <output> that your script fills."
+  ],
+  "examples": [
+    {
+      "title": "A slider in a field",
+      "html": [
+        "<div class=\"dnr-field\">",
+        "  <label for=\"light\">Light</label>",
+        "  <input class=\"dnr-range\" type=\"range\" id=\"light\" min=\"0\" max=\"10\">",
+        "</div>"
+      ]
+    }
+  ]
+}
