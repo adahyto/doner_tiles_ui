@@ -393,6 +393,32 @@ page is printed or saved as a PDF:
 
 A closed `dnr-details` is printed closed. Colors that your page sets itself should use `light-dark()`: a color for dark screens only stays as it is.
 
+## Accessibility
+
+Contrast, focus and target size are at the levels of WCAG 2.2 AAA in all seven themes, light and dark. `visual/aaa.spec.js` draws every component in
+Chromium, Firefox and WebKit and measures the pixels, so a change that falls below these numbers does not pass.
+
+| WCAG 2.2 | Level | What you get |
+| --- | --- | --- |
+| 1.4.6 Contrast | AAA | Text at least 7:1, also hints, placeholders, badges and errors |
+| 2.4.13 Focus appearance | AAA | A ring as big as a line of 2px, 3:1 against what was there |
+| 2.5.5 Target size | AAA | 44px with `--dnr-control-height`, at least 24px high without it (AA) |
+| 2.1.3 Keyboard | AAA | Native HTML elements, so everything works without a mouse |
+| 2.3.3 Animation | AAA | Nothing moves when the system asks for less motion |
+| 1.4.11 Non-text contrast | AA | Edges of fields, sliders and bars at least 3:1 |
+| 1.4.10 Reflow | AA | Fits a screen of 320px |
+
+The high contrast mode of the system (`forced-colors`) works too. For controls of 44px:
+
+```css
+:root { --dnr-control-height: 44px; --dnr-control-height-small: 44px }
+```
+
+WCAG is about whole pages, so no stylesheet makes a page conform. What stays yours: labels, alternative texts, headings, the order of the focus, the
+words, and your own colors, 7:1 for AAA. Links in your text have the color of the browser; `p a { color: inherit }` gives them that of the text.
+
+Not checked yet: screen readers, high contrast mode on a real Windows, Safari on a real iPhone. Found a barrier? [Write an issue](https://github.com/adahyto/doner_tiles_ui/issues).
+
 ## Themes and dark mode
 
 | Theme | Look |

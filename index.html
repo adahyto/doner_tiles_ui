@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CSS component library in 7 themes – Doner Tiles UI</title>
-    <meta name="description" content="Tiles, buttons, forms, tables and dialogs in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript." />
+    <meta name="description" content="Accessible CSS components in 7 themes: tiles, buttons, forms, tables, dialogs. Contrast and focus at WCAG AAA levels, light and dark, no JavaScript." />
     <link rel="canonical" href="https://ui.doner.cloud/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Doner Tiles UI" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://ui.doner.cloud/" />
     <meta property="og:title" content="CSS component library in 7 themes – Doner Tiles UI" />
-    <meta property="og:description" content="Tiles, buttons, forms, tables and dialogs in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript." />
+    <meta property="og:description" content="Accessible CSS components in 7 themes: tiles, buttons, forms, tables, dialogs. Contrast and focus at WCAG AAA levels, light and dark, no JavaScript." />
     <meta property="og:image" content="https://ui.doner.cloud/app/img/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -38,7 +38,7 @@
       "@id": "https://ui.doner.cloud/#library",
       "name": "Doner Tiles UI",
       "alternateName": "doner-tiles-ui",
-      "description": "Tiles, buttons, forms, tables and dialogs in plain CSS: glassmorphism, neumorphism, neobrutalism, material and more. Light and dark, no JavaScript.",
+      "description": "Accessible CSS components in 7 themes: tiles, buttons, forms, tables, dialogs. Contrast and focus at WCAG AAA levels, light and dark, no JavaScript.",
       "url": "https://ui.doner.cloud/",
       "image": "https://ui.doner.cloud/app/img/og.jpg",
       "codeRepository": "https://github.com/adahyto/doner_tiles_ui",
@@ -135,8 +135,45 @@
             <p>Take one file with everything, only the components you use, or <a href="#build">build your own set</a> with your colors. MIT license.</p>
           </div>
           <div class="dnr-tile-actions">
-            <a class="dnr-btn" href="https://buycoffee.to/alex161" target="_blank">Donate</a>
-            <a class="dnr-btn dnr-btn--accent" href="https://github.com/adahyto/doner_tiles_ui" target="_blank">Repository</a>
+            <a class="dnr-btn" href="https://buycoffee.to/alex161">Donate</a>
+            <a class="dnr-btn dnr-btn--accent" href="https://github.com/adahyto/doner_tiles_ui">Repository</a>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="accessibility">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="accessibility">Accessible CSS components</h2>
+            <h3>Contrast, focus and target size at WCAG 2.2 AAA levels, measured</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <p>A test draws every component in all seven themes, light and dark, in Chromium, Firefox and WebKit, and measures the pixels. A change that falls below these numbers does not pass.</p>
+            <div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="criteria">
+              <table class="dnr-table">
+                <caption id="criteria">What the library takes care of</caption>
+                <thead>
+                  <tr><th scope="col">WCAG 2.2</th><th scope="col">Level</th><th scope="col">What you get</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1.4.6 Contrast</th><td>AAA</td><td>Text at least 7:1, also hints, placeholders, badges and errors</td></tr>
+                  <tr><th scope="row">2.4.13 Focus appearance</th><td>AAA</td><td>A ring as big as a line of 2px, 3:1 against what was there</td></tr>
+                  <tr><th scope="row">2.5.5 Target size</th><td>AAA</td><td>44px with the option below, at least 24px high without it (AA)</td></tr>
+                  <tr><th scope="row">2.1.3 Keyboard</th><td>AAA</td><td>Native HTML elements, so everything works without a mouse</td></tr>
+                  <tr><th scope="row">2.3.3 Animation</th><td>AAA</td><td>Nothing moves when the system asks for less motion</td></tr>
+                  <tr><th scope="row">1.4.11 Non-text contrast</th><td>AA</td><td>Edges of fields, sliders and bars at least 3:1</td></tr>
+                  <tr><th scope="row">1.4.10 Reflow</th><td>AA</td><td>Fits a screen of 320px</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The high contrast mode of the system works too. Controls of 44px take one line, this page has it on:</p>
+            <div class="code">
+              <div class="code__bar"><span>CSS</span></div>
+              <pre><code>:root { --dnr-control-height: 44px; --dnr-control-height-small: 44px }</code></pre>
+            </div>
+            <h3>What stays yours</h3>
+            <p>WCAG is about whole pages, so no stylesheet makes a page conform. Labels, alternative texts, headings, the order of the focus and the words are yours, and so are your own colors: the <a href="#build">builder</a> shows their contrast. Links in your text have the color of the browser, <code>p a { color: inherit }</code> gives them that of the text.</p>
+            <h3>Not checked yet</h3>
+            <p>Screen readers, high contrast mode on a real Windows and Safari on a real iPhone. The tests use the engines of these browsers. Found a barrier? <a href="https://github.com/adahyto/doner_tiles_ui/issues">Write an issue</a>.</p>
           </div>
         </div>
       </section>
@@ -394,7 +431,7 @@ import "doner-tiles-ui/badge.css";</code></pre>
                   <summary>Show the CSS</summary>
                   <div class="code">
                     <div class="code__bar"><span>CSS</span></div>
-                    <pre class="code--long" tabindex="0" aria-label="CSS of your set"><code id="builderCode"></code></pre>
+                    <pre class="code--long" tabindex="0" role="region" aria-label="CSS of your set"><code id="builderCode"></code></pre>
                   </div>
                 </details>
               </div>
@@ -464,7 +501,7 @@ import "doner-tiles-ui/badge.css";</code></pre>
               <p>The same styles for the theme picked above, with your accent colors.</p>
               <div class="code">
                 <div class="code__bar"><span>CSS</span></div>
-                <pre class="code--long" tabindex="0" aria-label="Theme CSS"><code id="themeCode"></code></pre>
+                <pre class="code--long" tabindex="0" role="region" aria-label="Theme CSS"><code id="themeCode"></code></pre>
               </div>
             </details>
           </div>
@@ -583,9 +620,9 @@ npm run start</code></pre>
             </div>
             <div class="samples">
               <label class="dnr-btn dnr-file">Add a photo<input type="file" accept="image/*" /></label>
-              <button type="button" class="dnr-btn" disabled title="Add a photo first">Send</button>
+              <button type="button" class="dnr-btn" disabled>Send</button>
             </div>
-            <p>The photo stays on your device, this page sends nothing. The second button is off, hold the pointer over it to see why.</p>
+            <p>The photo stays on your device, this page sends nothing. The second button is off, because there is nothing to send.</p>
             <div class="code">
               <div class="code__bar"><span>HTML</span></div>
               <pre><code>&lt;nav class="dnr-nav" aria-label="Main"&gt;
@@ -609,6 +646,7 @@ npm run start</code></pre>
               <div class="code__bar"><span>CSS</span></div>
               <pre><code>:root {
   --dnr-control-height: 44px;
+  --dnr-control-height-small: 44px;
   --dnr-btn-padding: 8px 18px;
   --dnr-chosen: var(--dnr-accent);
   --dnr-chosen-contrast: var(--dnr-accent-contrast);
@@ -702,7 +740,7 @@ npm run start</code></pre>
             </div>
             <div class="code">
               <div class="code__bar"><span>JavaScript</span></div>
-              <pre class="code--long" tabindex="0" aria-label="JavaScript of the tabs"><code>// Tabs: links to parts of the page in &lt;nav class="dnr-nav" data-tabs&gt;. Without this script the links work and every part shows.
+              <pre class="code--long" tabindex="0" role="region" aria-label="JavaScript of the tabs"><code>// Tabs: links to parts of the page in &lt;nav class="dnr-nav" data-tabs&gt;. Without this script the links work and every part shows.
 for (const list of document.querySelectorAll("[data-tabs]")) {
   const tabs = [...list.querySelectorAll('a[href^="#"]')];
   const panelOf = (tab) =&gt; document.getElementById(tab.hash.slice(1));

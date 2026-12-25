@@ -141,12 +141,34 @@ const changeCSSVariable = (name, value) => {
   showThemeCode();
 };
 
+// what has the focus stops under the sticky header, however tall that is: the reader may make the text bigger
+const header = document.querySelector(".nav");
+new ResizeObserver(() => {
+  const sticky = getComputedStyle(header).position === "sticky";
+  document.documentElement.style.scrollPaddingTop = sticky ? `${header.offsetHeight + 16}px` : "";
+}).observe(header);
+
+// a wide table takes the focus only when there is something to scroll
+for (const scroller of document.querySelectorAll(".dnr-table-scroll")) {
+  new ResizeObserver(() => {
+    if (scroller.scrollWidth > scroller.clientWidth) scroller.tabIndex = 0;
+    else scroller.removeAttribute("tabindex");
+  }).observe(scroller);
+}
+
 // a Copy button on every code block (added here, so the page without JavaScript has no dead buttons)
-document.querySelectorAll(".code").forEach((block) => {
+const copied = Object.assign(document.createElement("p"), { className: "dnr-hidden" });
+copied.setAttribute("role", "status");
+document.body.append(copied);
+document.querySelectorAll(".code").forEach((block, i) => {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "dnr-btn code__copy";
   button.textContent = "Copy";
+  // twenty buttons called Copy: a screen reader adds of what
+  const language = block.querySelector(".code__bar span");
+  language.id = `code-${i}`;
+  button.setAttribute("aria-describedby", language.id);
   button.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(block.querySelector("code").textContent);
@@ -154,7 +176,11 @@ document.querySelectorAll(".code").forEach((block) => {
     } catch {
       button.textContent = "Select and copy";
     }
-    setTimeout(() => (button.textContent = "Copy"), 2000);
+    copied.textContent = button.textContent;
+    setTimeout(() => {
+      button.textContent = "Copy";
+      copied.textContent = "";
+    }, 2000);
   });
   block.querySelector(".code__bar").append(button);
 });

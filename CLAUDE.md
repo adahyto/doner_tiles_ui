@@ -33,7 +33,9 @@ not committed.
 - `manifest.json` is public API too. Never edit it by hand; adding keys is fine, renaming, removing or a new meaning needs a new `MANIFEST_SCHEMA`.
 - Light and dark come only from `color-scheme`: no `prefers-color-scheme` and no second block in themes or components.
 - Text 7:1, a focus with the area of a 2px line, targets of 44px with the option: `visual/aaa.spec.js` measures them on pixels in three
-  browsers. A new component or state goes to `visual/aaa.html`.
+  browsers. A new component or state goes to `visual/aaa.html`. The demo keeps the same numbers: `visual/a11y-demo.spec.js` (axe with the AAA
+  rules, contrast, 44px, nothing with the focus under the header). What the page says about accessibility is only what these tests measure.
+- Take one screenshot of the whole page before positions of text are read: the first one makes Chromium change the system font of the code.
 
 ## Traps
 

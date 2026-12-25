@@ -16,6 +16,7 @@ engine. Class names and variables are the same; some colors are a little darker 
   `dnr-nav` is as tall as the option says, not taller by its padding.
 - A field with an error has a thick edge at its start, not only another color. High contrast mode shows it too.
 - A heading in `dnr-tile-content` has its own line height, not that of the text around it. Hints have lines 1.5 apart.
+- README: a section about [accessibility](README.md#accessibility), what is measured and what stays yours.
 
 ## 4.2.0
 
