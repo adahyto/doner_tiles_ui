@@ -59,6 +59,7 @@
     <link rel="stylesheet" href="app/index.css" />
   </head>
   <body>
+    <a class="dnr-btn dnr-btn--accent dnr-hidden" href="#main">Skip to content</a>
     <header class="nav">
       <div class="brand">
         <h1>Doner Tiles UI <span aria-hidden="true">🥙</span></h1>
@@ -113,7 +114,7 @@
         </div>
       </div>
     </header>
-    <main class="container">
+    <main class="container" id="main">
     <div class="grid">
       <div class="grid__element grid__column">
       <section aria-labelledby="about">
@@ -216,24 +217,29 @@ import "doner-tiles-ui/badge.css";</code></pre>
                 </thead>
                 <tbody>
                   <tr><th scope="row">tile</th><td>Card: picture, header, content, actions</td><td class="dnr-table-num">377</td></tr>
-                  <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">689</td></tr>
-                  <tr><th scope="row">button-hover</th><td>Hover effects of the button</td><td class="dnr-table-num">367</td></tr>
+                  <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">684</td></tr>
+                  <tr><th scope="row">button-hover</th><td>Hover effects of the button</td><td class="dnr-table-num">366</td></tr>
                   <tr><th scope="row">badge</th><td>Short label with a tone</td><td class="dnr-table-num">182</td></tr>
-                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">702</td></tr>
+                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">699</td></tr>
                   <tr><th scope="row">check</th><td>Checkbox or radio with its text</td><td class="dnr-table-num">314</td></tr>
-                  <tr><th scope="row">range</th><td>Slider</td><td class="dnr-table-num">380</td></tr>
-                  <tr><th scope="row">file</th><td>Button that picks a file</td><td class="dnr-table-num">204</td></tr>
-                  <tr><th scope="row">alert</th><td>Message with a tone</td><td class="dnr-table-num">168</td></tr>
-                  <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">374</td></tr>
-                  <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">440</td></tr>
-                  <tr><th scope="row">table</th><td>Table that scrolls on a phone</td><td class="dnr-table-num">276</td></tr>
-                  <tr><th scope="row">details</th><td>Folded section, FAQ</td><td class="dnr-table-num">346</td></tr>
-                  <tr><th scope="row">nav</th><td>Menu with the current page</td><td class="dnr-table-num">359</td></tr>
-                  <tr><th scope="row">crumbs</th><td>Breadcrumbs</td><td class="dnr-table-num">296</td></tr>
-                  <tr><th scope="row">steps</th><td>Numbered steps, done and current</td><td class="dnr-table-num">426</td></tr>
-                  <tr><th scope="row">progress</th><td>Progress bar</td><td class="dnr-table-num">279</td></tr>
-                  <tr><th scope="row">empty</th><td>What stands where a list would be</td><td class="dnr-table-num">210</td></tr>
-                  <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">241</td></tr>
+                  <tr><th scope="row">range</th><td>Slider</td><td class="dnr-table-num">379</td></tr>
+                  <tr><th scope="row">file</th><td>Button that picks a file</td><td class="dnr-table-num">201</td></tr>
+                  <tr><th scope="row">alert</th><td>Message with a tone</td><td class="dnr-table-num">166</td></tr>
+                  <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">371</td></tr>
+                  <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">439</td></tr>
+                  <tr><th scope="row">table</th><td>Table that scrolls on a phone</td><td class="dnr-table-num">275</td></tr>
+                  <tr><th scope="row">details</th><td>Folded section, FAQ</td><td class="dnr-table-num">342</td></tr>
+                  <tr><th scope="row">nav</th><td>Menu with the current page</td><td class="dnr-table-num">362</td></tr>
+                  <tr><th scope="row">menu</th><td>List of actions under a button</td><td class="dnr-table-num">445</td></tr>
+                  <tr><th scope="row">crumbs</th><td>Breadcrumbs</td><td class="dnr-table-num">294</td></tr>
+                  <tr><th scope="row">steps</th><td>Numbered steps, done and current</td><td class="dnr-table-num">427</td></tr>
+                  <tr><th scope="row">stats</th><td>Numbers with labels</td><td class="dnr-table-num">374</td></tr>
+                  <tr><th scope="row">facts</th><td>Names and what they are</td><td class="dnr-table-num">174</td></tr>
+                  <tr><th scope="row">progress</th><td>Progress bar</td><td class="dnr-table-num">280</td></tr>
+                  <tr><th scope="row">meter</th><td>Used part of a limit</td><td class="dnr-table-num">295</td></tr>
+                  <tr><th scope="row">empty</th><td>What stands where a list would be</td><td class="dnr-table-num">209</td></tr>
+                  <tr><th scope="row">hidden</th><td>Text for screen readers, skip link</td><td class="dnr-table-num">161</td></tr>
+                  <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">239</td></tr>
                 </tbody>
               </table>
             </div>
@@ -404,7 +410,7 @@ npm run start</code></pre>
         <div class="dnr-tile">
           <div class="dnr-tile-header">
             <h2 id="parts">Menus, steps, sliders, progress, files</h2>
-            <h3>New in 3.3: nav, steps, range, progress, file and sizes for fingers</h3>
+            <h3>Nav, steps, range, progress, file and sizes for fingers</h3>
           </div>
           <div class="dnr-tile-content">
             <nav class="dnr-nav" aria-label="Sample menu">
@@ -457,6 +463,63 @@ npm run start</code></pre>
   --dnr-chosen: var(--dnr-accent);
   --dnr-chosen-contrast: var(--dnr-accent-contrast);
 }</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="data">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="data">Numbers, facts, limits, drop-down menus</h2>
+            <h3>New in 3.4: stats, facts, meter, menu and hidden</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <dl class="dnr-stats">
+              <div><dt>Plants</dt><dd>124</dd></div>
+              <div data-dnr-tone="ok"><dt>Watered</dt><dd>99</dd></div>
+              <div data-dnr-tone="warn"><dt>Soon</dt><dd>18</dd></div>
+              <div data-dnr-tone="danger"><dt>Dry</dt><dd>7</dd></div>
+            </dl>
+            <dl class="dnr-facts">
+              <dt>Place</dt><dd>Kitchen, green windowsill</dd>
+              <dt>Light</dt><dd>South, in winter from the east</dd>
+              <dt>Water</dt><dd>120 ml, twice a week</dd>
+            </dl>
+            <div class="dnr-field">
+              <label for="sampleTank">Rain water used: 70 of 100 l</label>
+              <meter class="dnr-meter" id="sampleTank" max="100" low="60" high="85" optimum="0" value="70">70 of 100 l</meter>
+            </div>
+            <div class="samples">
+              <button type="button" class="dnr-btn" popovertarget="sampleMenu">Read more</button>
+              <span>Esc or a click outside closes the menu.</span>
+            </div>
+            <div class="dnr-menu" id="sampleMenu" popover>
+              <a href="https://github.com/adahyto/doner_tiles_ui#readme">README: every class and variable</a>
+              <a href="https://github.com/adahyto/doner_tiles_ui/blob/main/CHANGELOG.md">Changelog</a>
+              <a href="https://www.npmjs.com/package/doner-tiles-ui">npm</a>
+            </div>
+            <p>This page also has a link that only a keyboard finds: press Tab at the top and “Skip to content” shows.</p>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;dl class="dnr-stats"&gt;
+  &lt;div data-dnr-tone="ok"&gt;
+    &lt;dt&gt;Watered&lt;/dt&gt;&lt;dd&gt;99&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;
+
+&lt;dl class="dnr-facts"&gt;
+  &lt;dt&gt;Light&lt;/dt&gt;&lt;dd&gt;South&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;meter class="dnr-meter" max="100" low="60"
+  high="85" optimum="0" value="70"&gt;&lt;/meter&gt;
+
+&lt;button class="dnr-btn" popovertarget="more"&gt;More&lt;/button&gt;
+&lt;div class="dnr-menu" id="more" popover&gt;
+  &lt;a href="/edit"&gt;Edit&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;a class="dnr-btn dnr-hidden" href="#main"&gt;Skip to content&lt;/a&gt;</code></pre>
             </div>
           </div>
         </div>

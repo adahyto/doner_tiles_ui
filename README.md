@@ -5,7 +5,7 @@
 Lightweight CSS library designed to help you build esthetic tile-based interfaces effortlessly.
 Check out the repo and add your themes to match your project or build tiles CSS excluding some components.
 
-Tiles, buttons, badges, form fields, checkboxes, sliders, alerts, switches, filters, tables, folded sections, menus, breadcrumbs, steps, progress bars, empty states and dialogs in seven themes, each with a light and a dark scheme. No JavaScript.
+Tiles, buttons, badges, form fields, checkboxes, sliders, alerts, switches, filters, tables, folded sections, menus, drop-down menus, breadcrumbs, steps, numbers, facts, progress bars, meters, empty states and dialogs in seven themes, each with a light and a dark scheme. No JavaScript.
 Take one stylesheet with everything, or only the [files of the components you use](#only-what-you-use).
 
 [![The same tile in five of the themes, light above and dark below: glassmorphism, neuromorphism, neobrutalism, material, minimal](https://raw.githubusercontent.com/adahyto/doner_tiles_ui/main/docs/themes.png)](https://ui.doner.cloud/)
@@ -62,7 +62,7 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 
 | File | Classes |
 | --- | --- |
-| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table`, `details`, `crumbs`, `steps`, `range`, `progress` and `empty` (not needed for `tile`, `button`, `file`, `segment`, `check`, `nav` and `dialog`) |
+| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table`, `details`, `crumbs`, `steps`, `range`, `progress`, `stats`, `facts`, `meter`, `menu` and `empty` (not needed for `tile`, `button`, `file`, `segment`, `check`, `nav`, `hidden` and `dialog`) |
 | `tile.css` | `dnr-tile`, `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions` |
 | `button.css` | `dnr-btn`, `dnr-btn--accent`, `dnr-btn--small` |
 | `button-hover.css` | the [`data-dnr-hover`](#button-hover) values; goes after `button.css` |
@@ -77,9 +77,14 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 | `table.css` | `dnr-table`, `dnr-table-num`, `dnr-table-scroll` |
 | `details.css` | `dnr-details` |
 | `nav.css` | `dnr-nav` |
+| `menu.css` | `dnr-menu` |
 | `crumbs.css` | `dnr-crumbs` |
 | `steps.css` | `dnr-steps` |
 | `progress.css` | `dnr-progress` |
+| `meter.css` | `dnr-meter` |
+| `stats.css` | `dnr-stats` |
+| `facts.css` | `dnr-facts` |
+| `hidden.css` | `dnr-hidden` |
 | `empty.css` | `dnr-empty` |
 | `dialog.css` | `dnr-dialog`; its inside is made of the parts of `tile.css` |
 
@@ -211,6 +216,49 @@ files does not matter then.
 - A `<progress>` without `value` keeps the moving bar of the browser, in the accent color. `data-dnr-tone="ok"` and the other tones color a bar.
 - `dnr-file` does not show the name of the picked file, that takes a script. Without one use `<input type="file" class="dnr-input">`, the browser shows the name there.
 
+## Numbers, facts, limits, drop-down menus, hidden text
+
+```html
+<nav class="dnr-stats" aria-label="Plants by state">
+  <a href="/plants" aria-current="page"><b>124</b> all</a>
+  <a href="/plants?dry" data-dnr-tone="danger"><b>7</b> dry</a>
+</nav>
+<dl class="dnr-stats">
+  <div><dt>Water this month</dt><dd>12.5 l</dd></div>
+</dl>
+
+<dl class="dnr-facts">
+  <dt>Place</dt><dd>Kitchen windowsill</dd>
+  <dt>Light</dt><dd>South</dd>
+</dl>
+
+<label for="tank">Water in use: 70 of 100 l</label>
+<meter class="dnr-meter" id="tank" max="100" low="60" high="85" optimum="0" value="70">70 of 100 l</meter>
+
+<button type="button" class="dnr-btn" popovertarget="basil">Basil <span class="dnr-hidden">actions</span></button>
+<div class="dnr-menu" id="basil" popover>
+  <button type="button">Water now</button>
+  <a href="/plants/basil/edit">Edit</a>
+</div>
+
+<body>
+  <a class="dnr-btn dnr-btn--accent dnr-hidden" href="#main">Skip to content</a>
+  …
+  <main id="main">
+```
+
+- `dnr-stats` goes on a `<dl>`, a list or a `<nav>`. The number is a `<b>`, a `<strong>` or a `<dd>`, before or after its label. The chosen
+  link has `aria-current`.
+- `dnr-facts` takes `<dt>` and `<dd>` straight inside, without a `<div>` around each pair. One name may have several `<dd>`.
+- `<meter>` is for a part of a known limit (space, a budget), `<progress>` for something that goes on. With `optimum` below `low` a meter is
+  green up to `low`, amber up to `high` and red above. Say the numbers in the text too, a color alone is not enough.
+- `dnr-menu` needs the `popover` attribute and a button with `popovertarget`. The browser opens it, closes it with Esc and a click outside, and
+  tells screen readers if it is open. A choice inside does not close it: add `popovertarget="basil" popovertargetaction="hide"` to the
+  button, and for a link to a place on the same page call `hidePopover()` in a script. It hangs under its button in Chrome 133, Safari 26 and
+  Firefox 147; older browsers show it in the middle of the screen.
+- Do not set `display` on a `dnr-menu`, a closed one would show. Use `.dnr-menu:popover-open { display: … }`.
+- `dnr-hidden` on a link that is not a "skip" link still shows it when it gets the focus, so nobody lands on something invisible.
+
 ## Themes and dark mode
 
 | Theme | Look |
@@ -273,7 +321,7 @@ These are not set by any theme. Without them everything is as it was:
 
 | Variable | Used for | Without it |
 | --- | --- | --- |
-| `--dnr-control-height` | smallest height of `dnr-btn`, `dnr-input`, `dnr-chip`, `dnr-check` (as room above and below its text), `dnr-segment`, `dnr-nav` and `dnr-range` | as tall as the text needs |
+| `--dnr-control-height` | smallest height of `dnr-btn`, `dnr-input`, `dnr-chip`, `dnr-check` (as room above and below its text), `dnr-segment`, `dnr-nav`, `dnr-menu` and `dnr-range` | as tall as the text needs |
 | `--dnr-control-height-small` | the same for `dnr-btn--small` | as tall as the text needs |
 | `--dnr-btn-padding`, `--dnr-btn-weight` | padding and font weight of `dnr-btn` (the small button has its own padding) | `15px 25px`, the weight of the text around |
 | `--dnr-field-radius` | corners of `dnr-input` | those of the button, at most `1.4em` |

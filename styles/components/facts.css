@@ -1,0 +1,1 @@
+@layer doner{.dnr-facts{display:grid;grid-template-columns:fit-content(45%) 1fr;gap:.5em 1em;margin:0;line-height:1.5;overflow-wrap:anywhere}.dnr-facts dt{color:var(--dnr-muted)}.dnr-facts dd{grid-column:2;margin:0}}

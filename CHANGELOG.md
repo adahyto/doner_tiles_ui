@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.4.0
+
+New components. Nothing that was there has changed.
+
+- `dnr-stats`: a row of numbers with labels, plain or links, with tones and the chosen one marked.
+- `dnr-facts`: a list of names and what they are, in two columns.
+- `dnr-meter`: how much of a limit is used, green, amber or red after the `low`, `high` and `optimum` of `<meter>`.
+- `dnr-menu`: a list of actions under a button, on the native `popover`: Esc and a click outside close it without JavaScript.
+- `dnr-hidden`: text for screen readers only. On a link it shows when the link has the focus, for a "Skip to content".
+
+The files are a little smaller: the generator puts the themes before the components and drops needless characters.
+
 ## 3.3.0
 
 New components:

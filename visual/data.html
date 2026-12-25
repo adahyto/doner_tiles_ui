@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Page for the visual tests of stats, facts, meter, menu and hidden: only styles/doner-tiles.css, no web fonts or remote images. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doner-tiles-ui data fixture</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 24px; font-family: "DejaVu Sans", sans-serif; color: var(--dnr-text); background: var(--dnr-page); }
+      main > *, .dnr-tile > * { max-width: 640px; margin-bottom: 20px; }
+      .row { display: flex; justify-content: space-between; gap: 16px; }
+    </style>
+  </head>
+  <body>
+    <a class="dnr-btn dnr-btn--accent dnr-hidden" id="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <nav class="dnr-stats" id="links" aria-label="Plants by state">
+        <a href="#all" id="all"><b>124</b> all</a>
+        <a href="#dry" id="dry" data-dnr-tone="danger"><b>7</b> dry</a>
+        <a href="#soon" id="soon" data-dnr-tone="warn" aria-current="true"><b>18</b> to water soon</a>
+        <a href="#fine" id="fine" data-dnr-tone="ok"><b>99</b> watered</a>
+      </nav>
+      <div class="dnr-tile">
+        <dl class="dnr-stats" id="numbers">
+          <div><dt>This month</dt><dd>12.5 l</dd></div>
+          <div data-dnr-tone="accent"><dt>Waterings</dt><dd>48</dd></div>
+        </dl>
+        <dl class="dnr-facts" id="facts">
+          <dt>Place</dt><dd>Kitchen windowsill, the green pot</dd>
+          <dt>Light</dt><dd>South</dd><dd>East in winter</dd>
+          <dt>Source</dt><dd><a href="#seed">https://plants.example/a-very-long-address-of-a-basil-seed-packet-without-a-single-space</a></dd>
+        </dl>
+        <p id="limits">Water used
+          <meter class="dnr-meter" id="good" min="0" max="100" low="60" high="85" optimum="0" value="40">40%</meter>
+          <meter class="dnr-meter" id="fair" min="0" max="100" low="60" high="85" optimum="0" value="70">70%</meter>
+          <meter class="dnr-meter" id="poor" min="0" max="100" low="60" high="85" optimum="0" value="95">95%</meter>
+        </p>
+        <div class="row">
+          <button type="button" class="dnr-btn" id="open" popovertarget="menu">Basil <span class="dnr-hidden" id="hidden">actions</span></button>
+          <button type="button" class="dnr-btn" id="open-last" popovertarget="menu-last">More</button>
+        </div>
+        <div class="dnr-tile-content"><p>A menu may stand anywhere, also in a tile.</p>
+      <div class="dnr-menu" id="menu-last" popover><a href="#print">Print the labels of all plants</a><a href="#export">Export</a></div></div>
+      </div>
+    </main>
+    <ul class="dnr-menu" id="menu" popover>
+      <li><button type="button" id="water">Water now</button></li>
+      <li><a href="#move" id="move">Move to another windowsill</a></li>
+      <li><button type="button" disabled>Remove</button></li>
+    </ul>
+  </body>
+</html>
