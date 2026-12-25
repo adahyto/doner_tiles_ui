@@ -313,7 +313,7 @@ The schemes are the CSS property `color-scheme` and nothing else, so a switch ca
 ```
 
 For the page background use `var(--dnr-page)` with `background`, not `background-color` – it is a gradient in
-glassmorphism (frosted glass needs something colorful behind it), and neuromorphism only looks right when the page
+glassmorphism (frosted glass needs something colorful behind it) and in sketch (squared paper), and neuromorphism only looks right when the page
 has the tile color:
 
 ```css
