@@ -1,6 +1,7 @@
-/* a menu of pages or sections, on <nav> or on a list in it; the current link has aria-current.
+/* a menu of pages or sections, on <nav>, with links or a list of links in it, or on the list; the current link has aria-current.
    The line is an underline, not a border: high contrast mode keeps it and shows it only where it is. */
-.dnr-nav {
+.dnr-nav,
+.dnr-nav > :is(ul, ol) {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.5em;

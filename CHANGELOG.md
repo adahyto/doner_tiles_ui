@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.2.0
+
+- `dnr-nav` on a `<nav>` with a `<ul>` or `<ol>` of links straight inside looks like the menu it is. Before, the list kept its bullets and stood
+  in a column, and the class had to go on the list. Both ways work now.
+
 ## 4.1.0
 
 No change in the styles: every file in `styles/` is the same as in 4.0.0.

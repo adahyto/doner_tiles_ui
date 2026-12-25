@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "doner-tiles-ui",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "layer": "doner",
   "file": "styles/doner-tiles.css",
   "defaultTheme": "glassmorphism",
@@ -1167,7 +1167,7 @@
       "classes": [
         {
           "name": "dnr-nav",
-          "summary": "on the nav, on a list in it, or on a role=\"tablist\"",
+          "summary": "on the nav, with links or a list of links in it, on the list, or on a role=\"tablist\"",
           "attributes": [],
           "requires": []
         }
@@ -1191,6 +1191,10 @@
         {
           "title": "Pages",
           "html": "<nav class=\"dnr-nav\" aria-label=\"Main\">\n  <a href=\"/plants\" aria-current=\"page\">Plants</a>\n  <a href=\"/water\">Watering</a>\n</nav>"
+        },
+        {
+          "title": "Pages in a list",
+          "html": "<nav class=\"dnr-nav\" aria-label=\"Main\">\n  <ul>\n    <li><a href=\"/plants\" aria-current=\"page\">Plants</a></li>\n    <li><a href=\"/water\">Watering</a></li>\n  </ul>\n</nav>"
         }
       ]
     },

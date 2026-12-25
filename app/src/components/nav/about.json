@@ -2,7 +2,7 @@
   "summary": "A menu of pages or sections",
   "classes": {
     "dnr-nav": {
-      "summary": "on the nav, on a list in it, or on a role=\"tablist\""
+      "summary": "on the nav, with links or a list of links in it, on the list, or on a role=\"tablist\""
     }
   },
   "childAttributes": [
@@ -26,6 +26,17 @@
         "<nav class=\"dnr-nav\" aria-label=\"Main\">",
         "  <a href=\"/plants\" aria-current=\"page\">Plants</a>",
         "  <a href=\"/water\">Watering</a>",
+        "</nav>"
+      ]
+    },
+    {
+      "title": "Pages in a list",
+      "html": [
+        "<nav class=\"dnr-nav\" aria-label=\"Main\">",
+        "  <ul>",
+        "    <li><a href=\"/plants\" aria-current=\"page\">Plants</a></li>",
+        "    <li><a href=\"/water\">Watering</a></li>",
+        "  </ul>",
         "</nav>"
       ]
     }

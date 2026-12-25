@@ -211,7 +211,7 @@ files does not matter then.
 <label class="dnr-btn dnr-file">Add a photo<input type="file" accept="image/*"></label>
 ```
 
-- `dnr-nav` goes on `<nav>` or on a `<ul>` in it. It wraps on a phone instead of scrolling. It also styles buttons with `role="tab"` and
+- `dnr-nav` goes on `<nav>`, with links or a `<ul>` of links straight inside, or on the `<ul>`. It wraps on a phone instead of scrolling. It also styles buttons with `role="tab"` and
   `aria-selected`; switching the panels is up to your script.
 - `dnr-steps` without `aria-current` is a plain numbered list, for "how it works". The numbers are those of the `<ol>`, `start` included.
   `role="list"` is for Safari, which forgets that a list without bullets is a list. A check mark alone does not tell everyone that a step is done, a word does.

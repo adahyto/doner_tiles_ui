@@ -60,7 +60,7 @@ fingers), `--dnr-control-height-small`, `--dnr-btn-padding`, `--dnr-btn-weight`,
 - Chip: `dnr-chip` on a `<label>` with a checkbox or radio inside, on a `<button aria-pressed="true|false">` or on a link; for any number of choices
 - Table: `dnr-table` on `<table>`, `dnr-table-num` on the cells of a column of numbers, `dnr-table-scroll` on a `<div tabindex="0">` around a wide table
 - Details: `dnr-details` on `<details>`; the same `name` on several opens one at a time
-- Menu of pages: `dnr-nav` on `<nav>` or on a `<ul>` of links in it; the current link has `aria-current="page"`
+- Menu of pages: `dnr-nav` on `<nav>`, with links or a `<ul>` of links straight inside, or on the `<ul>`; the current link has `aria-current="page"`
 - Steps: `dnr-steps` on `<ol role="list">`; with `aria-current="step"` on one `<li>` those before it get a check mark
 - Progress: `dnr-progress` on `<progress>`, with the same `data-dnr-tone`
 - Meter: `dnr-meter` on `<meter>` for the used part of a limit; `low`, `high` and `optimum` make it green, amber or red

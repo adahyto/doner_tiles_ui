@@ -174,6 +174,32 @@ test("high contrast mode: the slider and the bar of the browser, a line only und
   expect(lines).toEqual(["underline", "none", "none"]);
 });
 
+// the class on the nav or on the list in it: the same picture, on one line and wrapped, in a page without resets
+for (const engine of [chromium, firefox, webkit]) {
+  test(`a menu made of a list looks the same with the class on the nav: ${engine.name()}`, async () => {
+    const browser = await engine.launch();
+    const page = await browser.newPage();
+    await page.goto(FIXTURE);
+    for (const width of [700, 180]) {
+      await page.setViewportSize({ width, height: 300 });
+      const pictures = [];
+      for (const [nav, list, tag] of [["", ' class="dnr-nav"', "ul"], [' class="dnr-nav"', "", "ul"], [' class="dnr-nav"', "", "ol"]]) {
+        await page.evaluate((html) => (document.body.innerHTML = html), `<nav aria-label="Main"${nav}><${tag}${list}>
+          <li><a href="#a" aria-current="page">Plants</a></li>
+          <li><a href="#b">Watering</a></li>
+          <li><a href="#c">Questions</a></li>
+        </${tag}></nav>`);
+        const tops = await page.locator("a").evaluateAll((all) => new Set(all.map((a) => a.getBoundingClientRect().top)).size);
+        expect(tops > 1, `${width} px, lines`).toBe(width === 180);
+        pictures.push(await page.screenshot());
+      }
+      expect(pictures[1].equals(pictures[0]), `ul in ${width} px`).toBe(true);
+      expect(pictures[2].equals(pictures[0]), `ol in ${width} px`).toBe(true);
+    }
+    await browser.close();
+  });
+}
+
 // a page gets wider and narrower when a phone is turned: every part has to be as tall as on a page opened at that width.
 // Safari keeps the old height of a grid item that has a min-height. A button or a chip of many lines, straight in a grid,
 // still has that; a check does not, its text is the longest.
