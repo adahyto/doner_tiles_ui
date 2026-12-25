@@ -40,6 +40,12 @@
     box-sizing: border-box;
 }
 
+/* the option of the library for controls of 44px, WCAG 2.5.5 (AAA); a rule of the page, like yours would be */
+:root {
+    --dnr-control-height: 44px;
+    --dnr-control-height-small: 44px;
+}
+
 body, h1, ul {
     margin: 0;
 }
@@ -49,6 +55,8 @@ body {
     --demo-line: color-mix(in srgb, var(--dnr-text) 18%, transparent);
     /* Canvas is white or near-black from the theme's color-scheme, tinted towards the text */
     --demo-field: color-mix(in srgb, var(--dnr-text) 5%, Canvas);
+    /* almost opaque: what is behind cannot make a text on it hard to read */
+    --demo-bar: linear-gradient(var(--dnr-surface) 0 0), color-mix(in srgb, Canvas 92%, transparent);
     --demo-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 12px));
     --demo-gutter: clamp(16px, 5vw, 60px);
     min-height: 100vh;
@@ -71,6 +79,21 @@ p, a, span, button, label, select, input, output, summary, table, li, dt, dd {
     font-family: "Gothic A1", sans-serif;
 }
 
+/* the blue of the browser is too dark or too light for some themes; the underline says that it is a link */
+p > a {
+    color: inherit;
+}
+
+p > a:focus-visible {
+    outline: var(--dnr-focus-ring);
+    outline-offset: 2px;
+}
+
+/* at most about 80 characters in a line */
+.dnr-tile-content > p {
+    max-width: 70ch;
+}
+
 /* code: near-opaque field, so the colorful page behind the glass never shows through the text */
 
 code {
@@ -91,8 +114,8 @@ code {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 38px;
-    padding: 4px 6px 4px 16px;
+    min-height: 44px;
+    padding: 0 0 0 16px;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: .04em;
@@ -130,6 +153,7 @@ code {
 }
 
 .theme-css summary {
+    padding-block: .75em;
     cursor: pointer;
     font-family: "Gothic A1", sans-serif;
     text-decoration: underline;
@@ -153,8 +177,6 @@ code {
 /* header */
 
 .nav {
-    position: sticky;
-    top: 0;
     z-index: 1;
     display: flex;
     flex-wrap: wrap;
@@ -162,10 +184,23 @@ code {
     justify-content: space-between;
     gap: 12px 40px;
     padding: 12px var(--demo-gutter);
-    background-color: color-mix(in srgb, var(--dnr-surface) 88%, transparent);
+    background: var(--demo-bar);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--demo-line);
+}
+
+/* the theme picker stays in reach where it leaves enough of the page; on a phone it would cover half of the screen.
+   demo.js sets scroll-padding to its real height, so it never covers what has the focus. */
+@media (min-width: 856px) and (min-height: 640px) {
+    :root {
+        scroll-padding-top: 11rem;
+    }
+
+    .nav {
+        position: sticky;
+        top: 0;
+    }
 }
 
 .nav h1 {
@@ -176,7 +211,7 @@ code {
 .brand__tagline {
     margin: 4px 0 0;
     font-size: 14px;
-    color: color-mix(in srgb, var(--dnr-text) 80%, transparent);
+    color: var(--dnr-muted);
 }
 
 .config-box {
@@ -198,9 +233,10 @@ code {
     font-weight: 600;
 }
 
+/* 44px and the border, as tall as the switch next to them */
 .config-box select,
 .config-box__color {
-    height: 38px;
+    height: 46px;
     font-size: 14px;
     color: inherit;
     background-color: var(--demo-field);
@@ -244,23 +280,22 @@ code {
 
 .config-box .dnr-segment > * {
     font-size: 15px;
-    line-height: 36px;
 }
 
 .config-box__color {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 0 10px 0 5px;
+    padding: 0 10px 0 0;
 }
 
+/* as big as a finger, the padding leaves the sample of the color its size */
 .config-box__color input {
-    width: 28px;
-    height: 28px;
-    padding: 0;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
     background: none;
-    border: 1px solid var(--demo-line);
-    border-radius: calc(var(--demo-radius) / 2);
+    border: 0;
     cursor: pointer;
 }
 
@@ -273,12 +308,12 @@ code {
 }
 
 .config-box__color input::-webkit-color-swatch {
-    border: none;
+    border: 1px solid var(--demo-line);
     border-radius: calc(var(--demo-radius) / 2);
 }
 
 .config-box__color input::-moz-color-swatch {
-    border: none;
+    border: 1px solid var(--demo-line);
     border-radius: calc(var(--demo-radius) / 2);
 }
 
@@ -354,14 +389,23 @@ code {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 24px;
-    padding: 0 var(--demo-gutter) var(--demo-gutter);
+    gap: 0 24px;
+    padding: 8px var(--demo-gutter);
+    background: var(--demo-bar);
+    border-top: 1px solid var(--demo-line);
     font-family: "Gothic A1", sans-serif;
     font-size: 14px;
 }
 
 .footer a {
+    min-width: 44px;
+    line-height: 44px;
+    text-align: center;
     color: inherit;
+}
+
+.footer a:focus-visible {
+    outline: var(--dnr-focus-ring);
 }
 
 .dnr-tile-content + .dnr-tile-header {

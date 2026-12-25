@@ -65,7 +65,7 @@ const showThemeColors = (themeCss) => {
 const contrastWarning = ({ accent, accentContrast, dark }) =>
   [["light", accent, accentContrast], ["dark", dark.accent, dark.accentContrast]]
     .map(([scheme, a, b]) => [scheme, contrastRatio(a, b)])
-    .filter(([, ratio]) => ratio < 4.5)
+    .filter(([, ratio]) => ratio < 7)
     .map(([scheme, ratio]) => `${scheme} ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1`)
     .join(", ");
 
@@ -114,7 +114,7 @@ const update = async () => {
     if (mine !== turn) return;
     const low = ownColors.checked ? contrastWarning(colors) : "";
     warning.hidden = !low;
-    warning.textContent = low && `Text on this accent color is hard to read: ${low}. WCAG AA needs 4.5:1.`;
+    warning.textContent = low && `Contrast of the text on this accent color: ${low}. WCAG AA needs 4.5:1, AAA 7:1.`;
   } catch {
     if (mine !== turn) return;
     result.hidden = preview.hidden = warning.hidden = true;

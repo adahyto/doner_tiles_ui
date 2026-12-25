@@ -82,6 +82,14 @@ smallest width of short ones; `44px` is good for fingers), `--dnr-control-height
 </div>
 ```
 
+## Accessibility
+
+- Measured in every theme, light and dark, in three browser engines: text 7:1 (WCAG 2.2 AAA, 1.4.6), focus ring (2.4.13), high contrast mode of the system.
+- Targets of 44px (2.5.5 AAA) are an option: `:root { --dnr-control-height: 44px; --dnr-control-height-small: 44px }`.
+- Do not write that a page conforms to WCAG because it uses this library: labels, alternative texts, headings, the order of the focus and own colors
+  are up to the page. Screen readers were not tested.
+- Say a state in words too, a tone is only a color. Links in a text: `p a { color: inherit }`, the blue of the browser is not 7:1 in every theme.
+
 ## Recipes
 
 Short scripts to copy, not in the npm package: [README, "Recipes"](https://github.com/adahyto/doner_tiles_ui#recipes), all in one file: https://ui.doner.cloud/app/recipes.js
