@@ -1,0 +1,36 @@
+{
+  "summary": "Breadcrumbs: the way to this page",
+  "classes": {
+    "dnr-crumbs": {
+      "summary": "the list",
+      "on": [
+        "ol"
+      ],
+      "attributes": [],
+      "requires": [
+        {
+          "rule": "inside",
+          "selector": "nav",
+          "level": "error"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "The last item is this page and has aria-current=\"page\"."
+  ],
+  "examples": [
+    {
+      "title": "Three levels",
+      "html": [
+        "<nav aria-label=\"Breadcrumbs\">",
+        "  <ol class=\"dnr-crumbs\">",
+        "    <li><a href=\"/\">Home</a></li>",
+        "    <li><a href=\"/plants\">Plants</a></li>",
+        "    <li aria-current=\"page\">Basil</li>",
+        "  </ol>",
+        "</nav>"
+      ]
+    }
+  ]
+}

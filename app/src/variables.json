@@ -1,0 +1,57 @@
+{
+  "theme": {
+    "--dnr-page": "suggested background of the page, use it with background; no component reads it",
+    "--dnr-surface": "background of a tile",
+    "--dnr-text": "text color",
+    "--dnr-accent": "background of the accent button, color of what is chosen or current",
+    "--dnr-accent-contrast": "text on the accent",
+    "--dnr-focus-ring": "outline of what has the keyboard focus",
+    "--dnr-space": "padding and spacing of a tile",
+    "--dnr-radius": "corners of a tile",
+    "--dnr-img-radius": "corners of the picture in a tile",
+    "--dnr-tile-backdrop": "backdrop-filter of a tile (frosted glass), none in most themes",
+    "--dnr-tile-border": "border of a tile",
+    "--dnr-tile-shadow": "shadow of a tile",
+    "--dnr-btn-bg": "background of a button",
+    "--dnr-btn-border": "border of a button",
+    "--dnr-btn-radius": "corners of a button",
+    "--dnr-btn-shadow": "shadow of a button",
+    "--dnr-btn-shadow-hover": "shadow of a button under the pointer",
+    "--dnr-btn-filter-hover": "filter of a button under the pointer",
+    "--dnr-btn-accent-border": "border of the accent button",
+    "--dnr-btn-accent-shadow-hover": "shadow of the accent button under the pointer"
+  },
+  "base": {
+    "--dnr-muted": "quiet text: hints, placeholders",
+    "--dnr-line": "hairlines",
+    "--dnr-well": "background of what you type into",
+    "--dnr-well-border": "border of what you type into",
+    "--dnr-well-shadow": "shadow of what you type into",
+    "--dnr-menu-shadow": "shadow of dnr-menu, that of a tile unless set",
+    "--dnr-small-radius": "corners of small parts: badge, progress bar, slider, field; those of the button up to a limit unless set",
+    "--dnr-panel-radius": "corners of panels: menu, dialog, alert, stats; those of the tile up to a limit unless set",
+    "--dnr-btn-shadow-active": "shadow of a pressed button, that of :hover unless set",
+    "--dnr-ok": "color of the ok state",
+    "--dnr-warn": "color of the warn state",
+    "--dnr-danger": "color of the danger state",
+    "--dnr-tone": "the color picked with data-dnr-tone, the text color without it",
+    "--dnr-tint": "pale background of the tone"
+  },
+  "option": {
+    "--dnr-control-height": "smallest height of buttons, fields, chips, checks, segments, menus and sliders; 44px is good for fingers",
+    "--dnr-control-height-small": "smallest height of dnr-btn--small",
+    "--dnr-btn-padding": "padding of dnr-btn, 15px 25px unless set; the small button has its own",
+    "--dnr-btn-weight": "font weight of dnr-btn, that of the text around unless set",
+    "--dnr-field-radius": "corners of dnr-input, those of the button up to 1.4em unless set",
+    "--dnr-chosen": "background of a chosen chip or segment, the text color unless set",
+    "--dnr-chosen-contrast": "text of a chosen chip or segment, the background color unless set"
+  },
+  "hover": {
+    "--dnr-btn-hover-shadow": "shadow of a button under the pointer, set by data-dnr-hover",
+    "--dnr-btn-hover-transform": "transform of a button under the pointer, set by data-dnr-hover",
+    "--dnr-btn-hover-filter": "filter of a button under the pointer, set by data-dnr-hover",
+    "--dnr-btn-hover-fill": "how far the accent sweeps in, 0% to 100%, set by data-dnr-hover",
+    "--dnr-btn-hover-color": "text color under the pointer, initial keeps the one it has, set by data-dnr-hover",
+    "--dnr-btn-fill-color": "color of the sweep"
+  }
+}

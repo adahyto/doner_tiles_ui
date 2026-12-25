@@ -1,0 +1,42 @@
+{
+  "summary": "Numbers with labels, side by side",
+  "classes": {
+    "dnr-stats": {
+      "summary": "the list; in each child the number is a b, a strong or a dd",
+      "on": [
+        "dl",
+        "ul",
+        "ol",
+        "nav"
+      ]
+    }
+  },
+  "childAttributes": [
+    {
+      "name": "data-dnr-tone"
+    },
+    {
+      "name": "aria-current",
+      "text": "on the chosen link"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Links",
+      "html": [
+        "<nav class=\"dnr-stats\" aria-label=\"Plants by state\">",
+        "  <a href=\"/plants\" aria-current=\"page\"><b>124</b> all</a>",
+        "  <a href=\"/plants?dry\" data-dnr-tone=\"danger\"><b>7</b> dry</a>",
+        "</nav>"
+      ]
+    },
+    {
+      "title": "Plain numbers",
+      "html": [
+        "<dl class=\"dnr-stats\">",
+        "  <div><dt>Water this month</dt><dd>12.5 l</dd></div>",
+        "</dl>"
+      ]
+    }
+  ]
+}

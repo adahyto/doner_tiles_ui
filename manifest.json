@@ -1,0 +1,1569 @@
+{
+  "schema": 1,
+  "name": "doner-tiles-ui",
+  "version": "4.1.0",
+  "layer": "doner",
+  "file": "styles/doner-tiles.css",
+  "defaultTheme": "glassmorphism",
+  "attributes": [
+    {
+      "name": "data-dnr-theme",
+      "values": [
+        "glassmorphism",
+        "material",
+        "minimal",
+        "neobrutalism",
+        "neuromorphism",
+        "retro",
+        "sketch"
+      ],
+      "open": true,
+      "summary": "the theme of an element and what is inside; your own themes have their own names"
+    },
+    {
+      "name": "data-dnr-scheme",
+      "values": [
+        "light",
+        "dark"
+      ],
+      "summary": "forces a scheme on an element and what is inside; without it the system decides"
+    },
+    {
+      "name": "data-dnr-tone",
+      "values": [
+        "accent",
+        "ok",
+        "warn",
+        "danger"
+      ],
+      "summary": "the color of a state; without it a component takes the text color"
+    },
+    {
+      "name": "data-dnr-hover",
+      "values": [
+        "shadow",
+        "lift",
+        "press",
+        "glow",
+        "ring",
+        "fill",
+        "none"
+      ],
+      "summary": "what buttons do under the pointer; needs button-hover.css"
+    }
+  ],
+  "variables": [
+    {
+      "name": "--dnr-page",
+      "group": "theme",
+      "summary": "suggested background of the page, use it with background; no component reads it"
+    },
+    {
+      "name": "--dnr-surface",
+      "group": "theme",
+      "summary": "background of a tile"
+    },
+    {
+      "name": "--dnr-text",
+      "group": "theme",
+      "summary": "text color"
+    },
+    {
+      "name": "--dnr-accent",
+      "group": "theme",
+      "summary": "background of the accent button, color of what is chosen or current"
+    },
+    {
+      "name": "--dnr-accent-contrast",
+      "group": "theme",
+      "summary": "text on the accent"
+    },
+    {
+      "name": "--dnr-focus-ring",
+      "group": "theme",
+      "summary": "outline of what has the keyboard focus"
+    },
+    {
+      "name": "--dnr-space",
+      "group": "theme",
+      "summary": "padding and spacing of a tile"
+    },
+    {
+      "name": "--dnr-radius",
+      "group": "theme",
+      "summary": "corners of a tile"
+    },
+    {
+      "name": "--dnr-img-radius",
+      "group": "theme",
+      "summary": "corners of the picture in a tile"
+    },
+    {
+      "name": "--dnr-tile-backdrop",
+      "group": "theme",
+      "summary": "backdrop-filter of a tile (frosted glass), none in most themes"
+    },
+    {
+      "name": "--dnr-tile-border",
+      "group": "theme",
+      "summary": "border of a tile"
+    },
+    {
+      "name": "--dnr-tile-shadow",
+      "group": "theme",
+      "summary": "shadow of a tile"
+    },
+    {
+      "name": "--dnr-btn-bg",
+      "group": "theme",
+      "summary": "background of a button"
+    },
+    {
+      "name": "--dnr-btn-border",
+      "group": "theme",
+      "summary": "border of a button"
+    },
+    {
+      "name": "--dnr-btn-radius",
+      "group": "theme",
+      "summary": "corners of a button"
+    },
+    {
+      "name": "--dnr-btn-shadow",
+      "group": "theme",
+      "summary": "shadow of a button"
+    },
+    {
+      "name": "--dnr-btn-shadow-hover",
+      "group": "theme",
+      "summary": "shadow of a button under the pointer"
+    },
+    {
+      "name": "--dnr-btn-filter-hover",
+      "group": "theme",
+      "summary": "filter of a button under the pointer"
+    },
+    {
+      "name": "--dnr-btn-accent-border",
+      "group": "theme",
+      "summary": "border of the accent button"
+    },
+    {
+      "name": "--dnr-btn-accent-shadow-hover",
+      "group": "theme",
+      "summary": "shadow of the accent button under the pointer"
+    },
+    {
+      "name": "--dnr-muted",
+      "group": "base",
+      "summary": "quiet text: hints, placeholders"
+    },
+    {
+      "name": "--dnr-line",
+      "group": "base",
+      "summary": "hairlines"
+    },
+    {
+      "name": "--dnr-well",
+      "group": "base",
+      "summary": "background of what you type into"
+    },
+    {
+      "name": "--dnr-well-border",
+      "group": "base",
+      "summary": "border of what you type into"
+    },
+    {
+      "name": "--dnr-well-shadow",
+      "group": "base",
+      "summary": "shadow of what you type into"
+    },
+    {
+      "name": "--dnr-menu-shadow",
+      "group": "base",
+      "summary": "shadow of dnr-menu, that of a tile unless set"
+    },
+    {
+      "name": "--dnr-small-radius",
+      "group": "base",
+      "summary": "corners of small parts: badge, progress bar, slider, field; those of the button up to a limit unless set"
+    },
+    {
+      "name": "--dnr-panel-radius",
+      "group": "base",
+      "summary": "corners of panels: menu, dialog, alert, stats; those of the tile up to a limit unless set"
+    },
+    {
+      "name": "--dnr-btn-shadow-active",
+      "group": "base",
+      "summary": "shadow of a pressed button, that of :hover unless set"
+    },
+    {
+      "name": "--dnr-ok",
+      "group": "base",
+      "summary": "color of the ok state"
+    },
+    {
+      "name": "--dnr-warn",
+      "group": "base",
+      "summary": "color of the warn state"
+    },
+    {
+      "name": "--dnr-danger",
+      "group": "base",
+      "summary": "color of the danger state"
+    },
+    {
+      "name": "--dnr-tone",
+      "group": "base",
+      "summary": "the color picked with data-dnr-tone, the text color without it"
+    },
+    {
+      "name": "--dnr-tint",
+      "group": "base",
+      "summary": "pale background of the tone"
+    },
+    {
+      "name": "--dnr-control-height",
+      "group": "option",
+      "summary": "smallest height of buttons, fields, chips, checks, segments, menus and sliders; 44px is good for fingers"
+    },
+    {
+      "name": "--dnr-control-height-small",
+      "group": "option",
+      "summary": "smallest height of dnr-btn--small"
+    },
+    {
+      "name": "--dnr-btn-padding",
+      "group": "option",
+      "summary": "padding of dnr-btn, 15px 25px unless set; the small button has its own"
+    },
+    {
+      "name": "--dnr-btn-weight",
+      "group": "option",
+      "summary": "font weight of dnr-btn, that of the text around unless set"
+    },
+    {
+      "name": "--dnr-field-radius",
+      "group": "option",
+      "summary": "corners of dnr-input, those of the button up to 1.4em unless set"
+    },
+    {
+      "name": "--dnr-chosen",
+      "group": "option",
+      "summary": "background of a chosen chip or segment, the text color unless set"
+    },
+    {
+      "name": "--dnr-chosen-contrast",
+      "group": "option",
+      "summary": "text of a chosen chip or segment, the background color unless set"
+    },
+    {
+      "name": "--dnr-btn-hover-shadow",
+      "group": "hover",
+      "summary": "shadow of a button under the pointer, set by data-dnr-hover"
+    },
+    {
+      "name": "--dnr-btn-hover-transform",
+      "group": "hover",
+      "summary": "transform of a button under the pointer, set by data-dnr-hover"
+    },
+    {
+      "name": "--dnr-btn-hover-filter",
+      "group": "hover",
+      "summary": "filter of a button under the pointer, set by data-dnr-hover"
+    },
+    {
+      "name": "--dnr-btn-hover-fill",
+      "group": "hover",
+      "summary": "how far the accent sweeps in, 0% to 100%, set by data-dnr-hover"
+    },
+    {
+      "name": "--dnr-btn-hover-color",
+      "group": "hover",
+      "summary": "text color under the pointer, initial keeps the one it has, set by data-dnr-hover"
+    },
+    {
+      "name": "--dnr-btn-fill-color",
+      "group": "hover",
+      "summary": "color of the sweep"
+    }
+  ],
+  "themes": [
+    {
+      "name": "glassmorphism",
+      "file": "themes/glassmorphism.css",
+      "variables": {
+        "--dnr-page": "radial-gradient(at 15% 10%, light-dark(transparent, #5b21b6) 0, transparent 50%), radial-gradient(at 85% 25%, light-dark(transparent, #0e7490) 0, transparent 45%), radial-gradient(at 50% 95%, light-dark(transparent, #9d174d) 0, transparent 50%), linear-gradient(135deg, light-dark(#a5b4fc, #0b1020) 0%, light-dark(#f0abfc, #0b1020) 50%, light-dark(#fdba74, #0b1020) 100%)",
+        "--dnr-surface": "light-dark(rgba(255, 255, 255, .45), rgba(255, 255, 255, .07))",
+        "--dnr-text": "light-dark(#1e1b4b, #eceefb)",
+        "--dnr-accent": "light-dark(#4338ca, #a5b4fc)",
+        "--dnr-accent-contrast": "light-dark(#ffffff, #1e1b4b)",
+        "--dnr-focus-ring": "3px solid var(--dnr-accent)",
+        "--dnr-space": "clamp(20px, 5vw, 40px)",
+        "--dnr-radius": "20px",
+        "--dnr-img-radius": "14px",
+        "--dnr-tile-backdrop": "blur(16px) saturate(160%)",
+        "--dnr-tile-border": "1px solid light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .14))",
+        "--dnr-tile-shadow": "0 8px 32px light-dark(rgba(31, 38, 135, .18), rgba(0, 0, 0, .45))",
+        "--dnr-btn-bg": "light-dark(rgba(255, 255, 255, .35), rgba(255, 255, 255, .08))",
+        "--dnr-btn-border": "1px solid light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .16))",
+        "--dnr-btn-radius": "12px",
+        "--dnr-btn-shadow": "0 2px 8px light-dark(rgba(31, 38, 135, .12), rgba(0, 0, 0, .3))",
+        "--dnr-btn-shadow-hover": "0 6px 20px light-dark(rgba(31, 38, 135, .22), rgba(0, 0, 0, .45))",
+        "--dnr-btn-filter-hover": "brightness(1.05)",
+        "--dnr-btn-accent-border": "1px solid light-dark(rgba(255, 255, 255, .35), rgba(255, 255, 255, .2))",
+        "--dnr-btn-accent-shadow-hover": "0 6px 20px light-dark(rgba(67, 56, 202, .4), transparent), 0 6px 24px light-dark(transparent, rgba(165, 180, 252, .35))"
+      }
+    },
+    {
+      "name": "material",
+      "file": "themes/material.css",
+      "variables": {
+        "--dnr-page": "light-dark(#f5f5f5, #121212)",
+        "--dnr-surface": "light-dark(#ffffff, #1e1e1e)",
+        "--dnr-text": "light-dark(#1f1f1f, #e3e3e3)",
+        "--dnr-accent": "light-dark(#122446, #a8c7fa)",
+        "--dnr-accent-contrast": "light-dark(#ffffff, #062e6f)",
+        "--dnr-focus-ring": "3px solid var(--dnr-accent)",
+        "--dnr-space": "clamp(20px, 5vw, 40px)",
+        "--dnr-radius": "4px",
+        "--dnr-img-radius": "4px",
+        "--dnr-tile-backdrop": "none",
+        "--dnr-tile-border": "none",
+        "--dnr-tile-shadow": "0 1px 2px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)), 0 1px 2px light-dark(rgba(0, 0, 0, .12), transparent), 0 1px 3px light-dark(transparent, rgba(0, 0, 0, .6))",
+        "--dnr-btn-bg": "transparent",
+        "--dnr-btn-border": "none",
+        "--dnr-btn-radius": "4px",
+        "--dnr-btn-shadow": "0 1px 2px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)), 0 1px 2px light-dark(rgba(0, 0, 0, .12), transparent), 0 1px 3px light-dark(transparent, rgba(0, 0, 0, .6))",
+        "--dnr-btn-shadow-hover": "0 4px 6px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)), 0 4px 6px light-dark(rgba(0, 0, 0, .12), transparent), 0 4px 8px light-dark(transparent, rgba(0, 0, 0, .6))",
+        "--dnr-btn-filter-hover": "brightness(1.05)",
+        "--dnr-btn-accent-border": "none",
+        "--dnr-btn-accent-shadow-hover": "0 4px 6px light-dark(rgba(0, 0, 0, .24), rgba(0, 0, 0, .8)), 0 4px 6px light-dark(rgba(0, 0, 0, .12), transparent), 0 4px 8px light-dark(transparent, rgba(0, 0, 0, .6))"
+      }
+    },
+    {
+      "name": "minimal",
+      "file": "themes/minimal.css",
+      "variables": {
+        "--dnr-page": "light-dark(#fafafa, #09090b)",
+        "--dnr-surface": "light-dark(#ffffff, #111113)",
+        "--dnr-text": "light-dark(#18181b, #fafafa)",
+        "--dnr-accent": "light-dark(#18181b, #fafafa)",
+        "--dnr-accent-contrast": "light-dark(#ffffff, #18181b)",
+        "--dnr-focus-ring": "2px solid var(--dnr-accent)",
+        "--dnr-space": "clamp(20px, 4vw, 32px)",
+        "--dnr-radius": "12px",
+        "--dnr-img-radius": "8px",
+        "--dnr-tile-backdrop": "none",
+        "--dnr-tile-border": "1px solid light-dark(#e4e4e7, #27272a)",
+        "--dnr-tile-shadow": "none",
+        "--dnr-btn-bg": "transparent",
+        "--dnr-btn-border": "1px solid light-dark(#e4e4e7, #27272a)",
+        "--dnr-btn-radius": "8px",
+        "--dnr-btn-shadow": "none",
+        "--dnr-btn-shadow-hover": "inset 0 0 0 1px light-dark(#a1a1aa, #52525b)",
+        "--dnr-btn-filter-hover": "none",
+        "--dnr-btn-accent-border": "1px solid var(--dnr-accent)",
+        "--dnr-btn-accent-shadow-hover": "0 0 0 3px light-dark(rgba(24, 24, 27, .15), rgba(250, 250, 250, .18))"
+      }
+    },
+    {
+      "name": "neobrutalism",
+      "file": "themes/neobrutalism.css",
+      "variables": {
+        "--dnr-page": "light-dark(#ffffff, #121212)",
+        "--dnr-surface": "light-dark(#ffffff, #1a1a1a)",
+        "--dnr-text": "light-dark(#111111, #f5f5f5)",
+        "--dnr-accent": "light-dark(#122446, #ffd23f)",
+        "--dnr-accent-contrast": "light-dark(#ffffff, #111111)",
+        "--dnr-focus-ring": "3px solid var(--dnr-accent)",
+        "--dnr-space": "clamp(20px, 5vw, 40px)",
+        "--dnr-radius": "0px",
+        "--dnr-img-radius": "0px",
+        "--dnr-tile-backdrop": "none",
+        "--dnr-tile-border": "2px solid var(--dnr-accent)",
+        "--dnr-tile-shadow": "5px 5px 5px var(--dnr-accent)",
+        "--dnr-well-border": "2px solid var(--dnr-accent)",
+        "--dnr-btn-bg": "transparent",
+        "--dnr-btn-border": "2px solid var(--dnr-accent)",
+        "--dnr-btn-radius": "0px",
+        "--dnr-btn-shadow": "none",
+        "--dnr-btn-shadow-hover": "5px 5px 5px var(--dnr-accent)",
+        "--dnr-btn-filter-hover": "none",
+        "--dnr-btn-accent-border": "2px solid var(--dnr-accent)",
+        "--dnr-btn-accent-shadow-hover": "5px 5px 5px var(--dnr-accent)"
+      }
+    },
+    {
+      "name": "neuromorphism",
+      "file": "themes/neuromorphism.css",
+      "variables": {
+        "--dnr-page": "light-dark(#e6e8ee, #2a2d34)",
+        "--dnr-surface": "light-dark(#e6e8ee, #2a2d34)",
+        "--dnr-shade": "light-dark(#b8bcc6, #1c1e23)",
+        "--dnr-glint": "light-dark(#ffffff, #383c45)",
+        "--dnr-text": "light-dark(#1f2430, #e6e8ee)",
+        "--dnr-accent": "light-dark(#122446, #9db8ff)",
+        "--dnr-accent-contrast": "light-dark(#ffffff, #0d1a33)",
+        "--dnr-focus-ring": "3px solid var(--dnr-accent)",
+        "--dnr-space": "clamp(20px, 5vw, 40px)",
+        "--dnr-radius": "clamp(24px, 6vw, 50px)",
+        "--dnr-img-radius": "clamp(24px, 6vw, 50px)",
+        "--dnr-tile-backdrop": "none",
+        "--dnr-tile-border": "none",
+        "--dnr-tile-shadow": "10px 10px 30px var(--dnr-shade), -10px -10px 30px var(--dnr-glint)",
+        "--dnr-well": "var(--dnr-surface)",
+        "--dnr-well-shadow": "inset 4px 4px 8px var(--dnr-shade), inset -4px -4px 8px var(--dnr-glint)",
+        "--dnr-btn-bg": "transparent",
+        "--dnr-btn-border": "none",
+        "--dnr-btn-radius": "50px",
+        "--dnr-btn-shadow": "6px 6px 16px var(--dnr-shade), -6px -6px 16px var(--dnr-glint)",
+        "--dnr-btn-shadow-hover": "8px 8px 20px var(--dnr-shade), -8px -8px 20px var(--dnr-glint)",
+        "--dnr-btn-filter-hover": "brightness(1.05)",
+        "--dnr-btn-accent-border": "none",
+        "--dnr-btn-accent-shadow-hover": "8px 8px 20px var(--dnr-shade), -8px -8px 20px var(--dnr-glint)"
+      }
+    },
+    {
+      "name": "retro",
+      "file": "themes/retro.css",
+      "variables": {
+        "--dnr-hi": "light-dark(#ffffff, #8b939e)",
+        "--dnr-lo": "light-dark(#6e6e6e, #1d2024)",
+        "--dnr-page": "light-dark(#6fb1ae, #10262b)",
+        "--dnr-surface": "light-dark(#c9c9c9, #353a41)",
+        "--dnr-text": "light-dark(#111111, #f5f5f5)",
+        "--dnr-accent": "light-dark(#000080, #9fc4ff)",
+        "--dnr-accent-contrast": "light-dark(#ffffff, #111111)",
+        "--dnr-focus-ring": "3px dotted var(--dnr-text)",
+        "--dnr-space": "clamp(20px, 5vw, 32px)",
+        "--dnr-radius": "0px",
+        "--dnr-img-radius": "0px",
+        "--dnr-tile-backdrop": "none",
+        "--dnr-tile-border": "1px solid transparent",
+        "--dnr-tile-shadow": "inset -1px -1px #111111, inset 2px 2px var(--dnr-hi), inset -3px -3px var(--dnr-lo)",
+        "--dnr-line": "color-mix(in srgb, var(--dnr-text) 40%, transparent)",
+        "--dnr-well-border": "2px inset light-dark(#6e6e6e, #8b939e)",
+        "--dnr-well-shadow": "1px 1px var(--dnr-hi)",
+        "--dnr-btn-bg": "var(--dnr-surface)",
+        "--dnr-btn-border": "1px solid transparent",
+        "--dnr-btn-radius": "0px",
+        "--dnr-btn-shadow": "var(--dnr-tile-shadow)",
+        "--dnr-btn-shadow-hover": "0 0 0 1px var(--dnr-text), var(--dnr-tile-shadow)",
+        "--dnr-btn-shadow-active": "inset 3px 3px var(--dnr-lo), inset -1px -1px var(--dnr-hi)",
+        "--dnr-btn-filter-hover": "none",
+        "--dnr-btn-accent-border": "1px solid transparent",
+        "--dnr-btn-accent-shadow-hover": "0 0 0 1px var(--dnr-text), var(--dnr-tile-shadow)"
+      }
+    },
+    {
+      "name": "sketch",
+      "file": "themes/sketch.css",
+      "variables": {
+        "--dnr-grid": "light-dark(#dbe7f0, rgba(255, 255, 255, .07)) 1px, transparent 1px",
+        "--dnr-page": "linear-gradient(var(--dnr-grid)) 0 0 / 22px 22px, linear-gradient(90deg, var(--dnr-grid)) 0 0 / 22px 22px, var(--dnr-surface)",
+        "--dnr-surface": "light-dark(#fffdf5, #1c3b32)",
+        "--dnr-text": "light-dark(#26262e, #f4f4ea)",
+        "--dnr-accent": "light-dark(#1d49c4, #ffe27a)",
+        "--dnr-accent-contrast": "light-dark(#ffffff, #111111)",
+        "--dnr-focus-ring": "3px dashed var(--dnr-accent)",
+        "--dnr-space": "clamp(20px, 5vw, 32px)",
+        "--dnr-radius": "255px 9px 225px 11px / 11px 225px 9px 255px",
+        "--dnr-img-radius": "var(--dnr-radius)",
+        "--dnr-panel-radius": "var(--dnr-radius)",
+        "--dnr-small-radius": "var(--dnr-btn-radius)",
+        "--dnr-tile-backdrop": "none",
+        "--dnr-tile-border": "2px solid var(--dnr-text)",
+        "--dnr-tile-shadow": "none",
+        "--dnr-well-border": "2px solid var(--dnr-text)",
+        "--dnr-btn-bg": "transparent",
+        "--dnr-btn-border": "2px solid var(--dnr-text)",
+        "--dnr-btn-radius": "120px 12px 110px 14px / 14px 110px 12px 120px",
+        "--dnr-btn-shadow": "none",
+        "--dnr-btn-shadow-hover": "inset 0 -4px currentColor",
+        "--dnr-btn-filter-hover": "none",
+        "--dnr-btn-accent-border": "2px solid var(--dnr-text)",
+        "--dnr-btn-accent-shadow-hover": "inset 0 -4px currentColor"
+      }
+    }
+  ],
+  "base": {
+    "file": "base.css",
+    "summary": "What the small components share, worked out from the theme. It goes after the theme and before the components."
+  },
+  "components": [
+    {
+      "name": "alert",
+      "file": "alert.css",
+      "summary": "A message in a frame",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-alert",
+          "summary": "the frame",
+          "attributes": [
+            {
+              "name": "data-dnr-tone"
+            },
+            {
+              "name": "role",
+              "values": [
+                "status",
+                "alert"
+              ],
+              "text": "needed when it appears after the page has loaded, so screen readers read it out; alert only when it is urgent"
+            }
+          ],
+          "requires": []
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "Say the state in words too, a color alone is not enough."
+      ],
+      "examples": [
+        {
+          "title": "A warning",
+          "html": "<div class=\"dnr-alert\" data-dnr-tone=\"warn\"><p>The offer ends tomorrow.</p></div>"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "file": "badge.css",
+      "summary": "A short label, e.g. a state",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-badge",
+          "summary": "the label",
+          "attributes": [
+            {
+              "name": "data-dnr-tone"
+            }
+          ],
+          "requires": []
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "Say the state in words too, a color alone is not enough."
+      ],
+      "examples": [
+        {
+          "title": "A state",
+          "html": "<span class=\"dnr-badge\" data-dnr-tone=\"ok\">Free</span>"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "file": "button.css",
+      "summary": "A button or a link that looks like one",
+      "needsBase": false,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-btn",
+          "summary": "the button",
+          "on": [
+            "button",
+            "a",
+            "label",
+            "summary",
+            "input"
+          ],
+          "attributes": [
+            {
+              "name": "data-dnr-hover",
+              "text": "also on a container or on <html>"
+            },
+            {
+              "name": "aria-disabled",
+              "values": [
+                "true"
+              ],
+              "text": "a link that is off; take its href away too"
+            }
+          ],
+          "requires": [
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "A button with only an icon needs a text in dnr-hidden or an aria-label."
+            }
+          ]
+        },
+        {
+          "name": "dnr-btn--accent",
+          "summary": "the main button",
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "class",
+              "name": "dnr-btn",
+              "level": "error"
+            }
+          ]
+        },
+        {
+          "name": "dnr-btn--small",
+          "summary": "a smaller button",
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "class",
+              "name": "dnr-btn",
+              "level": "error"
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "The title of a disabled button shows under a mouse only, so what matters goes into the text of the page."
+      ],
+      "examples": [
+        {
+          "title": "Two buttons",
+          "html": "<button type=\"button\" class=\"dnr-btn\">Edit</button>\n<button type=\"button\" class=\"dnr-btn dnr-btn--accent\">Save</button>"
+        },
+        {
+          "title": "A small link",
+          "html": "<a class=\"dnr-btn dnr-btn--small\" href=\"/plants\">All plants</a>"
+        }
+      ]
+    },
+    {
+      "name": "button-hover",
+      "file": "button-hover.css",
+      "summary": "What buttons do under the pointer, picked with data-dnr-hover. It goes after button.css.",
+      "needsBase": false,
+      "needs": [
+        "button"
+      ],
+      "classes": [],
+      "childAttributes": [],
+      "notes": [
+        "Without this file and without the attribute buttons use shadow.",
+        "The attribute of a button wins over the one of a container."
+      ],
+      "examples": [
+        {
+          "title": "One button and a whole part of the page",
+          "html": "<button type=\"button\" class=\"dnr-btn\" data-dnr-hover=\"glow\">Water</button>\n<div data-dnr-hover=\"lift\"><button type=\"button\" class=\"dnr-btn\">Edit</button></div>"
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "file": "check.css",
+      "summary": "A checkbox or a radio button with its text",
+      "needsBase": false,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-check",
+          "summary": "on the label, the input is its first child",
+          "on": [
+            "label"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "child",
+              "selector": "input[type=checkbox],input[type=radio]",
+              "level": "error"
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "Several choices under one name are a <fieldset class=\"dnr-field\"> with a <legend>.",
+        "No flex or grid on it: a sentence with a link would fall into columns."
+      ],
+      "examples": [
+        {
+          "title": "A consent",
+          "html": "<label class=\"dnr-check\"><input type=\"checkbox\" required>I have read <a href=\"/rules\">the rules</a></label>"
+        },
+        {
+          "title": "One of a few",
+          "html": "<fieldset class=\"dnr-field\">\n  <legend>Light</legend>\n  <label class=\"dnr-check\"><input type=\"radio\" name=\"light\" checked>Sun</label>\n  <label class=\"dnr-check\"><input type=\"radio\" name=\"light\">Shade</label>\n</fieldset>"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "file": "chip.css",
+      "summary": "A filter, or one of any number of choices",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-chip",
+          "summary": "on a label with an input, a button or a link",
+          "on": [
+            "label",
+            "button",
+            "a"
+          ],
+          "attributes": [
+            {
+              "name": "aria-pressed",
+              "values": [
+                "true",
+                "false"
+              ],
+              "text": "on a button: chosen or not"
+            },
+            {
+              "name": "aria-current",
+              "text": "on the link of the current choice"
+            }
+          ],
+          "requires": [
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "A chip needs a text."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "For one of a few choices take segment."
+      ],
+      "examples": [
+        {
+          "title": "Filters",
+          "html": "<label class=\"dnr-chip\"><input type=\"checkbox\" checked>Sunny</label>\n<button type=\"button\" class=\"dnr-chip\" aria-pressed=\"false\">Shade</button>\n<a class=\"dnr-chip\" href=\"/plants?new\" aria-current=\"true\">New</a>"
+        }
+      ]
+    },
+    {
+      "name": "crumbs",
+      "file": "crumbs.css",
+      "summary": "Breadcrumbs: the way to this page",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-crumbs",
+          "summary": "the list",
+          "on": [
+            "ol"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "inside",
+              "selector": "nav",
+              "level": "error"
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "The last item is this page and has aria-current=\"page\"."
+      ],
+      "examples": [
+        {
+          "title": "Three levels",
+          "html": "<nav aria-label=\"Breadcrumbs\">\n  <ol class=\"dnr-crumbs\">\n    <li><a href=\"/\">Home</a></li>\n    <li><a href=\"/plants\">Plants</a></li>\n    <li aria-current=\"page\">Basil</li>\n  </ol>\n</nav>"
+        }
+      ]
+    },
+    {
+      "name": "details",
+      "file": "details.css",
+      "summary": "A folded section",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-details",
+          "summary": "the section",
+          "on": [
+            "details"
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "text": "unfolded"
+            },
+            {
+              "name": "name",
+              "text": "the same on several: opening one closes the others"
+            }
+          ],
+          "requires": [
+            {
+              "rule": "child",
+              "selector": "summary",
+              "level": "error"
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "A closed one is printed closed."
+      ],
+      "examples": [
+        {
+          "title": "A question",
+          "html": "<details class=\"dnr-details\" name=\"faq\">\n  <summary>How often do I water?</summary>\n  <p>When the top of the soil is dry.</p>\n</details>"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "file": "dialog.css",
+      "summary": "A dialog window",
+      "needsBase": false,
+      "needs": [
+        "tile",
+        "button"
+      ],
+      "classes": [
+        {
+          "name": "dnr-dialog",
+          "summary": "the window; inside it the parts of a tile",
+          "on": [
+            "dialog"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "Give it aria-labelledby with the id of its heading, or an aria-label."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "command=\"show-modal\" opens it without JavaScript from Chrome 135, Firefox 144 and Safari 26.2; for older browsers call showModal().",
+        "Esc closes it. The value of the button that closed it is in dialog.returnValue."
+      ],
+      "examples": [
+        {
+          "title": "A question before something is removed",
+          "html": "<button type=\"button\" class=\"dnr-btn\" command=\"show-modal\" commandfor=\"remove\">Remove</button>\n<dialog class=\"dnr-dialog\" id=\"remove\" aria-labelledby=\"remove-title\">\n  <div class=\"dnr-tile-header\"><h2 id=\"remove-title\">Remove basil?</h2></div>\n  <div class=\"dnr-tile-content\"><p>Its notes go away too.</p></div>\n  <form method=\"dialog\" class=\"dnr-tile-actions\">\n    <button class=\"dnr-btn\" value=\"no\">Keep</button>\n    <button class=\"dnr-btn dnr-btn--accent\" value=\"yes\">Remove</button>\n  </form>\n</dialog>"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "file": "empty.css",
+      "summary": "What stands where a list would be: what is missing and what to do about it",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-empty",
+          "summary": "a sentence, or a heading with a text and a button",
+          "attributes": [],
+          "requires": []
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "When a filter empties a list without a new page, give the place of the list role=\"status\"."
+      ],
+      "examples": [
+        {
+          "title": "Nothing yet",
+          "html": "<div class=\"dnr-empty\">\n  <h2>No plants yet</h2>\n  <a class=\"dnr-btn dnr-btn--accent\" href=\"/plants/new\">Add the first one</a>\n</div>"
+        },
+        {
+          "title": "Nothing found",
+          "html": "<p class=\"dnr-empty\">Nothing matches the filters. <a href=\"/plants\">Show all plants</a>.</p>"
+        }
+      ]
+    },
+    {
+      "name": "facts",
+      "file": "facts.css",
+      "summary": "Names on the left, what they are on the right",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-facts",
+          "summary": "the list, with dt and dd straight inside",
+          "on": [
+            "dl"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "child",
+              "selector": "dt",
+              "level": "error"
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "No <div> around a pair. One name may have several <dd>."
+      ],
+      "examples": [
+        {
+          "title": "Two facts",
+          "html": "<dl class=\"dnr-facts\">\n  <dt>Place</dt><dd>Kitchen windowsill</dd>\n  <dt>Light</dt><dd>South</dd>\n</dl>"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "file": "field.css",
+      "summary": "A label, what you type into and a hint",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-field",
+          "summary": "around them; a fieldset with a legend for several choices",
+          "attributes": [],
+          "requires": []
+        },
+        {
+          "name": "dnr-input",
+          "summary": "what you type into",
+          "on": [
+            "input",
+            "select",
+            "textarea"
+          ],
+          "attributes": [
+            {
+              "name": "aria-invalid",
+              "values": [
+                "true"
+              ],
+              "text": "the value is wrong; without it the browser marks it by itself after someone leaves the field"
+            },
+            {
+              "name": "aria-describedby",
+              "text": "the id of the hint"
+            },
+            {
+              "name": "multiple",
+              "text": "a select with it has no arrow"
+            },
+            {
+              "name": "size",
+              "text": "a select with it has no arrow"
+            }
+          ],
+          "requires": [
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "Give it a <label for> with its id."
+            }
+          ]
+        },
+        {
+          "name": "dnr-field-hint",
+          "summary": "a hint, or an error with the danger tone",
+          "attributes": [
+            {
+              "name": "data-dnr-tone"
+            }
+          ],
+          "requires": []
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "A page that sets its own padding on selects leaves 2.3em on the right for the arrow, and uses background-color, not background."
+      ],
+      "examples": [
+        {
+          "title": "An error",
+          "html": "<div class=\"dnr-field\">\n  <label for=\"mail\">E-mail</label>\n  <input class=\"dnr-input\" id=\"mail\" type=\"email\" autocomplete=\"email\" aria-invalid=\"true\" aria-describedby=\"mail-hint\">\n  <span class=\"dnr-field-hint\" id=\"mail-hint\" data-dnr-tone=\"danger\">The @ is missing.</span>\n</div>"
+        },
+        {
+          "title": "A choice",
+          "html": "<div class=\"dnr-field\">\n  <label for=\"pot\">Pot</label>\n  <select class=\"dnr-input\" id=\"pot\"><option>Small</option><option>Large</option></select>\n</div>"
+        }
+      ]
+    },
+    {
+      "name": "file",
+      "file": "file.css",
+      "summary": "A button that picks a file",
+      "needsBase": false,
+      "needs": [
+        "button"
+      ],
+      "classes": [
+        {
+          "name": "dnr-file",
+          "summary": "on the label, together with dnr-btn",
+          "on": [
+            "label"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "class",
+              "name": "dnr-btn",
+              "level": "error"
+            },
+            {
+              "rule": "child",
+              "selector": "input[type=file]",
+              "level": "error"
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "It does not show the name of the picked file, that takes a script. <input type=\"file\" class=\"dnr-input\"> shows it."
+      ],
+      "examples": [
+        {
+          "title": "A photo",
+          "html": "<label class=\"dnr-btn dnr-file\">Add a photo<input type=\"file\" accept=\"image/*\"></label>"
+        }
+      ]
+    },
+    {
+      "name": "hidden",
+      "file": "hidden.css",
+      "summary": "Text for screen readers only",
+      "needsBase": false,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-hidden",
+          "summary": "the text; on a link it shows when the link has the focus",
+          "attributes": [],
+          "requires": []
+        }
+      ],
+      "childAttributes": [],
+      "notes": [],
+      "examples": [
+        {
+          "title": "More for a screen reader",
+          "html": "<button type=\"button\" class=\"dnr-btn\">Edit <span class=\"dnr-hidden\">basil</span></button>"
+        },
+        {
+          "title": "Skip to content",
+          "html": "<a class=\"dnr-btn dnr-btn--accent dnr-hidden\" href=\"#main\">Skip to content</a>\n<main id=\"main\"><h1>Plants</h1></main>"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "file": "menu.css",
+      "summary": "A list of actions under a button",
+      "needsBase": true,
+      "needs": [
+        "button"
+      ],
+      "classes": [
+        {
+          "name": "dnr-menu",
+          "summary": "the list, with buttons and links inside",
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "attribute",
+              "name": "popover",
+              "level": "error",
+              "text": "The browser opens and closes it by this attribute."
+            },
+            {
+              "rule": "attribute",
+              "name": "id",
+              "level": "error",
+              "text": "A button opens it with popovertarget and this id."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "Do not set display on it, a closed one would show. Use .dnr-menu:popover-open { display: … }.",
+        "A choice does not close it: add popovertarget with its id and popovertargetaction=\"hide\" to the button inside.",
+        "It hangs under its button in Chrome 133, Safari 26 and Firefox 147; older browsers show it in the middle of the screen."
+      ],
+      "examples": [
+        {
+          "title": "Actions of one plant",
+          "html": "<button type=\"button\" class=\"dnr-btn\" popovertarget=\"basil\">Basil <span class=\"dnr-hidden\">actions</span></button>\n<div class=\"dnr-menu\" id=\"basil\" popover>\n  <button type=\"button\" popovertarget=\"basil\" popovertargetaction=\"hide\">Water now</button>\n  <a href=\"/plants/basil/edit\">Edit</a>\n</div>"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "file": "meter.css",
+      "summary": "How much of a known limit is used",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-meter",
+          "summary": "the bar",
+          "on": [
+            "meter"
+          ],
+          "attributes": [
+            {
+              "name": "low",
+              "text": "up to it the bar is green, when optimum is below it"
+            },
+            {
+              "name": "high",
+              "text": "up to it the bar is amber, above it red"
+            },
+            {
+              "name": "optimum",
+              "text": "where the best value is"
+            }
+          ],
+          "requires": [
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "Give it a <label for> with its id, or an aria-label."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "For something that goes on take progress.",
+        "Say the numbers in the text too, a color alone is not enough."
+      ],
+      "examples": [
+        {
+          "title": "A limit",
+          "html": "<label for=\"tank\">Water in use: 70 of 100 l</label>\n<meter class=\"dnr-meter\" id=\"tank\" max=\"100\" low=\"60\" high=\"85\" optimum=\"0\" value=\"70\">70 of 100 l</meter>"
+        }
+      ]
+    },
+    {
+      "name": "nav",
+      "file": "nav.css",
+      "summary": "A menu of pages or sections",
+      "needsBase": false,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-nav",
+          "summary": "on the nav, on a list in it, or on a role=\"tablist\"",
+          "attributes": [],
+          "requires": []
+        }
+      ],
+      "childAttributes": [
+        {
+          "name": "aria-current",
+          "text": "on the link of the current page"
+        },
+        {
+          "name": "aria-selected",
+          "values": [
+            "true",
+            "false"
+          ],
+          "text": "on a role=\"tab\"; switching the panels is up to your script"
+        }
+      ],
+      "notes": [],
+      "examples": [
+        {
+          "title": "Pages",
+          "html": "<nav class=\"dnr-nav\" aria-label=\"Main\">\n  <a href=\"/plants\" aria-current=\"page\">Plants</a>\n  <a href=\"/water\">Watering</a>\n</nav>"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "file": "progress.css",
+      "summary": "How far something is",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-progress",
+          "summary": "the bar",
+          "on": [
+            "progress"
+          ],
+          "attributes": [
+            {
+              "name": "data-dnr-tone"
+            },
+            {
+              "name": "value",
+              "text": "without it the moving bar of the browser stays"
+            }
+          ],
+          "requires": [
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "Give it a <label for> with its id, or an aria-label."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "For a part of a known limit take meter."
+      ],
+      "examples": [
+        {
+          "title": "Three of five",
+          "html": "<progress class=\"dnr-progress\" value=\"3\" max=\"5\" aria-label=\"Plants watered\">3 of 5</progress>"
+        }
+      ]
+    },
+    {
+      "name": "range",
+      "file": "range.css",
+      "summary": "A slider",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-range",
+          "summary": "the slider",
+          "on": [
+            "input"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "attribute",
+              "name": "type",
+              "value": "range",
+              "level": "error"
+            },
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "Give it a <label for> with its id."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "It shows no value: put it in the text next to the label, or in an <output> that your script fills."
+      ],
+      "examples": [
+        {
+          "title": "A slider in a field",
+          "html": "<div class=\"dnr-field\">\n  <label for=\"light\">Light</label>\n  <input class=\"dnr-range\" type=\"range\" id=\"light\" min=\"0\" max=\"10\">\n</div>"
+        }
+      ]
+    },
+    {
+      "name": "segment",
+      "file": "segment.css",
+      "summary": "One of a few choices, side by side",
+      "needsBase": false,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-segment",
+          "summary": "around links, or around labels with a radio button",
+          "on": [
+            "nav",
+            "fieldset",
+            "div"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "Give it an aria-label, or a <legend>."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [
+        {
+          "name": "aria-current",
+          "text": "on the link of the current choice"
+        }
+      ],
+      "notes": [
+        "For more choices, or several at once, take chip."
+      ],
+      "examples": [
+        {
+          "title": "Links",
+          "html": "<nav class=\"dnr-segment\" aria-label=\"Language\">\n  <a href=\"/\" aria-current=\"page\">EN</a>\n  <a href=\"/pl/\" lang=\"pl\">PL</a>\n</nav>"
+        },
+        {
+          "title": "Radio buttons",
+          "html": "<fieldset class=\"dnr-segment\" aria-label=\"View\">\n  <label><input type=\"radio\" name=\"view\" checked>List</label>\n  <label><input type=\"radio\" name=\"view\">Map</label>\n</fieldset>"
+        }
+      ]
+    },
+    {
+      "name": "stats",
+      "file": "stats.css",
+      "summary": "Numbers with labels, side by side",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-stats",
+          "summary": "the list; in each child the number is a b, a strong or a dd",
+          "on": [
+            "dl",
+            "ul",
+            "ol",
+            "nav"
+          ],
+          "attributes": [],
+          "requires": []
+        }
+      ],
+      "childAttributes": [
+        {
+          "name": "data-dnr-tone"
+        },
+        {
+          "name": "aria-current",
+          "text": "on the chosen link"
+        }
+      ],
+      "notes": [],
+      "examples": [
+        {
+          "title": "Links",
+          "html": "<nav class=\"dnr-stats\" aria-label=\"Plants by state\">\n  <a href=\"/plants\" aria-current=\"page\"><b>124</b> all</a>\n  <a href=\"/plants?dry\" data-dnr-tone=\"danger\"><b>7</b> dry</a>\n</nav>"
+        },
+        {
+          "title": "Plain numbers",
+          "html": "<dl class=\"dnr-stats\">\n  <div><dt>Water this month</dt><dd>12.5 l</dd></div>\n</dl>"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "file": "steps.css",
+      "summary": "Numbered steps",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-steps",
+          "summary": "the list",
+          "on": [
+            "ol"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "attribute",
+              "name": "role",
+              "value": "list",
+              "level": "warning",
+              "text": "Safari forgets that a list without bullets is a list."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [
+        {
+          "name": "aria-current",
+          "values": [
+            "step"
+          ],
+          "text": "on one item: those before it get a check mark"
+        }
+      ],
+      "notes": [
+        "A check mark alone does not tell everyone that a step is done, a word does."
+      ],
+      "examples": [
+        {
+          "title": "The second of three",
+          "html": "<ol class=\"dnr-steps\" role=\"list\">\n  <li><h3>Pick a plant</h3><p>Basil is easy.</p></li>\n  <li aria-current=\"step\"><h3>Pick a pot</h3></li>\n  <li><h3>Water it</h3></li>\n</ol>"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "file": "table.css",
+      "summary": "A table",
+      "needsBase": true,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-table",
+          "summary": "the table",
+          "on": [
+            "table"
+          ],
+          "attributes": [],
+          "requires": []
+        },
+        {
+          "name": "dnr-table-num",
+          "summary": "a cell with a number, on th and td of the column",
+          "on": [
+            "th",
+            "td"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "inside",
+              "selector": ".dnr-table",
+              "level": "error"
+            }
+          ]
+        },
+        {
+          "name": "dnr-table-scroll",
+          "summary": "around a wide table: it scrolls, not the page",
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "attribute",
+              "name": "tabindex",
+              "value": "0",
+              "level": "error",
+              "text": "Lets a keyboard scroll it."
+            },
+            {
+              "rule": "attribute",
+              "name": "role",
+              "value": "region",
+              "level": "error",
+              "text": "Without a role its name is not read out."
+            },
+            {
+              "rule": "accessible-name",
+              "level": "error",
+              "text": "Give it aria-labelledby with the id of the caption, or an aria-label."
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [],
+      "examples": [
+        {
+          "title": "A wide table",
+          "html": "<div class=\"dnr-table-scroll\" tabindex=\"0\" role=\"region\" aria-labelledby=\"plants\">\n  <table class=\"dnr-table\">\n    <caption id=\"plants\">Plants</caption>\n    <thead><tr><th scope=\"col\">Plant</th><th scope=\"col\" class=\"dnr-table-num\">Water, ml</th></tr></thead>\n    <tbody><tr><th scope=\"row\">Basil</th><td class=\"dnr-table-num\">120</td></tr></tbody>\n  </table>\n</div>"
+        }
+      ]
+    },
+    {
+      "name": "tile",
+      "file": "tile.css",
+      "summary": "A card: picture, header, content, actions",
+      "needsBase": false,
+      "needs": [],
+      "classes": [
+        {
+          "name": "dnr-tile",
+          "summary": "the card; it takes its width from the layout, not from its content",
+          "attributes": [],
+          "requires": []
+        },
+        {
+          "name": "dnr-tile-img",
+          "summary": "the picture",
+          "on": [
+            "img"
+          ],
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "attribute",
+              "name": "alt",
+              "level": "error",
+              "text": "Empty when the picture says nothing new."
+            }
+          ]
+        },
+        {
+          "name": "dnr-tile-header",
+          "summary": "headings",
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "inside",
+              "selector": ".dnr-tile,.dnr-dialog",
+              "level": "warning"
+            }
+          ]
+        },
+        {
+          "name": "dnr-tile-content",
+          "summary": "the text",
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "inside",
+              "selector": ".dnr-tile,.dnr-dialog",
+              "level": "warning"
+            }
+          ]
+        },
+        {
+          "name": "dnr-tile-actions",
+          "summary": "buttons, in a row when the tile has 480px",
+          "attributes": [],
+          "requires": [
+            {
+              "rule": "inside",
+              "selector": ".dnr-tile,.dnr-dialog",
+              "level": "warning"
+            }
+          ]
+        }
+      ],
+      "childAttributes": [],
+      "notes": [
+        "The page needs background: var(--dnr-page) and color: var(--dnr-text), glassmorphism and neuromorphism look wrong without it."
+      ],
+      "examples": [
+        {
+          "title": "A tile with a picture and two buttons",
+          "html": "<div class=\"dnr-tile\">\n  <img class=\"dnr-tile-img\" src=\"/img/windowsill.jpg\" alt=\"Six pots of herbs on a windowsill\">\n  <div class=\"dnr-tile-header\"><h2>Green windowsill</h2></div>\n  <div class=\"dnr-tile-content\"><p>Six pots.</p></div>\n  <div class=\"dnr-tile-actions\">\n    <a class=\"dnr-btn\" href=\"/plants\">Open</a>\n    <button type=\"button\" class=\"dnr-btn dnr-btn--accent\">Water</button>\n  </div>\n</div>"
+        }
+      ]
+    },
+    {
+      "name": "print",
+      "file": "print.css",
+      "summary": "The page on paper: dark on white, no buttons and menus. It goes last and is not in doner-tiles.css.",
+      "needsBase": false,
+      "needs": [],
+      "extra": true,
+      "classes": [],
+      "childAttributes": [],
+      "notes": [
+        "It works only when the page is printed or saved as a PDF."
+      ],
+      "examples": []
+    }
+  ]
+}

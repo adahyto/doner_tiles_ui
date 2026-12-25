@@ -1,0 +1,42 @@
+{
+  "summary": "A dialog window",
+  "needs": [
+    "tile",
+    "button"
+  ],
+  "classes": {
+    "dnr-dialog": {
+      "summary": "the window; inside it the parts of a tile",
+      "on": [
+        "dialog"
+      ],
+      "requires": [
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "Give it aria-labelledby with the id of its heading, or an aria-label."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "command=\"show-modal\" opens it without JavaScript from Chrome 135, Firefox 144 and Safari 26.2; for older browsers call showModal().",
+    "Esc closes it. The value of the button that closed it is in dialog.returnValue."
+  ],
+  "examples": [
+    {
+      "title": "A question before something is removed",
+      "html": [
+        "<button type=\"button\" class=\"dnr-btn\" command=\"show-modal\" commandfor=\"remove\">Remove</button>",
+        "<dialog class=\"dnr-dialog\" id=\"remove\" aria-labelledby=\"remove-title\">",
+        "  <div class=\"dnr-tile-header\"><h2 id=\"remove-title\">Remove basil?</h2></div>",
+        "  <div class=\"dnr-tile-content\"><p>Its notes go away too.</p></div>",
+        "  <form method=\"dialog\" class=\"dnr-tile-actions\">",
+        "    <button class=\"dnr-btn\" value=\"no\">Keep</button>",
+        "    <button class=\"dnr-btn dnr-btn--accent\" value=\"yes\">Remove</button>",
+        "  </form>",
+        "</dialog>"
+      ]
+    }
+  ]
+}

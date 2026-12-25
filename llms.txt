@@ -21,6 +21,8 @@
 - npm, all themes: `npm i doner-tiles-ui`, then `import "doner-tiles-ui";`
 - npm, only what you use: `import "doner-tiles-ui/themes/minimal.css"; import "doner-tiles-ui/base.css"; import "doner-tiles-ui/badge.css";`
   (one theme, the base, then components: `tile`, `button`, `button-hover`, `badge`, `field`, `alert`, `check`, `range`, `file`, `segment`, `chip`, `table`, `details`, `nav`, `menu`, `crumbs`, `steps`, `stats`, `facts`, `progress`, `meter`, `empty`, `hidden`, `dialog`)
+- For tools: `doner-tiles-ui/manifest.json` (since 4.1.0) lists every component with its file, classes, elements, attributes, accessibility needs and
+  examples of HTML, and every theme with its variables. It matches the installed version, this page describes the latest one.
 - Pages that get printed: add `doner-tiles-ui/print.css` last (or `https://ui.doner.cloud/styles/components/print.css`). It has no classes and is not in the file with everything.
 - One file with only the chosen components, themes and accent color: a person can make it at https://ui.doner.cloud/#build, an agent should use the npm files above.
 - The same files without npm: `https://ui.doner.cloud/styles/themes/<theme>.css`, `https://ui.doner.cloud/styles/components/<component>.css`

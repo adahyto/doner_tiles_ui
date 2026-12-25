@@ -1,0 +1,23 @@
+{
+  "summary": "Text for screen readers only",
+  "classes": {
+    "dnr-hidden": {
+      "summary": "the text; on a link it shows when the link has the focus"
+    }
+  },
+  "examples": [
+    {
+      "title": "More for a screen reader",
+      "html": [
+        "<button type=\"button\" class=\"dnr-btn\">Edit <span class=\"dnr-hidden\">basil</span></button>"
+      ]
+    },
+    {
+      "title": "Skip to content",
+      "html": [
+        "<a class=\"dnr-btn dnr-btn--accent dnr-hidden\" href=\"#main\">Skip to content</a>",
+        "<main id=\"main\"><h1>Plants</h1></main>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "summary": "A checkbox or a radio button with its text",
+  "classes": {
+    "dnr-check": {
+      "summary": "on the label, the input is its first child",
+      "on": [
+        "label"
+      ],
+      "requires": [
+        {
+          "rule": "child",
+          "selector": "input[type=checkbox],input[type=radio]",
+          "level": "error"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Several choices under one name are a <fieldset class=\"dnr-field\"> with a <legend>.",
+    "No flex or grid on it: a sentence with a link would fall into columns."
+  ],
+  "examples": [
+    {
+      "title": "A consent",
+      "html": [
+        "<label class=\"dnr-check\"><input type=\"checkbox\" required>I have read <a href=\"/rules\">the rules</a></label>"
+      ]
+    },
+    {
+      "title": "One of a few",
+      "html": [
+        "<fieldset class=\"dnr-field\">",
+        "  <legend>Light</legend>",
+        "  <label class=\"dnr-check\"><input type=\"radio\" name=\"light\" checked>Sun</label>",
+        "  <label class=\"dnr-check\"><input type=\"radio\" name=\"light\">Shade</label>",
+        "</fieldset>"
+      ]
+    }
+  ]
+}

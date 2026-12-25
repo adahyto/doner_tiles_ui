@@ -1,0 +1,38 @@
+{
+  "summary": "How far something is",
+  "classes": {
+    "dnr-progress": {
+      "summary": "the bar",
+      "on": [
+        "progress"
+      ],
+      "attributes": [
+        {
+          "name": "data-dnr-tone"
+        },
+        {
+          "name": "value",
+          "text": "without it the moving bar of the browser stays"
+        }
+      ],
+      "requires": [
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "Give it a <label for> with its id, or an aria-label."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "For a part of a known limit take meter."
+  ],
+  "examples": [
+    {
+      "title": "Three of five",
+      "html": [
+        "<progress class=\"dnr-progress\" value=\"3\" max=\"5\" aria-label=\"Plants watered\">3 of 5</progress>"
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ data, server addresses or keys in it. Code, comments, README and CHANGELOG are i
 - `app/src/components/base/` – what the small components share, worked out from the theme.
 - `app/src/components/<name>/index.css` – a component; subfolders are its parts and go into the same single file.
 - `app/doner.js` – the generator, `app/build-styles.js` – builds `styles/`, which is committed. Never edit `styles/` by hand.
+- `app/build-manifest.js` – builds `manifest.json` (committed, in the npm package) from the CSS, `src/components/<name>/about.json` and `src/variables.json`.
 - `app/css.js` – what the generator and the demo share, without imports of Node; `composeCss` makes one file of the single ones.
 - `index.html`, `app/index.css`, `app/demo.js`, `app/builder.js` ("Build your own set") – the demo. `visual/` – screenshot and contrast tests.
 
@@ -28,6 +29,7 @@ not committed.
   new, it goes to the base with a default.
 - Classes, variables and file names are public API: add, do not rename or remove outside a major version.
 - Every change of `styles/` has a version in `package.json`, `app/package.json` and `CHANGELOG.md` (a test compares them).
+- `manifest.json` is public API too. Never edit it by hand; adding keys is fine, renaming, removing or a new meaning needs a new `MANIFEST_SCHEMA`.
 - Light and dark come only from `color-scheme`: no `prefers-color-scheme` and no second block in themes or components.
 
 ## Traps

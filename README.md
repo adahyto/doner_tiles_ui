@@ -425,6 +425,35 @@ The base works these out from the ones above. A theme or a page may set them too
 | `--dnr-ok`, `--dnr-warn`, `--dnr-danger` | state colors |
 | `--dnr-tone`, `--dnr-tint` | the color picked with `data-dnr-tone` and its pale background |
 
+## For tools: manifest.json
+
+`doner-tiles-ui/manifest.json` describes the package for editors, checkers and AI assistants. Pages do not need it, and it is in no CSS file.
+
+```js
+import manifest from "doner-tiles-ui/manifest.json" with { type: "json" };
+manifest.components.find((component) => component.name === "field").classes;
+```
+
+| Key | What it has |
+| --- | --- |
+| `schema` | the number of the format, `1`. It grows when something is renamed, removed or changes its meaning; new keys do not change it |
+| `version` | the version of the package |
+| `attributes` | `data-dnr-theme`, `-scheme`, `-tone` and `-hover` with their values; `open` marks one that takes other values too |
+| `variables` | every variable, its `group` (`theme`, `base`, `option`, `hover`) and what it is for |
+| `themes` | every theme, its file and the values of its variables |
+| `base`, `components` | the files in the order they should have on a page, after a theme. `needsBase`: it needs `base.css`; `needs`: other components it is made of; `extra`: it is not in `doner-tiles.css` |
+
+A component has `examples` of HTML, `notes`, `childAttributes` (of the elements inside) and `classes`. A class has `on` (the elements it goes on; any
+without it), `attributes` and `requires`, a list of rules with a `level`, `error` or `warning`:
+
+| Rule | Meaning |
+| --- | --- |
+| `attribute` | the element has the attribute `name`, with this `value` if there is one |
+| `accessible-name` | a screen reader has a name to read: a label, a text or `aria-label` |
+| `class` | the element has the class `name` too |
+| `inside` | the element is somewhere inside `selector` |
+| `child` | `selector` is a direct child of the element |
+
 ## Build your own CSS
 
 The quickest way is [on the demo](https://ui.doner.cloud/#build). The generator below makes the same file and also takes your own themes and components.
@@ -480,7 +509,8 @@ Create `app/src/components/<name>/index.css`. A component
 
 - reads only variables of the themes and of the base, so no theme has to change,
 - works without JavaScript, on the native HTML element when there is one,
-- has at most 450 B after gzip and AA contrast in every theme (both are tested).
+- has at most 450 B after gzip and AA contrast in every theme (both are tested),
+- has an `about.json` next to its CSS: what its classes are for, where they go and an example. It goes to [`manifest.json`](#for-tools-manifestjson).
 
 ## Migrating from 2.x
 
@@ -504,7 +534,7 @@ Create `app/src/components/<name>/index.css`. A component
 
 ```sh
 cd app
-npm run build:styles   # rebuild styles/ (every component, every theme, theme colors)
+npm run build:styles   # rebuild styles/ (every component, every theme, theme colors) and manifest.json
 npm test               # checks that styles/ is up to date, themes are complete and the generator works
 ```
 

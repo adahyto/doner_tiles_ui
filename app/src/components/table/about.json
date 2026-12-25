@@ -1,0 +1,63 @@
+{
+  "summary": "A table",
+  "classes": {
+    "dnr-table": {
+      "summary": "the table",
+      "on": [
+        "table"
+      ]
+    },
+    "dnr-table-num": {
+      "summary": "a cell with a number, on th and td of the column",
+      "on": [
+        "th",
+        "td"
+      ],
+      "requires": [
+        {
+          "rule": "inside",
+          "selector": ".dnr-table",
+          "level": "error"
+        }
+      ]
+    },
+    "dnr-table-scroll": {
+      "summary": "around a wide table: it scrolls, not the page",
+      "requires": [
+        {
+          "rule": "attribute",
+          "name": "tabindex",
+          "value": "0",
+          "level": "error",
+          "text": "Lets a keyboard scroll it."
+        },
+        {
+          "rule": "attribute",
+          "name": "role",
+          "value": "region",
+          "level": "error",
+          "text": "Without a role its name is not read out."
+        },
+        {
+          "rule": "accessible-name",
+          "level": "error",
+          "text": "Give it aria-labelledby with the id of the caption, or an aria-label."
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "title": "A wide table",
+      "html": [
+        "<div class=\"dnr-table-scroll\" tabindex=\"0\" role=\"region\" aria-labelledby=\"plants\">",
+        "  <table class=\"dnr-table\">",
+        "    <caption id=\"plants\">Plants</caption>",
+        "    <thead><tr><th scope=\"col\">Plant</th><th scope=\"col\" class=\"dnr-table-num\">Water, ml</th></tr></thead>",
+        "    <tbody><tr><th scope=\"row\">Basil</th><td class=\"dnr-table-num\">120</td></tr></tbody>",
+        "  </table>",
+        "</div>"
+      ]
+    }
+  ]
+}

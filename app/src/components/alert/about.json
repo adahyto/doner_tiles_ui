@@ -1,0 +1,32 @@
+{
+  "summary": "A message in a frame",
+  "classes": {
+    "dnr-alert": {
+      "summary": "the frame",
+      "attributes": [
+        {
+          "name": "data-dnr-tone"
+        },
+        {
+          "name": "role",
+          "values": [
+            "status",
+            "alert"
+          ],
+          "text": "needed when it appears after the page has loaded, so screen readers read it out; alert only when it is urgent"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Say the state in words too, a color alone is not enough."
+  ],
+  "examples": [
+    {
+      "title": "A warning",
+      "html": [
+        "<div class=\"dnr-alert\" data-dnr-tone=\"warn\"><p>The offer ends tomorrow.</p></div>"
+      ]
+    }
+  ]
+}
