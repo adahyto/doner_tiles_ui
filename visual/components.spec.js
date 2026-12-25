@@ -94,7 +94,7 @@ test("single theme files: data-dnr-theme decides, not the order of the files", a
   const variables = (selector) =>
     page.evaluate((s) => {
       const style = getComputedStyle(document.querySelector(s));
-      return ["page", "accent", "radius", "tile-shadow", "well", "well-border", "well-shadow"].map((n) => style.getPropertyValue(`--dnr-${n}`));
+      return ["page", "accent", "radius", "tile-shadow", "well", "well-border", "well-shadow", "small-radius", "panel-radius", "btn-shadow-active"].map((n) => style.getPropertyValue(`--dnr-${n}`));
     }, selector);
   for (const scheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: scheme });

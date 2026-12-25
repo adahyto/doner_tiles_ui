@@ -10,7 +10,7 @@
     color: var(--dnr-text);
     background-color: var(--dnr-well);
     border: var(--dnr-well-border);
-    border-radius: var(--dnr-field-radius, min(var(--dnr-btn-radius), 1.4em));
+    border-radius: var(--dnr-field-radius, var(--dnr-small-radius, min(var(--dnr-btn-radius), 1.4em)));
     box-shadow: var(--dnr-well-shadow);
 }
 

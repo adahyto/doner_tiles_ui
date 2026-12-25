@@ -17,7 +17,7 @@
 
 ## Install
 
-- One file, all themes: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css">` (under 5 kB gzipped)
+- One file, all themes: `<link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css">` (about 5 kB gzipped)
 - npm, all themes: `npm i doner-tiles-ui`, then `import "doner-tiles-ui";`
 - npm, only what you use: `import "doner-tiles-ui/themes/minimal.css"; import "doner-tiles-ui/base.css"; import "doner-tiles-ui/badge.css";`
   (one theme, the base, then components: `tile`, `button`, `button-hover`, `badge`, `field`, `alert`, `check`, `range`, `file`, `segment`, `chip`, `table`, `details`, `nav`, `menu`, `crumbs`, `steps`, `stats`, `facts`, `progress`, `meter`, `empty`, `hidden`, `dialog`)
@@ -34,8 +34,8 @@ Set `data-dnr-theme="<theme>"` on `<html>` or on any element. Without it the fir
 - `neobrutalism`: thick borders and hard shadows
 - `material`: flat surfaces with small shadows
 - `minimal`: thin borders, no shadows
-- `poster`: tiles are flat fields of color, yellow or (dark scheme) brick, without frames
-- `pricetag`: a shelf label: a yellow strip along the top of a tile, a dashed edge, a petrol accent
+- `retro`: windows of the nineties: gray raised panels, buttons that go in when pressed, sunken fields
+- `sketch`: drawn by hand: uneven pen lines on squared paper, chalk on a blackboard in the dark scheme
 
 Light and dark follow the system. Force one with `data-dnr-scheme="light"` or `"dark"` on any element, or with the CSS property
 `color-scheme`. Own colors: `:root { --dnr-accent: light-dark(#a83a1c, #f08a63); --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b) }`.

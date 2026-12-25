@@ -9,7 +9,7 @@
     /* opaque under a translucent surface: the page behind must not show through the text */
     background: linear-gradient(var(--dnr-surface), var(--dnr-surface)) Canvas;
     border: var(--dnr-tile-border);
-    border-radius: min(var(--dnr-radius), 24px);
+    border-radius: var(--dnr-panel-radius, min(var(--dnr-radius), 24px));
 }
 
 .dnr-dialog::backdrop {

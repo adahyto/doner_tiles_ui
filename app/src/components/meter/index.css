@@ -13,7 +13,7 @@
         overflow: hidden;
         background: var(--dnr-well);
         border: var(--dnr-well-border);
-        border-radius: min(var(--dnr-btn-radius), 1em);
+        border-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 1em));
     }
 
     /* Chrome puts the bar in the middle row of three */

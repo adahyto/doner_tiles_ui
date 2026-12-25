@@ -25,11 +25,11 @@ for (const engine of [chromium, firefox, webkit]) {
     await expect(page.locator("#builderPreview .dnr-alert")).toBeVisible();
 
     // the theme, more themes, the hover
-    await page.locator("#builderTheme").selectOption("poster");
-    await expect(code).toContainText(':root,[data-dnr-theme="poster"]{');
-    await expect.poll(background).toBe("rgb(28, 26, 36)");
+    await page.locator("#builderTheme").selectOption("sketch");
+    await expect(code).toContainText(':root,[data-dnr-theme="sketch"]{');
+    await expect.poll(background).toBe("rgb(29, 73, 196)");
     await page.locator("#builder summary", { hasText: "More themes" }).click();
-    await expect(page.locator('[name="moreThemes"][value="poster"]')).toBeDisabled();
+    await expect(page.locator('[name="moreThemes"][value="sketch"]')).toBeDisabled();
     await page.locator('[name="moreThemes"][value="minimal"]').check();
     await expect(code).toContainText('}[data-dnr-theme="minimal"]{');
     await page.locator("#builderHover").selectOption("lift");
@@ -40,11 +40,11 @@ for (const engine of [chromium, firefox, webkit]) {
 
     // own colors start from those of the theme; a pair that is hard to read gets a warning
     await page.locator('[name="ownColors"]').check();
-    await expect(page.locator("#builderAccent")).toHaveValue("#1c1a24");
+    await expect(page.locator("#builderAccent")).toHaveValue("#1d49c4");
     await page.locator("#builderAccent").fill("#ffd23f");
-    await expect(code).toContainText("--dnr-accent:light-dark(#ffd23f,#f6c935)");
+    await expect(code).toContainText("--dnr-accent:light-dark(#ffd23f,#ffe27a)");
     await expect.poll(background).toBe("rgb(255, 210, 63)");
-    await expect(page.locator("#builderWarning")).toContainText("light 1.30:1");
+    await expect(page.locator("#builderWarning")).toContainText("light 1.44:1");
     await page.locator("#builderAccentText").fill("#111111");
     await expect(page.locator("#builderWarning")).toBeHidden();
 

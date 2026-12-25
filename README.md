@@ -25,7 +25,7 @@ This address always serves the latest version. For a fixed version use `npm i do
 Use one of the ready-made files from `styles/`:
 
 - `doner-tiles.css` – all themes, `glassmorphism` is the default (give the page `background: var(--dnr-page)`, see below),
-- `<theme>-doner-tiles.css` – a single theme: `glassmorphism`, `neuromorphism`, `neobrutalism`, `material`, `minimal`, `poster`, `pricetag`.
+- `<theme>-doner-tiles.css` – a single theme: `glassmorphism`, `neuromorphism`, `neobrutalism`, `material`, `minimal`, `retro`, `sketch`.
 
 ```html
 <div class="dnr-tile">
@@ -288,8 +288,8 @@ A closed `dnr-details` is printed closed. Colors that your page sets itself shou
 | `material` | flat cards with soft elevation |
 | `glassmorphism` | frosted translucent tiles over a gradient page |
 | `minimal` | hairline borders, no shadows |
-| `poster` | a printed poster: tiles are fields of one color, yellow or, in the dark scheme, brick; no frames, square corners |
-| `pricetag` | a shop shelf label: a yellow strip along the top, a dashed edge, a petrol accent |
+| `retro` | windows of the nineties: gray raised panels, buttons that go in when pressed, sunken fields |
+| `sketch` | drawn by hand: uneven pen lines on squared paper, chalk on a blackboard in the dark scheme |
 
 The first theme of a build applies to the whole page. Any other theme in the file can be set on `<html>` or on any element:
 
@@ -420,6 +420,8 @@ The base works these out from the ones above. A theme or a page may set them too
 | `--dnr-muted`, `--dnr-line` | quiet text (hints, placeholders), hairlines |
 | `--dnr-well`, `--dnr-well-border`, `--dnr-well-shadow` | what you type into: background, border, shadow |
 | `--dnr-menu-shadow` | shadow of `dnr-menu`, that of the tile unless set |
+| `--dnr-small-radius`, `--dnr-panel-radius` | corners of small parts (badge, progress bar, slider, field) and of panels (menu, dialog, alert, stats); by default those of the button and the tile, up to a limit |
+| `--dnr-btn-shadow-active` | shadow of a pressed button, by default that of `:hover` |
 | `--dnr-ok`, `--dnr-warn`, `--dnr-danger` | state colors |
 | `--dnr-tone`, `--dnr-tint` | the color picked with `data-dnr-tone` and its pale background |
 

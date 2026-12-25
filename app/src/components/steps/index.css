@@ -32,7 +32,7 @@
     color: var(--dnr-text);
     background-color: var(--dnr-well);
     border: 2px solid var(--dnr-accent);
-    border-radius: min(var(--dnr-btn-radius), 1em);
+    border-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 1em));
 }
 
 .dnr-steps > [aria-current]::before {

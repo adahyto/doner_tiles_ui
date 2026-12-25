@@ -1,1 +1,1 @@
-@layer doner{.dnr-badge{display:inline-flex;align-items:center;gap:.35em;padding:.2em .65em;font-size:.8125rem;line-height:1.4;color:var(--dnr-tone);background-color:var(--dnr-tint);border-radius:min(var(--dnr-btn-radius),1em)}}
+@layer doner{.dnr-badge{display:inline-flex;align-items:center;gap:.35em;padding:.2em .65em;font-size:.8125rem;line-height:1.4;color:var(--dnr-tone);background-color:var(--dnr-tint);border-radius:var(--dnr-small-radius,min(var(--dnr-btn-radius),1em))}}

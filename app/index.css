@@ -49,7 +49,7 @@ body {
     --demo-line: color-mix(in srgb, var(--dnr-text) 18%, transparent);
     /* Canvas is white or near-black from the theme's color-scheme, tinted towards the text */
     --demo-field: color-mix(in srgb, var(--dnr-text) 5%, Canvas);
-    --demo-radius: min(var(--dnr-btn-radius), 12px);
+    --demo-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 12px));
     --demo-gutter: clamp(16px, 5vw, 60px);
     min-height: 100vh;
     color: var(--dnr-text);

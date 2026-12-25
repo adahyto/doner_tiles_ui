@@ -7,5 +7,5 @@
     line-height: 1.4;
     color: var(--dnr-tone);
     background-color: var(--dnr-tint);
-    border-radius: min(var(--dnr-btn-radius), 1em);
+    border-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 1em));
 }
