@@ -212,12 +212,12 @@ files does not matter then.
 ```
 
 - `dnr-nav` goes on `<nav>`, with links or a `<ul>` of links straight inside, or on the `<ul>`. It wraps on a phone instead of scrolling. It also styles buttons with `role="tab"` and
-  `aria-selected`; switching the panels is up to your script.
+  `aria-selected`; the script that switches the panels is in [Recipes](#recipes).
 - `dnr-steps` without `aria-current` is a plain numbered list, for "how it works". The numbers are those of the `<ol>`, `start` included.
   `role="list"` is for Safari, which forgets that a list without bullets is a list. A check mark alone does not tell everyone that a step is done, a word does.
-- `dnr-range` shows no value: put it in the text next to the label, or in an `<output>` that your script fills.
+- `dnr-range` shows no value: put it in the text next to the label, or in an `<output>` that [a script](#recipes) fills.
 - A `<progress>` without `value` keeps the moving bar of the browser, in the accent color. `data-dnr-tone="ok"` and the other tones color a bar.
-- `dnr-file` does not show the name of the picked file, that takes a script. Without one use `<input type="file" class="dnr-input">`, the browser shows the name there.
+- `dnr-file` does not show the name of the picked file, that takes [a script](#recipes). Without one use `<input type="file" class="dnr-input">`, the browser shows the name there.
 
 ## Numbers, facts, limits, drop-down menus, hidden text
 
@@ -261,6 +261,120 @@ files does not matter then.
   Firefox 147; older browsers show it in the middle of the screen.
 - Do not set `display` on a `dnr-menu`, a closed one would show. Use `.dnr-menu:popover-open { display: … }`.
 - `dnr-hidden` on a link that is not a "skip" link still shows it when it gets the focus, so nobody lands on something invisible.
+
+## Recipes
+
+The library has no JavaScript and the package none of these scripts. A few things take a line or more; copy what you need, it is also
+in one file, [`app/recipes.js`](app/recipes.js), and works on the [demo](https://ui.doner.cloud/#recipes).
+
+### Tabs
+
+Links to parts of the page. The script makes tabs of them, with arrows, Home and End; without it the links work and every part shows.
+
+```html
+<nav class="dnr-nav" data-tabs aria-label="Basil">
+  <a href="#care">Care</a>
+  <a href="#pot">Pot</a>
+</nav>
+<section id="care"><p>Water it twice a week.</p></section>
+<section id="pot"><p>Clay, with a hole at the bottom.</p></section>
+```
+
+```js
+// Tabs: links to parts of the page in <nav class="dnr-nav" data-tabs>. Without this script the links work and every part shows.
+for (const list of document.querySelectorAll("[data-tabs]")) {
+  const tabs = [...list.querySelectorAll('a[href^="#"]')];
+  const panelOf = (tab) => document.getElementById(tab.hash.slice(1));
+  const choose = (chosen) => {
+    for (const tab of tabs) {
+      tab.setAttribute("aria-selected", tab === chosen);
+      tab.tabIndex = tab === chosen ? 0 : -1;
+      panelOf(tab).hidden = tab !== chosen;
+    }
+  };
+  const inAddress = () => tabs.find((tab) => tab.hash === location.hash);
+
+  list.setAttribute("role", "tablist");
+  for (const tab of tabs) {
+    const panel = panelOf(tab);
+    tab.id ||= `${panel.id}-tab`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+  }
+  choose(inAddress() ?? tabs[0]);
+
+  list.addEventListener("click", (event) => {
+    const tab = event.target.closest("a");
+    if (!tabs.includes(tab) || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    choose(tab);
+  });
+  list.addEventListener("keydown", (event) => {
+    const at = tabs.indexOf(event.target);
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: -1, " ": at }[event.key];
+    if (at < 0 || to === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const tab = tabs.at(to % tabs.length);
+    choose(tab);
+    tab.focus();
+  });
+  // a link elsewhere on the page that leads to a hidden part
+  addEventListener("hashchange", () => inAddress() && choose(inAddress()));
+}
+```
+
+### The name of the picked file
+
+```html
+<label class="dnr-btn dnr-file">Add a photo<input type="file" aria-describedby="photo-name"></label>
+<span id="photo-name" role="status">No file picked</span>
+```
+
+```js
+// File button: the names of the picked files, in the element that aria-describedby of the input points to
+document.addEventListener("change", ({ target }) => {
+  if (!target.matches(".dnr-file input[aria-describedby]")) return;
+  const names = [...target.files].map((file) => file.name).join(", ");
+  document.getElementById(target.getAttribute("aria-describedby")).textContent = names || "No file picked";
+});
+```
+
+### The value of a slider
+
+A screen reader says the value of the slider itself, so `aria-live="off"` keeps it from saying it twice.
+
+```html
+<label for="light">Light in hours</label> <output for="light" aria-live="off">6</output>
+<input class="dnr-range" type="range" id="light" max="12" value="6">
+```
+
+```js
+// Slider: its value, in the <output> with its id in "for"; also the value that the browser brings back after a reload
+const showValue = (range) => {
+  for (const output of document.querySelectorAll("output")) if (output.htmlFor.contains(range.id)) output.value = range.value;
+};
+document.addEventListener("input", ({ target }) => target.matches(".dnr-range[id]") && showValue(target));
+addEventListener("pageshow", () => document.querySelectorAll(".dnr-range[id]").forEach(showValue));
+```
+
+### A menu that closes after a choice
+
+No script: the browser closes it and the focus goes back to the button that opened it. A click handler of your own on the same button still runs.
+
+```html
+<button type="button" class="dnr-btn" popovertarget="basil">Basil</button>
+<div class="dnr-menu" id="basil" popover>
+  <button type="button" popovertarget="basil" popovertargetaction="hide">Water now</button>
+</div>
+```
+
+### Angular
+
+The classes work as they are. For a form field that sets `aria-invalid`, ids and the message by itself, copy
+[one file](https://github.com/adahyto/doner-tiles-packages/tree/main/docs/angular-field): reactive forms, `ngModel` and Signal Forms, Angular 21 and 22.
 
 ## On paper
 

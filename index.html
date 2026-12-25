@@ -674,6 +674,136 @@ npm run start</code></pre>
           </div>
         </div>
       </section>
+      <section aria-labelledby="recipes">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="recipes">Recipes: tabs, file names, slider values</h2>
+            <h3>What takes a few lines of JavaScript, to copy</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <p>The library itself has no scripts. Take only what you need, each recipe works alone.</p>
+            <h3>Tabs</h3>
+            <nav class="dnr-nav" data-tabs aria-label="Sample tabs">
+              <a href="#recipe-care">Care</a>
+              <a href="#recipe-pot">Pot</a>
+              <a href="#recipe-light">Light</a>
+            </nav>
+            <div id="recipe-care"><p>Water it twice a week, in winter once. The arrows on the keyboard change the tab.</p></div>
+            <div id="recipe-pot"><p>Clay, with a hole at the bottom.</p></div>
+            <div id="recipe-light"><p>Six hours a day, better from the south.</p></div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;nav class="dnr-nav" data-tabs aria-label="Basil"&gt;
+  &lt;a href="#care"&gt;Care&lt;/a&gt;
+  &lt;a href="#pot"&gt;Pot&lt;/a&gt;
+&lt;/nav&gt;
+&lt;section id="care"&gt;&lt;p&gt;Water it twice a week.&lt;/p&gt;&lt;/section&gt;
+&lt;section id="pot"&gt;&lt;p&gt;Clay, with a hole at the bottom.&lt;/p&gt;&lt;/section&gt;</code></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre class="code--long" tabindex="0" aria-label="JavaScript of the tabs"><code>// Tabs: links to parts of the page in &lt;nav class="dnr-nav" data-tabs&gt;. Without this script the links work and every part shows.
+for (const list of document.querySelectorAll("[data-tabs]")) {
+  const tabs = [...list.querySelectorAll('a[href^="#"]')];
+  const panelOf = (tab) =&gt; document.getElementById(tab.hash.slice(1));
+  const choose = (chosen) =&gt; {
+    for (const tab of tabs) {
+      tab.setAttribute("aria-selected", tab === chosen);
+      tab.tabIndex = tab === chosen ? 0 : -1;
+      panelOf(tab).hidden = tab !== chosen;
+    }
+  };
+  const inAddress = () =&gt; tabs.find((tab) =&gt; tab.hash === location.hash);
+
+  list.setAttribute("role", "tablist");
+  for (const tab of tabs) {
+    const panel = panelOf(tab);
+    tab.id ||= `${panel.id}-tab`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+  }
+  choose(inAddress() ?? tabs[0]);
+
+  list.addEventListener("click", (event) =&gt; {
+    const tab = event.target.closest("a");
+    if (!tabs.includes(tab) || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    choose(tab);
+  });
+  list.addEventListener("keydown", (event) =&gt; {
+    const at = tabs.indexOf(event.target);
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: -1, " ": at }[event.key];
+    if (at &lt; 0 || to === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const tab = tabs.at(to % tabs.length);
+    choose(tab);
+    tab.focus();
+  });
+  // a link elsewhere on the page that leads to a hidden part
+  addEventListener("hashchange", () =&gt; inAddress() &amp;&amp; choose(inAddress()));
+}</code></pre>
+            </div>
+            <h3>The name of the picked file</h3>
+            <div class="samples">
+              <label class="dnr-btn dnr-file">Add a photo<input type="file" accept="image/*" aria-describedby="recipePhoto" /></label>
+              <span id="recipePhoto" role="status">No file picked</span>
+            </div>
+            <p>The photo stays on your device, this page only shows its name.</p>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;label class="dnr-btn dnr-file"&gt;Add a photo&lt;input type="file" aria-describedby="photo-name"&gt;&lt;/label&gt;
+&lt;span id="photo-name" role="status"&gt;No file picked&lt;/span&gt;</code></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre><code>// File button: the names of the picked files, in the element that aria-describedby of the input points to
+document.addEventListener("change", ({ target }) =&gt; {
+  if (!target.matches(".dnr-file input[aria-describedby]")) return;
+  const names = [...target.files].map((file) =&gt; file.name).join(", ");
+  document.getElementById(target.getAttribute("aria-describedby")).textContent = names || "No file picked";
+});</code></pre>
+            </div>
+            <h3>The value of a slider</h3>
+            <div class="dnr-field">
+              <span><label for="recipeHours">Light in hours</label> <output for="recipeHours" aria-live="off">6</output></span>
+              <input class="dnr-range" type="range" id="recipeHours" max="12" value="6" />
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;label for="light"&gt;Light in hours&lt;/label&gt; &lt;output for="light" aria-live="off"&gt;6&lt;/output&gt;
+&lt;input class="dnr-range" type="range" id="light" max="12" value="6"&gt;</code></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre><code>// Slider: its value, in the &lt;output&gt; with its id in "for"; also the value that the browser brings back after a reload
+const showValue = (range) =&gt; {
+  for (const output of document.querySelectorAll("output")) if (output.htmlFor.contains(range.id)) output.value = range.value;
+};
+document.addEventListener("input", ({ target }) =&gt; target.matches(".dnr-range[id]") &amp;&amp; showValue(target));
+addEventListener("pageshow", () =&gt; document.querySelectorAll(".dnr-range[id]").forEach(showValue));</code></pre>
+            </div>
+            <h3>A menu that closes after a choice, without a script</h3>
+            <div class="samples">
+              <button type="button" class="dnr-btn" popovertarget="recipeMenu">Basil</button>
+            </div>
+            <div class="dnr-menu" id="recipeMenu" popover>
+              <button type="button" popovertarget="recipeMenu" popovertargetaction="hide">Close me</button>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;button type="button" class="dnr-btn" popovertarget="basil"&gt;Basil&lt;/button&gt;
+&lt;div class="dnr-menu" id="basil" popover&gt;
+  &lt;button type="button" popovertarget="basil" popovertargetaction="hide"&gt;Water now&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <h3>Angular</h3>
+            <p>The classes work as they are. For a form field that sets <code>aria-invalid</code> and the message by itself, copy <a href="https://github.com/adahyto/doner-tiles-packages/tree/main/docs/angular-field">one file</a>, for Angular 21 and 22.</p>
+          </div>
+        </div>
+      </section>
       <section aria-labelledby="in-use">
         <div class="dnr-tile">
           <img
@@ -730,6 +860,7 @@ npm run start</code></pre>
     </footer>
 
     <script src="app/demo.js"></script>
+    <script src="app/recipes.js"></script>
     <script type="module" src="app/builder.js"></script>
   </body>
 </html>

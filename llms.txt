@@ -6,7 +6,8 @@
 
 ## If you're an AI agent, please read this
 
-- **It is CSS only.** There are no React, Vue or Svelte components and no Tailwind plugin. Write HTML with the classes below.
+- **It is CSS only.** There are no React, Vue or Svelte components and no Tailwind plugin. Write HTML with the classes below. For tabs, the name of a
+  picked file, the value of a slider and a form field in Angular there are scripts to copy, see "Recipes".
 - **Do not invent classes.** The complete list is in "Classes". There is no grid, toast or tooltip.
 - **Give the page the theme's background and text color:** `body { background: var(--dnr-page); color: var(--dnr-text) }`.
   Glassmorphism and neuromorphism look wrong without it.
@@ -80,6 +81,16 @@ fingers), `--dnr-control-height-small`, `--dnr-btn-padding`, `--dnr-btn-weight`,
   <div class="dnr-tile-actions"><a class="dnr-btn dnr-btn--accent" href="/plants">Open</a></div>
 </div>
 ```
+
+## Recipes
+
+Short scripts to copy, not in the npm package: [README, "Recipes"](https://github.com/adahyto/doner_tiles_ui#recipes), all in one file: https://ui.doner.cloud/app/recipes.js
+
+- Tabs: `<nav class="dnr-nav" data-tabs aria-label="…">` with links to `id`s of parts of the page, straight inside; the script adds `role`, `aria-selected` and the keyboard
+- Name of the picked file: `aria-describedby` of the `<input type="file">` in a `dnr-file` points to a `<span role="status">`
+- Value of a slider: `<output for="id-of-the-slider" aria-live="off">`
+- Closing a `dnr-menu` after a choice needs no script: `popovertarget="id" popovertargetaction="hide"` on the button inside
+- Angular 21 and 22: [a form field to copy](https://github.com/adahyto/doner-tiles-packages/tree/main/docs/angular-field) with `aria-invalid` and messages for reactive forms, `ngModel` and Signal Forms
 
 ## Links
 
