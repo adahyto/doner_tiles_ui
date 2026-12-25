@@ -2,7 +2,7 @@
    :where() = no specificity: a theme can set any of these itself, whatever the order of the files. */
 :where(:root, [data-dnr-theme]) {
     /* quiet text and hairlines */
-    --dnr-muted: color-mix(in srgb, var(--dnr-text) 75%, transparent);
+    --dnr-muted: color-mix(in srgb, var(--dnr-text) 82%, transparent);
     --dnr-line: color-mix(in srgb, var(--dnr-text) 18%, transparent);
     /* the "well": what you type into; Canvas is white or near-black from the theme's color-scheme, so the text
        stays readable on a translucent tile too */
@@ -15,11 +15,19 @@
     --dnr-small-radius: initial;
     --dnr-panel-radius: initial;
     --dnr-btn-shadow-active: initial;
-    /* states; light-dark() follows the color-scheme too */
-    --dnr-ok: light-dark(#28712e, #6fd99a);
-    --dnr-warn: light-dark(#8a5200, #f2c26b);
-    --dnr-danger: light-dark(#b42335, #ff8a8a);
+    /* states, 7:1 on their own tint; light-dark() follows the color-scheme too */
+    --dnr-ok: light-dark(#1e5623, #6fd99a);
+    --dnr-warn: light-dark(#6d4100, #f2c26b);
+    --dnr-danger: light-dark(#901c2a, #ffa9a9);
     --dnr-tone: var(--dnr-text);
+}
+
+/* high contrast mode: what is chosen has the colors of the system for it */
+@media (forced-colors: active) {
+    :where(:root, [data-dnr-theme]) {
+        --dnr-chosen: SelectedItem;
+        --dnr-chosen-contrast: SelectedItemText;
+    }
 }
 
 [data-dnr-tone="accent"] {

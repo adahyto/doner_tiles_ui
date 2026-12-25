@@ -9,9 +9,10 @@
         var(--dnr-surface);
     --dnr-surface: light-dark(#fffdf5, #1c3b32);
     --dnr-text: light-dark(#26262e, #f4f4ea);
-    --dnr-accent: light-dark(#1d49c4, #ffe27a);
+    --dnr-accent: light-dark(#1a41af, #ffe27a);
     --dnr-accent-contrast: light-dark(#ffffff, #111111);
-    --dnr-focus-ring: 3px dashed var(--dnr-accent);
+    /* thick: the gaps do not count, and what is left has to be as much as a full line of 2px */
+    --dnr-focus-ring: 5px dashed var(--dnr-accent);
     --dnr-space: clamp(20px, 5vw, 32px);
     --dnr-radius: 255px 9px 225px 11px / 11px 225px 9px 255px;
     --dnr-img-radius: var(--dnr-radius);

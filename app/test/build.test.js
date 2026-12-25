@@ -116,9 +116,9 @@ test("first theme is the default on :root, others only on their attribute, schem
 test("config colors replace the light side, colors.dark the dark one", () => {
   const accent = (colors) => new Doner({ config: { ...baseConfig, colors } }).build().match(/--dnr-accent:([^;]+);/)[1];
   assert.equal(accent({ accent: "#123456", dark: { accent: "#abcdef" } }), "light-dark(#123456,#abcdef)");
-  assert.equal(accent({ accent: "#123456" }), "light-dark(#123456,#a5b4fc)");
-  assert.equal(accent({ dark: { accent: "rgb(1 2 3)" } }), "light-dark(#4338ca,rgb(1 2 3))");
-  assert.equal(accent({}), "light-dark(#4338ca,#a5b4fc)");
+  assert.equal(accent({ accent: "#123456" }), "light-dark(#123456,#b0bdfc)");
+  assert.equal(accent({ dark: { accent: "rgb(1 2 3)" } }), "light-dark(#3d33be,rgb(1 2 3))");
+  assert.equal(accent({}), "light-dark(#3d33be,#b0bdfc)");
 });
 
 test("a theme in the format of 2.x stops the build", () => {

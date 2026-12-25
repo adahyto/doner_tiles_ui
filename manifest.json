@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "doner-tiles-ui",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "layer": "doner",
   "file": "styles/doner-tiles.css",
   "defaultTheme": "glassmorphism",
@@ -226,12 +226,12 @@
     {
       "name": "--dnr-control-height",
       "group": "option",
-      "summary": "smallest height of buttons, fields, chips, checks, segments, menus and sliders; 44px is good for fingers"
+      "summary": "smallest height of buttons, fields, chips, checks, segments, breadcrumbs, menus and sliders, and the smallest width of short ones; 44px is good for fingers"
     },
     {
       "name": "--dnr-control-height-small",
       "group": "option",
-      "summary": "smallest height of dnr-btn--small"
+      "summary": "smallest height and width of dnr-btn--small"
     },
     {
       "name": "--dnr-btn-padding",
@@ -251,12 +251,12 @@
     {
       "name": "--dnr-chosen",
       "group": "option",
-      "summary": "background of a chosen chip or segment, the text color unless set"
+      "summary": "background of a chosen chip or segment, the text color unless set, SelectedItem in high contrast mode"
     },
     {
       "name": "--dnr-chosen-contrast",
       "group": "option",
-      "summary": "text of a chosen chip or segment, the background color unless set"
+      "summary": "text of a chosen chip or segment, the background color unless set, SelectedItemText in high contrast mode"
     },
     {
       "name": "--dnr-btn-hover-shadow",
@@ -295,10 +295,11 @@
       "file": "themes/glassmorphism.css",
       "variables": {
         "--dnr-page": "radial-gradient(at 15% 10%, light-dark(transparent, #5b21b6) 0, transparent 50%), radial-gradient(at 85% 25%, light-dark(transparent, #0e7490) 0, transparent 45%), radial-gradient(at 50% 95%, light-dark(transparent, #9d174d) 0, transparent 50%), linear-gradient(135deg, light-dark(#a5b4fc, #0b1020) 0%, light-dark(#f0abfc, #0b1020) 50%, light-dark(#fdba74, #0b1020) 100%)",
-        "--dnr-surface": "light-dark(rgba(255, 255, 255, .45), rgba(255, 255, 255, .07))",
+        "--dnr-surface": "light-dark(rgba(255, 255, 255, .45), rgba(11, 16, 32, .45))",
         "--dnr-text": "light-dark(#1e1b4b, #eceefb)",
-        "--dnr-accent": "light-dark(#4338ca, #a5b4fc)",
+        "--dnr-accent": "light-dark(#3d33be, #b0bdfc)",
         "--dnr-accent-contrast": "light-dark(#ffffff, #1e1b4b)",
+        "--dnr-muted": "color-mix(in srgb, var(--dnr-text) 93%, transparent)",
         "--dnr-focus-ring": "3px solid var(--dnr-accent)",
         "--dnr-space": "clamp(20px, 5vw, 40px)",
         "--dnr-radius": "20px",
@@ -306,7 +307,7 @@
         "--dnr-tile-backdrop": "blur(16px) saturate(160%)",
         "--dnr-tile-border": "1px solid light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .14))",
         "--dnr-tile-shadow": "0 8px 32px light-dark(rgba(31, 38, 135, .18), rgba(0, 0, 0, .45))",
-        "--dnr-btn-bg": "light-dark(rgba(255, 255, 255, .35), rgba(255, 255, 255, .08))",
+        "--dnr-btn-bg": "light-dark(rgba(255, 255, 255, .35), rgba(255, 255, 255, .05))",
         "--dnr-btn-border": "1px solid light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .16))",
         "--dnr-btn-radius": "12px",
         "--dnr-btn-shadow": "0 2px 8px light-dark(rgba(31, 38, 135, .12), rgba(0, 0, 0, .3))",
@@ -404,7 +405,7 @@
         "--dnr-shade": "light-dark(#b8bcc6, #1c1e23)",
         "--dnr-glint": "light-dark(#ffffff, #383c45)",
         "--dnr-text": "light-dark(#1f2430, #e6e8ee)",
-        "--dnr-accent": "light-dark(#122446, #9db8ff)",
+        "--dnr-accent": "light-dark(#122446, #a6bfff)",
         "--dnr-accent-contrast": "light-dark(#ffffff, #0d1a33)",
         "--dnr-focus-ring": "3px solid var(--dnr-accent)",
         "--dnr-space": "clamp(20px, 5vw, 40px)",
@@ -436,7 +437,7 @@
         "--dnr-text": "light-dark(#111111, #f5f5f5)",
         "--dnr-accent": "light-dark(#000080, #9fc4ff)",
         "--dnr-accent-contrast": "light-dark(#ffffff, #111111)",
-        "--dnr-focus-ring": "3px dotted var(--dnr-text)",
+        "--dnr-focus-ring": "6px dotted var(--dnr-text)",
         "--dnr-space": "clamp(20px, 5vw, 32px)",
         "--dnr-radius": "0px",
         "--dnr-img-radius": "0px",
@@ -465,9 +466,9 @@
         "--dnr-page": "linear-gradient(var(--dnr-grid)) 0 0 / 22px 22px, linear-gradient(90deg, var(--dnr-grid)) 0 0 / 22px 22px, var(--dnr-surface)",
         "--dnr-surface": "light-dark(#fffdf5, #1c3b32)",
         "--dnr-text": "light-dark(#26262e, #f4f4ea)",
-        "--dnr-accent": "light-dark(#1d49c4, #ffe27a)",
+        "--dnr-accent": "light-dark(#1a41af, #ffe27a)",
         "--dnr-accent-contrast": "light-dark(#ffffff, #111111)",
-        "--dnr-focus-ring": "3px dashed var(--dnr-accent)",
+        "--dnr-focus-ring": "5px dashed var(--dnr-accent)",
         "--dnr-space": "clamp(20px, 5vw, 32px)",
         "--dnr-radius": "255px 9px 225px 11px / 11px 225px 9px 255px",
         "--dnr-img-radius": "var(--dnr-radius)",
@@ -624,6 +625,7 @@
       ],
       "childAttributes": [],
       "notes": [
+        "aria-disabled=\"true\" on a link stops the pointer only: leave out its href too, or the keyboard still opens it.",
         "The title of a disabled button shows under a mouse only, so what matters goes into the text of the page."
       ],
       "examples": [

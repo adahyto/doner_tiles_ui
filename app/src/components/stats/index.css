@@ -40,6 +40,8 @@
     outline: 2px solid var(--dnr-accent);
 }
 
+/* away from the edge, where the current one has its line */
 .dnr-stats > :focus-visible {
     outline: var(--dnr-focus-ring);
+    outline-offset: 3px;
 }

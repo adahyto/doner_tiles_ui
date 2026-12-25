@@ -64,7 +64,7 @@ Without a bundler link the same files from `https://ui.doner.cloud/styles/themes
 
 | File | Classes |
 | --- | --- |
-| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table`, `details`, `crumbs`, `steps`, `range`, `progress`, `stats`, `facts`, `meter`, `menu` and `empty` (not needed for `tile`, `button`, `file`, `segment`, `check`, `nav`, `hidden` and `dialog`) |
+| `base.css` | no classes; shared by `badge`, `alert`, `field`, `chip`, `table`, `details`, `crumbs`, `steps`, `range`, `progress`, `stats`, `facts`, `meter`, `menu`, `segment` and `empty` (not needed for `tile`, `button`, `file`, `check`, `nav`, `hidden` and `dialog`) |
 | `tile.css` | `dnr-tile`, `dnr-tile-img`, `dnr-tile-header`, `dnr-tile-content`, `dnr-tile-actions` |
 | `button.css` | `dnr-btn`, `dnr-btn--accent`, `dnr-btn--small` |
 | `button-hover.css` | the [`data-dnr-hover`](#button-hover) values; goes after `button.css` |
@@ -455,8 +455,8 @@ These are not set by any theme. Without them everything is as it was:
 
 | Variable | Used for | Without it |
 | --- | --- | --- |
-| `--dnr-control-height` | smallest height of `dnr-btn`, `dnr-input`, `dnr-chip`, `dnr-check` (as room above and below its text), `dnr-segment`, `dnr-nav`, `dnr-menu` and `dnr-range` | as tall as the text needs |
-| `--dnr-control-height-small` | the same for `dnr-btn--small` | as tall as the text needs |
+| `--dnr-control-height` | smallest height of `dnr-btn`, `dnr-input`, `dnr-chip`, `dnr-check` (as room above and below its text), `dnr-segment`, `dnr-nav`, `dnr-crumbs`, `dnr-menu` and `dnr-range`; also the smallest width of those that may be as narrow as one letter | as big as the text needs |
+| `--dnr-control-height-small` | the same for `dnr-btn--small` | as big as the text needs |
 | `--dnr-btn-padding`, `--dnr-btn-weight` | padding and font weight of `dnr-btn` (the small button has its own padding) | `15px 25px`, the weight of the text around |
 | `--dnr-field-radius` | corners of `dnr-input` | those of the button, at most `1.4em` |
 | `--dnr-chosen`, `--dnr-chosen-contrast` | background and text of a chosen `dnr-chip` or `dnr-segment` | text and background swapped |
@@ -466,7 +466,7 @@ For a page used with fingers, with choices in the accent color:
 ```css
 :root {
   --dnr-control-height: 44px;
-  --dnr-control-height-small: 36px;
+  --dnr-control-height-small: 44px;
   --dnr-btn-padding: 8px 18px; /* the default is already taller than 44px */
   --dnr-chosen: var(--dnr-accent);
   --dnr-chosen-contrast: var(--dnr-accent-contrast);
@@ -610,7 +610,7 @@ Create `app/src/themes/<name>.css` with one block that sets every variable from 
 schemes differ:
 
 ```css
-[data-dnr-theme="<name>"] { --dnr-accent: light-dark(#122446, #9db8ff); … }
+[data-dnr-theme="<name>"] { --dnr-accent: light-dark(#122446, #a6bfff); … }
 ```
 
 `light-dark()` takes only colors. For a shadow of another size in the dark scheme list both and make one of them
@@ -623,7 +623,7 @@ Create `app/src/components/<name>/index.css`. A component
 
 - reads only variables of the themes and of the base, so no theme has to change,
 - works without JavaScript, on the native HTML element when there is one,
-- has at most 450 B after gzip and AA contrast in every theme (both are tested),
+- has at most 450 B after gzip and AAA contrast (7:1) and a clear focus in every theme (all tested: add it to `visual/aaa.html`),
 - has an `about.json` next to its CSS: what its classes are for, where they go and an example. It goes to [`manifest.json`](#for-tools-manifestjson).
 
 ## Migrating from 2.x

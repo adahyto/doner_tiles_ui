@@ -11,8 +11,10 @@
 }
 
 .dnr-nav :is(a, button) {
+    box-sizing: border-box;
     display: inline-block;
     max-width: 100%;
+    min-width: var(--dnr-control-height, auto);
     min-height: var(--dnr-control-height, auto);
     align-content: center;
     padding: .5em 0;

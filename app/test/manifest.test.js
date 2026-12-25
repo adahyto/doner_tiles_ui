@@ -107,7 +107,9 @@ test("every variable is described once, but for the ones of the inside", () => {
   assert.deepEqual(sorted([...described, ...inside]), sorted(found));
   assert.equal(described.length, new Set(described).size);
   const group = (name) => manifest.variables.filter((variable) => variable.group === name).map((variable) => variable.name);
-  assert.deepEqual(group("base").sort(), listBaseVariables().sort());
+  // the base sets these two options as well, but only in high contrast mode
+  const highContrast = ["--dnr-chosen", "--dnr-chosen-contrast"];
+  assert.deepEqual([...group("base"), ...highContrast].sort(), listBaseVariables().sort());
   for (const theme of manifest.themes) for (const name of group("theme")) assert.ok(theme.variables[name], `${theme.name}: ${name}`);
 });
 

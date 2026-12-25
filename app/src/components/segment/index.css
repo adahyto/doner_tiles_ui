@@ -11,7 +11,10 @@
 
 .dnr-segment > * {
     position: relative;
+    box-sizing: border-box;
+    min-width: var(--dnr-control-height, auto);
     padding: 0 .9em;
+    text-align: center;
     line-height: max(2.5rem, var(--dnr-control-height, 0px));
     color: inherit;
     text-decoration: none;
@@ -24,6 +27,8 @@
 .dnr-segment > :is([aria-current], :has(:checked)) {
     color: var(--dnr-chosen-contrast, Canvas);
     background-color: var(--dnr-chosen, var(--dnr-text));
+    /* in high contrast mode the base has the system colors for these two; without this Chrome paints the page behind the text */
+    forced-color-adjust: none;
 }
 
 .dnr-segment > :is(:focus-visible, :has(:focus-visible)) {

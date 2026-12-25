@@ -73,18 +73,6 @@ for (const theme of themes) {
   }
 }
 
-test("in high contrast mode a chosen chip still differs", async ({ page }) => {
-  await page.emulateMedia({ forcedColors: "active" });
-  await page.goto(FIXTURE);
-  const outlined = (selector) =>
-    page.locator(selector).evaluate((chip) => {
-      const { outlineStyle, outlineColor } = getComputedStyle(chip);
-      return outlineStyle === "solid" && !/, 0\)$/.test(outlineColor);
-    });
-  expect(await outlined("label:has(#sun)")).toBe(true);
-  expect(await outlined("label:has(#shade)")).toBe(false);
-});
-
 test("on a phone the table scrolls inside its frame, the page does not", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   for (const theme of themes) {

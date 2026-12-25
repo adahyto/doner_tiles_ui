@@ -16,7 +16,7 @@
 }
 
 .dnr-tile-content {
-    line-height: 1.6em;
+    line-height: 1.6;
     padding-top: calc(var(--dnr-space) / 2);
 }
 
