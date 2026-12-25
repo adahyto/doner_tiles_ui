@@ -227,7 +227,7 @@ test("a small component stays small: 450 B after gzip", () => {
     assert.ok(gzip(css) <= 450, `${component}: ${gzip(css)} B`);
   }
   assert.ok(gzip(files.get("components/button.css")) <= 750, "button without the hover presets");
-  assert.ok(gzip(files.get("doner-tiles.css")) <= 5000, "everything");
+  assert.ok(gzip(files.get("doner-tiles.css")) <= 5300, "everything");
 });
 
 test("the base joins a build by itself, only when a component needs it", () => {
@@ -277,7 +277,7 @@ test("a set put together from single files is what the generator makes", () => {
   const file = (name) => files.get(name);
   const sets = [
     { themes: ["glassmorphism"], components: ["badge", "button", "tile"], hover: "shadow" },
-    { themes: ["poster", "minimal"], components: ["tile"] },
+    { themes: ["sketch", "minimal"], components: ["tile"] },
     { themes: ["material"], components: ["button", "print"], hover: "fill", colors: { accent: "#123456", dark: { accent: "#abcdef", accentContrast: "#000000" } } },
     { themes: listThemes(), components: groups, hover: "glow", colors: { accent: "#123456", accentContrast: "#ffffff" } },
     ...groups.map((component) => ({ themes: ["neuromorphism"], components: [component] })),

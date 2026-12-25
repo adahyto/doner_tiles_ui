@@ -113,6 +113,7 @@
 }
 
 .dnr-btn:active:where(:not(:disabled)) {
+    box-shadow: var(--dnr-btn-shadow-active, var(--dnr-btn-hover-shadow));
     transform: translateY(1px);
 }
 

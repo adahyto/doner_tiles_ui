@@ -51,14 +51,15 @@ not committed.
   or the base: a component reads them as `var(--x, what it was)`, so nothing changes until a page sets them.
 - Safari does not lay out a grid item with a `min-height` again when the page gets wider or narrower (a phone is turned). So
   `dnr-check` gets its height from padding. Buttons and chips of many lines straight in a grid still have it: `align-self: start` helps.
-- The whole file has a limit of 5000 B after gzip and is close to it. Measure with the Node of the CI (22): another zlib gives another
+- The whole file has a limit of 5300 B after gzip and is close to it. Measure with the Node of the CI (22): another zlib gives another
   size (Node 20 of Debian shows about 9 B less).
 - `print` is an extra (`EXTRA_COMPONENTS` in `app/doner.js`): a file of its own, always last, not in the files with everything, so it does not count for their limit.
 - In `print` only `color-scheme` is `!important`: an important rule of a layer beats the page, so nobody could change it back.
 - A new component also needs a chip and a sample in "Build your own set" (`index.html`); tests check the chips, the samples, the version in
   `data-version` and that the builder makes the same CSS as the generator.
 - `app/builder.js` is a module and fetches files, so it does nothing from `file://`: tests open the demo with `visual/demo.js`, which has the CSP of the real page.
-- A new theme has to differ in shape, not only in colors: put it next to the others before it goes in. The menu opens over a tile of the same
+- A new theme has to differ in shape in every component, not only in the tile or in colors: put screenshots of all themes next to each
+  other in grayscale, it has to be easy to tell apart (`poster` and `pricetag` were not and left in 4.0.0). The menu opens over a tile of the same
   color, so a theme without a tile border needs a `--dnr-menu-shadow` that shows its edge.
 - `dnr-menu` has no `display`: it would show a closed popover. A page that needs one sets it on `:popover-open`.
 - `justify-self: anchor-center` in `dnr-menu` looks needless in new browsers; Chrome before 144 and Firefox 147 need it, or the menu goes off the

@@ -15,7 +15,7 @@
     color: var(--dnr-muted);
     background-color: var(--dnr-well);
     border: 1px solid var(--dnr-line);
-    border-radius: min(var(--dnr-radius), 14px);
+    border-radius: var(--dnr-panel-radius, min(var(--dnr-radius), 14px));
     text-decoration: none;
 }
 

@@ -120,14 +120,14 @@ export default class DonerClass {
     return minifyCss(`@layer doner{${css}}`);
   }
 
-  // the base is added by itself when a chosen component reads its variables
+  // the base is added by itself when a chosen component reads its variables without a fallback of its own
   #componentsWithBase() {
     const components = this.#configJson.components.filter((c) => c !== "base").sort((a, b) => isExtra(a) - isExtra(b));
     const css = components.map((c) => this.#componentCss(c)).join("");
     const needed =
       components.length < this.#configJson.components.length ||
       (this.#exists("src/components/base/index.css") &&
-        listBaseVariables(this.#root).some((name) => css.includes(`var(${name}`)));
+        listBaseVariables(this.#root).some((name) => css.includes(`var(${name})`)));
     return needed ? ["base", ...components] : components;
   }
 

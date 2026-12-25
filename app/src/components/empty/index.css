@@ -7,7 +7,7 @@
     color: var(--dnr-text);
     background-color: var(--dnr-well);
     border: 1px dashed var(--dnr-line);
-    border-radius: min(var(--dnr-radius), 14px);
+    border-radius: var(--dnr-panel-radius, min(var(--dnr-radius), 14px));
 }
 
 .dnr-empty > * {

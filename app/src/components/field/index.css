@@ -19,5 +19,5 @@
     padding: .1em .5em;
     color: var(--dnr-tone);
     background-color: var(--dnr-tint);
-    border-radius: min(var(--dnr-btn-radius), .5em);
+    border-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), .5em));
 }

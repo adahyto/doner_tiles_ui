@@ -11,6 +11,10 @@
     --dnr-well-shadow: none;
     /* a theme whose tile has no edge, or a drawing in its shadow, sets another one */
     --dnr-menu-shadow: var(--dnr-tile-shadow);
+    /* for a theme that needs its own; the components have the usual values, "initial" keeps those of a theme around this one out */
+    --dnr-small-radius: initial;
+    --dnr-panel-radius: initial;
+    --dnr-btn-shadow-active: initial;
     /* states; light-dark() follows the color-scheme too */
     --dnr-ok: light-dark(#28712e, #6fd99a);
     --dnr-warn: light-dark(#8a5200, #f2c26b);

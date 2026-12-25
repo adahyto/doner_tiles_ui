@@ -92,7 +92,7 @@ export function composeCss({ themes, components, base, presets = "", hover, colo
   for (const [name, text] of Object.entries(components)) {
     parts += name === "button" ? withHover(inLayer(text), hover) + inLayer(presets) : inLayer(text);
   }
-  const needsBase = [...base.matchAll(BASE_VARIABLE)].some(([, name]) => parts.includes(`var(${name}`));
+  const needsBase = [...base.matchAll(BASE_VARIABLE)].some(([, name]) => parts.includes(`var(${name})`));
   return `@layer doner{${css}${needsBase ? inLayer(base) : ""}${parts}}`;
 }
 

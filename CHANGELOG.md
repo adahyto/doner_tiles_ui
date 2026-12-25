@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.0.0
+
+Two themes are gone and two new ones take their place. If you use neither `poster` nor `pricetag`, nothing changes for you.
+
+- **Removed: `poster` and `pricetag`**, with their files in `styles/`. They differed from the other themes in colors more than in shape.
+  To keep one, stay on 3.x or copy its block from `styles/themes/` of the version you use into your own CSS: a theme is only variables.
+- **New theme `retro`**: windows of the nineties. Gray raised panels, buttons that go in when pressed, sunken fields.
+- **New theme `sketch`**: drawn by hand. Uneven pen lines on squared paper, in the dark scheme chalk on a blackboard. Its page is a
+  gradient, so use `background: var(--dnr-page)`, not `background-color`.
+- New variables: `--dnr-small-radius` and `--dnr-panel-radius` (corners of small parts and of panels), `--dnr-btn-shadow-active` (a pressed
+  button). Unset, everything looks as before.
+- `doner-tiles.css` is now a little over 5 kB after gzip.
+
 ## 3.6.0
 
 Two themes have a new look, they were too close to `neobrutalism` and `minimal`. If you use one of them, look at your pages after the update;

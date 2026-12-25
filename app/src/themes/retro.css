@@ -1,0 +1,30 @@
+/* Windows of the nineties: gray raised panels, buttons that go in when pressed, sunken fields. The bevel is an inset shadow, so
+   the border is transparent: high contrast mode drops shadows and shows the border instead. */
+[data-dnr-theme="retro"] {
+    --dnr-hi: light-dark(#ffffff, #8b939e);
+    --dnr-lo: light-dark(#6e6e6e, #1d2024);
+    --dnr-page: light-dark(#6fb1ae, #10262b);
+    --dnr-surface: light-dark(#c9c9c9, #353a41);
+    --dnr-text: light-dark(#111111, #f5f5f5);
+    --dnr-accent: light-dark(#000080, #9fc4ff);
+    --dnr-accent-contrast: light-dark(#ffffff, #111111);
+    --dnr-focus-ring: 3px dotted var(--dnr-text);
+    --dnr-space: clamp(20px, 5vw, 32px);
+    --dnr-radius: 0px;
+    --dnr-img-radius: 0px;
+    --dnr-tile-backdrop: none;
+    --dnr-tile-border: 1px solid transparent;
+    --dnr-tile-shadow: inset -1px -1px #111111, inset 2px 2px var(--dnr-hi), inset -3px -3px var(--dnr-lo);
+    --dnr-line: color-mix(in srgb, var(--dnr-text) 40%, transparent);
+    --dnr-well-border: 2px inset light-dark(#6e6e6e, #8b939e);
+    --dnr-well-shadow: 1px 1px var(--dnr-hi);
+    --dnr-btn-bg: var(--dnr-surface);
+    --dnr-btn-border: 1px solid transparent;
+    --dnr-btn-radius: 0px;
+    --dnr-btn-shadow: var(--dnr-tile-shadow);
+    --dnr-btn-shadow-hover: 0 0 0 1px var(--dnr-text), var(--dnr-tile-shadow);
+    --dnr-btn-shadow-active: inset 3px 3px var(--dnr-lo), inset -1px -1px var(--dnr-hi);
+    --dnr-btn-filter-hover: none;
+    --dnr-btn-accent-border: 1px solid transparent;
+    --dnr-btn-accent-shadow-hover: 0 0 0 1px var(--dnr-text), var(--dnr-tile-shadow);
+}

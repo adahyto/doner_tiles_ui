@@ -45,7 +45,7 @@
         margin-top: -.6875em;
         background: var(--dnr-accent);
         border: 3px solid var(--dnr-well);
-        border-radius: min(var(--dnr-btn-radius), 1em);
+        border-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 1em));
     }
 
     .dnr-range::-moz-range-thumb {
@@ -54,6 +54,6 @@
         height: 1.75em;
         background: var(--dnr-accent);
         border: 3px solid var(--dnr-well);
-        border-radius: min(var(--dnr-btn-radius), 1em);
+        border-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 1em));
     }
 }

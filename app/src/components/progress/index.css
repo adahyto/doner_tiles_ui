@@ -16,7 +16,7 @@
         color: var(--dnr-accent);
         background: var(--dnr-well);
         border: var(--dnr-well-border);
-        border-radius: min(var(--dnr-btn-radius), 1em);
+        border-radius: var(--dnr-small-radius, min(var(--dnr-btn-radius), 1em));
     }
 
     .dnr-progress[data-dnr-tone] {

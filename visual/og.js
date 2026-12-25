@@ -12,8 +12,8 @@ const CELLS = [
   ["neobrutalism", "dark"],
   ["material", "light"],
   ["minimal", "dark"],
-  ["poster", "light"],
-  ["pricetag", "light"],
+  ["retro", "light"],
+  ["sketch", "dark"],
 ];
 
 const browser = await chromium.launch();

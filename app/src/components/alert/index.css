@@ -4,7 +4,7 @@
     color: var(--dnr-text);
     background-color: var(--dnr-tint);
     border-inline-start: 4px solid var(--dnr-tone);
-    border-radius: min(var(--dnr-radius), 14px);
+    border-radius: var(--dnr-panel-radius, min(var(--dnr-radius), 14px));
 }
 
 .dnr-alert > * {
