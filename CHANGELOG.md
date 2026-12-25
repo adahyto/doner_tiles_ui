@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.5.0
+
+Nothing that was there has changed, the file with everything is the same as in 3.4.0.
+
+- `print.css`: the page on paper. Dark text on white in every theme, also when the screen is dark, no shadows, no buttons and menus, tiles
+  and table rows in one piece, bars and chosen chips with their colors. A file of its own, for pages that get printed: add it after the others.
+- [Build your own set](https://ui.doner.cloud/#build) on the demo: pick components, themes and an accent color, see them and the size, and download
+  one CSS file. The browser puts it together, nothing is sent. The generator in `app/` stays and makes the same file.
+
 ## 3.4.0
 
 New components. Nothing that was there has changed.

@@ -18,6 +18,7 @@ import Doner, {
   schemeValues,
 } from "../doner.js";
 import { stylesFiles } from "../build-styles.js";
+import { composeCss } from "../css.js";
 
 const APP_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STYLES_DIR = path.join(APP_DIR, "..", "styles");
@@ -258,5 +259,46 @@ test("package exports lead to every single file", () => {
   assert.equal(resolved("doner-tiles-ui/styles/material-doner-tiles.css"), "material-doner-tiles.css");
   for (const file of files.keys()) {
     if (file.includes("/")) assert.equal(resolved(`doner-tiles-ui/${file.replace("components/", "")}`), file);
+  }
+});
+
+test("print is a file of its own, last in a build that asks for it", () => {
+  for (const [name, css] of files) assert.equal(css.includes("@media print"), name === "components/print.css", name);
+  const css = new Doner({ config: { ...baseConfig, components: ["print", "tile", "button"] } }).build();
+  assert.ok(css.indexOf("@media print") > css.indexOf(".dnr-btn{"));
+  assert.ok(css.indexOf("@media print") > css.indexOf(".dnr-tile{"));
+});
+
+// the presets stand in the middle of the button's source and in a file of their own in styles/, so they are compared apart
+const PRESETS = /:where\(\[data-dnr-hover="[\w-]+"\]\) \.dnr-btn,\.dnr-btn\[data-dnr-hover="[\w-]+"\]\{[^}]*\}/g;
+
+test("a set put together from single files is what the generator makes", () => {
+  const groups = [...new Set(listComponents().map((c) => c.split("/")[0]))].filter((c) => c !== "base");
+  const file = (name) => files.get(name);
+  const sets = [
+    { themes: ["glassmorphism"], components: ["badge", "button", "tile"], hover: "shadow" },
+    { themes: ["poster", "minimal"], components: ["tile"] },
+    { themes: ["material"], components: ["button", "print"], hover: "fill", colors: { accent: "#123456", dark: { accent: "#abcdef", accentContrast: "#000000" } } },
+    { themes: listThemes(), components: groups, hover: "glow", colors: { accent: "#123456", accentContrast: "#ffffff" } },
+    ...groups.map((component) => ({ themes: ["neuromorphism"], components: [component] })),
+  ];
+  for (const { themes, components, hover, colors } of sets) {
+    const made = (presets) =>
+      composeCss({
+        themes: themes.map((theme) => file(`themes/${theme}.css`)),
+        components: Object.fromEntries(components.map((name) => [name, file(`components/${name}.css`)])),
+        base: file("components/base.css"),
+        presets,
+        hover: hover && { name: hover, presets: file("components/button-hover.css") },
+        colors,
+      });
+    const all = listComponents().filter((c) => components.includes(c.split("/")[0]));
+    const built = new Doner({ config: { themes, components: all, hover, colors } }).build();
+    assert.equal(made(""), built.replace(PRESETS, ""), `${themes}: ${components}`);
+    if (components.includes("button")) {
+      const whole = made(file("components/button-hover.css"));
+      assert.deepEqual(whole.match(PRESETS), built.match(PRESETS));
+      assert.equal(whole.length, built.length);
+    }
   }
 });

@@ -56,6 +56,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="styles/doner-tiles.css" />
+    <link rel="stylesheet" href="styles/components/print.css" />
     <link rel="stylesheet" href="app/index.css" />
   </head>
   <body>
@@ -131,7 +132,7 @@
           </div>
           <div class="dnr-tile-content">
             <p>Tiles (cards), buttons, badges, form fields, checkboxes, sliders, alerts, switches, filters, tables, folded sections, menus, breadcrumbs, steps, progress bars, empty states and dialogs as plain CSS classes on native HTML. Pick a theme above and everything on this page changes: glassmorphism, neuromorphism (soft UI, also called neumorphism), neobrutalism, material, minimal, poster or pricetag.</p>
-            <p>Take one file with everything, only the components you use, or build your own set with your colors. MIT license.</p>
+            <p>Take one file with everything, only the components you use, or <a href="#build">build your own set</a> with your colors. MIT license.</p>
           </div>
           <div class="dnr-tile-actions">
             <a class="dnr-btn" href="https://buycoffee.to/alex161" target="_blank">Donate</a>
@@ -240,6 +241,7 @@ import "doner-tiles-ui/badge.css";</code></pre>
                   <tr><th scope="row">empty</th><td>What stands where a list would be</td><td class="dnr-table-num">209</td></tr>
                   <tr><th scope="row">hidden</th><td>Text for screen readers, skip link</td><td class="dnr-table-num">161</td></tr>
                   <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">239</td></tr>
+                  <tr><th scope="row">print</th><td>The page on paper, not in the file with everything</td><td class="dnr-table-num">324</td></tr>
                 </tbody>
               </table>
             </div>
@@ -282,6 +284,154 @@ import "doner-tiles-ui/badge.css";</code></pre>
       </section>
       </div>
       <div class="grid__element grid__column">
+      <section aria-labelledby="build">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="build">Build your own set</h2>
+            <h3>Only the components, themes and colors you need, in one CSS file</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <noscript><p>The builder needs JavaScript. Without it: <a href="https://github.com/adahyto/doner_tiles_ui#only-what-you-use">link single files</a> or run the generator.</p></noscript>
+            <form class="builder" id="builder" data-version="3.5.0" autocomplete="off" hidden>
+              <fieldset class="builder__group">
+                <legend>Components</legend>
+                <div class="samples">
+                <label class="dnr-chip"><input type="checkbox" name="component" value="alert" />alert</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="badge" checked />badge</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="button" checked />button</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="button-hover" />button-hover</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="check" />check</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="chip" />chip</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="crumbs" />crumbs</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="details" />details</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="dialog" />dialog</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="empty" />empty</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="facts" />facts</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="field" />field</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="file" />file</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="hidden" />hidden</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="menu" />menu</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="meter" />meter</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="nav" />nav</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="progress" />progress</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="range" />range</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="segment" />segment</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="stats" />stats</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="steps" />steps</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="table" />table</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="tile" checked />tile</label>
+                <label class="dnr-chip"><input type="checkbox" name="component" value="print" />print</label>
+                </div>
+                <div class="samples">
+                  <button type="button" class="dnr-btn dnr-btn--small" id="builderAll">Pick all</button>
+                  <button type="button" class="dnr-btn dnr-btn--small" id="builderNone">Clear</button>
+                </div>
+              </fieldset>
+              <div class="builder__pair">
+                <div class="dnr-field">
+                  <label for="builderTheme">Theme</label>
+                  <select class="dnr-input" id="builderTheme" name="theme">
+                  <option value="glassmorphism">glassmorphism</option>
+                  <option value="neuromorphism">neuromorphism</option>
+                  <option value="neobrutalism">neobrutalism</option>
+                  <option value="material">material</option>
+                  <option value="minimal">minimal</option>
+                  <option value="poster">poster</option>
+                  <option value="pricetag">pricetag</option>
+                  </select>
+                </div>
+                <div class="dnr-field">
+                  <label for="builderHover">Button hover</label>
+                  <select class="dnr-input" id="builderHover" name="hover">
+                  <option value="shadow">shadow</option>
+                  <option value="lift">lift</option>
+                  <option value="press">press</option>
+                  <option value="glow">glow</option>
+                  <option value="ring">ring</option>
+                  <option value="fill">fill</option>
+                  <option value="none">none</option>
+                  </select>
+                </div>
+              </div>
+              <details class="dnr-details">
+                <summary>More themes in the same file</summary>
+                <p>For a page that switches them with <code>data-dnr-theme</code>.</p>
+                <div class="samples">
+                <label class="dnr-chip"><input type="checkbox" name="moreThemes" value="glassmorphism" />glassmorphism</label>
+                <label class="dnr-chip"><input type="checkbox" name="moreThemes" value="neuromorphism" />neuromorphism</label>
+                <label class="dnr-chip"><input type="checkbox" name="moreThemes" value="neobrutalism" />neobrutalism</label>
+                <label class="dnr-chip"><input type="checkbox" name="moreThemes" value="material" />material</label>
+                <label class="dnr-chip"><input type="checkbox" name="moreThemes" value="minimal" />minimal</label>
+                <label class="dnr-chip"><input type="checkbox" name="moreThemes" value="poster" />poster</label>
+                <label class="dnr-chip"><input type="checkbox" name="moreThemes" value="pricetag" />pricetag</label>
+                </div>
+              </details>
+              <label class="dnr-check"><input type="checkbox" name="ownColors" />My own accent color</label>
+              <div class="builder__pair" id="builderColors" hidden>
+                <div class="dnr-field">
+                  <label for="builderAccent">Accent, light</label>
+                  <input type="color" class="dnr-input" id="builderAccent" value="#4338ca" />
+                </div>
+                <div class="dnr-field">
+                  <label for="builderAccentText">Text on it, light</label>
+                  <input type="color" class="dnr-input" id="builderAccentText" value="#ffffff" />
+                </div>
+                <div class="dnr-field">
+                  <label for="builderAccentDark">Accent, dark</label>
+                  <input type="color" class="dnr-input" id="builderAccentDark" value="#a5b4fc" />
+                </div>
+                <div class="dnr-field">
+                  <label for="builderAccentTextDark">Text on it, dark</label>
+                  <input type="color" class="dnr-input" id="builderAccentTextDark" value="#1e1b4b" />
+                </div>
+              </div>
+              <p class="dnr-alert" data-dnr-tone="warn" id="builderWarning" role="status" hidden></p>
+              <p role="status"><strong id="builderStatus"></strong></p>
+              <div class="builder__preview" id="builderPreview" role="group" aria-label="Preview of your set" hidden></div>
+              <div class="builder__result" id="builderResult" hidden>
+                <button type="button" class="dnr-btn dnr-btn--accent" id="builderDownload">Download doner-tiles.css</button>
+                <details class="dnr-details">
+                  <summary>Show the CSS</summary>
+                  <div class="code">
+                    <div class="code__bar"><span>CSS</span></div>
+                    <pre class="code--long" tabindex="0" aria-label="CSS of your set"><code id="builderCode"></code></pre>
+                  </div>
+                </details>
+              </div>
+            </form>
+            <template id="builderSamples">
+              <div class="dnr-tile" data-for="tile">
+                <div class="dnr-tile-header"><h3>Green windowsill</h3></div>
+                <div class="dnr-tile-content"><p>Six pots, two of them with basil.</p></div>
+              </div>
+              <div class="row" data-for="button"><button type="button" class="dnr-btn">Water</button><button type="button" class="dnr-btn dnr-btn--accent">Add a plant</button><button type="button" class="dnr-btn dnr-btn--small">Edit</button></div>
+              <div class="row" data-for="badge"><span class="dnr-badge">12</span><span class="dnr-badge" data-dnr-tone="ok">watered</span><span class="dnr-badge" data-dnr-tone="danger">dry</span></div>
+              <p class="dnr-alert" data-dnr-tone="warn" data-for="alert">Water the basil today.</p>
+              <div class="dnr-field" data-for="field"><label for="plant">Plant</label><input class="dnr-input" id="plant" value="Basil" autocomplete="off" /><span class="dnr-field-hint">As on the label.</span></div>
+              <label class="dnr-check" data-for="check"><input type="checkbox" checked />Remind me about water</label>
+              <input type="range" class="dnr-range" value="40" aria-label="Light" data-for="range" />
+              <div data-for="file"><label class="dnr-btn dnr-file">Add a photo<input type="file" /></label></div>
+              <div data-for="segment"><div class="dnr-segment" role="radiogroup" aria-label="View"><label><input type="radio" name="view" checked />List</label><label><input type="radio" name="view" />Map</label></div></div>
+              <div class="row" data-for="chip"><label class="dnr-chip"><input type="checkbox" checked />Sunny</label><label class="dnr-chip"><input type="checkbox" />Shade</label></div>
+              <table class="dnr-table" data-for="table"><thead><tr><th scope="col">Plant</th><th scope="col" class="dnr-table-num">Water, ml</th></tr></thead><tbody><tr><td>Basil</td><td class="dnr-table-num">120</td></tr><tr><td>Aloe</td><td class="dnr-table-num">40</td></tr></tbody></table>
+              <details class="dnr-details" data-for="details"><summary>How often do I water?</summary><p>When the top of the soil is dry.</p></details>
+              <nav class="dnr-nav" aria-label="Sample menu of pages" data-for="nav"><a href="#build" aria-current="page">Plants</a><a href="#build">Calendar</a></nav>
+              <div data-for="menu"><button type="button" class="dnr-btn" popovertarget="actions">Open the menu</button><div class="dnr-menu" id="actions" popover><button type="button">Water now</button><button type="button">Move</button></div></div>
+              <nav aria-label="Sample breadcrumbs of the set" data-for="crumbs"><ol class="dnr-crumbs"><li><a href="#build">Home</a></li><li aria-current="page">Basil</li></ol></nav>
+              <ol class="dnr-steps" role="list" data-for="steps"><li>Pick a plant</li><li aria-current="step">Pick a pot</li></ol>
+              <dl class="dnr-stats" data-for="stats"><div><dt>Plants</dt><dd>124</dd></div><div data-dnr-tone="danger"><dt>Dry</dt><dd>7</dd></div></dl>
+              <dl class="dnr-facts" data-for="facts"><dt>Place</dt><dd>Kitchen</dd><dt>Light</dt><dd>South</dd></dl>
+              <progress class="dnr-progress" max="100" value="60" aria-label="Watered" data-for="progress"></progress>
+              <meter class="dnr-meter" max="100" low="60" high="85" optimum="0" value="70" aria-label="Rain water used" data-for="meter"></meter>
+              <p class="dnr-empty" data-for="empty">No plants yet.</p>
+              <p data-for="hidden">Here is a text for screen readers only.<span class="dnr-hidden">You found it.</span></p>
+              <dialog class="dnr-dialog" open aria-label="Sample dialog" data-for="dialog"><p>A dialog opens over the page. Here it stands still.</p></dialog>
+              <p data-for="print">The print file works on paper only: dark on white, no buttons.</p>
+            </template>
+            <p>Everything is put together in your browser, nothing is sent or saved. Link the file and use the classes from the examples on this page.</p>
+          </div>
+        </div>
+      </section>
       <section aria-labelledby="quick-start">
         <div class="dnr-tile">
           <div class="dnr-tile-header">
@@ -471,7 +621,7 @@ npm run start</code></pre>
         <div class="dnr-tile">
           <div class="dnr-tile-header">
             <h2 id="data">Numbers, facts, limits, drop-down menus</h2>
-            <h3>New in 3.4: stats, facts, meter, menu and hidden</h3>
+            <h3>Stats, facts, meter, menu and hidden</h3>
           </div>
           <div class="dnr-tile-content">
             <dl class="dnr-stats">
@@ -580,5 +730,6 @@ npm run start</code></pre>
     </footer>
 
     <script src="app/demo.js"></script>
+    <script type="module" src="app/builder.js"></script>
   </body>
 </html>
