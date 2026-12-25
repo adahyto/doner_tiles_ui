@@ -2,6 +2,7 @@
 .dnr-crumbs {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     margin: 0;
     padding: 0;
     font-size: .875rem;
@@ -29,6 +30,9 @@
 
 .dnr-crumbs a {
     display: inline-block;
+    min-width: var(--dnr-control-height, auto);
+    min-height: var(--dnr-control-height, auto);
+    align-content: center;
     color: inherit;
 }
 

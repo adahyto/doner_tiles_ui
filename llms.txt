@@ -43,8 +43,8 @@ Set `data-dnr-theme="<theme>"` on `<html>` or on any element. Without it the fir
 Light and dark follow the system. Force one with `data-dnr-scheme="light"` or `"dark"` on any element, or with the CSS property
 `color-scheme`. Own colors: `:root { --dnr-accent: light-dark(#a83a1c, #f08a63); --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b) }`.
 
-Optional sizes, not set by any theme: `--dnr-control-height` (smallest height of buttons, fields, chips, checks, segments, menus and sliders, `44px` is good for
-fingers), `--dnr-control-height-small`, `--dnr-btn-padding`, `--dnr-btn-weight`, `--dnr-field-radius`; `--dnr-chosen` and `--dnr-chosen-contrast` color the chosen chip or segment.
+Optional sizes, not set by any theme: `--dnr-control-height` (smallest height of buttons, fields, chips, checks, segments, breadcrumbs, menus and sliders, and the
+smallest width of short ones; `44px` is good for fingers), `--dnr-control-height-small`, `--dnr-btn-padding`, `--dnr-btn-weight`, `--dnr-field-radius`; `--dnr-chosen` and `--dnr-chosen-contrast` color the chosen chip or segment.
 
 ## Classes
 

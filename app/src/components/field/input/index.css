@@ -27,6 +27,8 @@
 /* :is() forgives a browser that does not know :user-invalid */
 .dnr-input:is([aria-invalid="true"], :user-invalid) {
     border-color: var(--dnr-danger);
+    /* a shape too, not only a color */
+    border-inline-start-width: 6px;
 }
 
 .dnr-input:disabled {

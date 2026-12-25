@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.3.0
+
+Text, the focus and, with one option, the size of controls meet the numbers of WCAG 2.2 AAA in every theme, measured in Chrome, Firefox and Safari's
+engine. Class names and variables are the same; some colors are a little darker or lighter.
+
+- **Fixed: high contrast mode of the system.** A chosen `dnr-chip` was invisible and a chosen part of `dnr-segment` had no text. They have the
+  colors of the system for what is chosen now. `segment` needs `base.css` for that; without it nothing else changes.
+- **Fixed: `glassmorphism` in the dark scheme.** Text over the bright spots of the page was hard to read (2.7:1 at worst). The tile is darker.
+- **Fixed: the focus of the current link in `dnr-stats`** looked the same as no focus in `minimal`. Its ring stands away from the edge.
+- Contrast of 7:1 (1.4.6): the colors of `ok`, `warn` and `danger`, quiet text (`--dnr-muted`), and the accent of `glassmorphism`, `sketch` and dark
+  `neuromorphism`. Your own accent stays as you set it.
+- Focus (2.4.13): thicker dots in `retro` and dashes in `sketch`, so that what is left between the gaps is enough.
+- Controls of 44px (2.5.5): `--dnr-control-height` works for `dnr-crumbs` too and is also the smallest width of short chips, segments, links and small buttons.
+  `dnr-nav` is as tall as the option says, not taller by its padding.
+- A field with an error has a thick edge at its start, not only another color. High contrast mode shows it too.
+- A heading in `dnr-tile-content` has its own line height, not that of the text around it. Hints have lines 1.5 apart.
+
 ## 4.2.0
 
 - `dnr-nav` on a `<nav>` with a `<ul>` or `<ol>` of links straight inside looks like the menu it is. Before, the list kept its bullets and stood

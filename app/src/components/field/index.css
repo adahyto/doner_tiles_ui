@@ -9,7 +9,7 @@
 .dnr-field-hint {
     justify-self: start;
     font-size: .8125rem;
-    line-height: 1.4;
+    line-height: 1.5;
     overflow-wrap: anywhere;
     color: var(--dnr-muted);
 }

@@ -4,12 +4,14 @@
     box-sizing: border-box;
     display: inline-block;
     max-width: 100%;
+    min-width: var(--dnr-control-height, auto);
     min-height: var(--dnr-control-height, auto);
     align-content: center;
     padding: .5em 1em;
     font: inherit;
     font-size: .875rem;
     line-height: 1.2;
+    text-align: center;
     overflow-wrap: break-word;
     color: var(--dnr-text);
     text-decoration: none;
@@ -26,8 +28,8 @@
 .dnr-chip:is([aria-pressed=true], [aria-current], :has(:checked)) {
     color: var(--dnr-chosen-contrast, Canvas);
     background-color: var(--dnr-chosen, var(--dnr-text));
-    /* high contrast mode drops the background and shows this */
-    outline: 2px solid transparent;
+    /* in high contrast mode the base has the system colors for these two; without this Chrome paints the page behind the text */
+    forced-color-adjust: none;
 }
 
 .dnr-chip:is(:focus-visible, :has(:focus-visible)) {

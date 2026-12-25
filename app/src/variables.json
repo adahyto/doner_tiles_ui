@@ -38,13 +38,13 @@
     "--dnr-tint": "pale background of the tone"
   },
   "option": {
-    "--dnr-control-height": "smallest height of buttons, fields, chips, checks, segments, menus and sliders; 44px is good for fingers",
-    "--dnr-control-height-small": "smallest height of dnr-btn--small",
+    "--dnr-control-height": "smallest height of buttons, fields, chips, checks, segments, breadcrumbs, menus and sliders, and the smallest width of short ones; 44px is good for fingers",
+    "--dnr-control-height-small": "smallest height and width of dnr-btn--small",
     "--dnr-btn-padding": "padding of dnr-btn, 15px 25px unless set; the small button has its own",
     "--dnr-btn-weight": "font weight of dnr-btn, that of the text around unless set",
     "--dnr-field-radius": "corners of dnr-input, those of the button up to 1.4em unless set",
-    "--dnr-chosen": "background of a chosen chip or segment, the text color unless set",
-    "--dnr-chosen-contrast": "text of a chosen chip or segment, the background color unless set"
+    "--dnr-chosen": "background of a chosen chip or segment, the text color unless set, SelectedItem in high contrast mode",
+    "--dnr-chosen-contrast": "text of a chosen chip or segment, the background color unless set, SelectedItemText in high contrast mode"
   },
   "hover": {
     "--dnr-btn-hover-shadow": "shadow of a button under the pointer, set by data-dnr-hover",

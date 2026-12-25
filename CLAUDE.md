@@ -32,9 +32,15 @@ not committed.
 - Every change of `styles/` has a version in `package.json`, `app/package.json` and `CHANGELOG.md` (a test compares them).
 - `manifest.json` is public API too. Never edit it by hand; adding keys is fine, renaming, removing or a new meaning needs a new `MANIFEST_SCHEMA`.
 - Light and dark come only from `color-scheme`: no `prefers-color-scheme` and no second block in themes or components.
+- Text 7:1, a focus with the area of a 2px line, targets of 44px with the option: `visual/aaa.spec.js` measures them on pixels in three
+  browsers. A new component or state goes to `visual/aaa.html`.
 
 ## Traps
 
+- `Canvas` in the dark scheme is `#121212` in Chrome, `#1c1b22` in Firefox and `#1e1e1e` in Safari: a color that passes in one may fail in another.
+- A dotted or dashed ring covers about half of its line: 3px of dots is less than the 2px WCAG 2.4.13 asks for.
+- A system color as text (`Canvas`) is not replaced in high contrast mode, but the background under it is: the text disappears. Use a pair of
+  system colors with `forced-color-adjust: none`; without it Chrome paints the page behind the text.
 - Text on a translucent tile (glassmorphism) has the page behind it: badges, alerts and fields have an opaque
   background mixed with `Canvas`, a tint mixed with `transparent` fails AA there.
 - Zero lengths used in `min()`/`calc()` need a unit (`0px`), a bare `0` makes the whole declaration invalid.
@@ -51,7 +57,8 @@ not committed.
   `@media (forced-colors: none)`.
 - The same goes for sliders and progress bars: `dnr-range` and `dnr-progress` draw their own only inside that query.
 - Optional variables (`--dnr-control-height` and so on, README "Sizes and the chosen color") have no default in themes
-  or the base: a component reads them as `var(--x, what it was)`, so nothing changes until a page sets them.
+  or the base: a component reads them as `var(--x, what it was)`, so nothing changes until a page sets them. The one
+  exception: the base sets `--dnr-chosen` and `--dnr-chosen-contrast` in high contrast mode.
 - Safari does not lay out a grid item with a `min-height` again when the page gets wider or narrower (a phone is turned). So
   `dnr-check` gets its height from padding. Buttons and chips of many lines straight in a grid still have it: `align-self: start` helps.
 - The whole file has a limit of 5300 B after gzip and is close to it. Measure with the Node of the CI (22): another zlib gives another

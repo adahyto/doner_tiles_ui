@@ -1,6 +1,6 @@
 {
   "name": "doner-tiles-ui",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "Small composable CSS components (tile, button, badge, field, alert, segment, chip, check, file, range, table, details, nav, menu, crumbs, steps, stats, facts, progress, meter, empty, dialog) in seven themes: glassmorphism, neuromorphism, neobrutalism, material, minimal, retro and sketch, dark mode included, no JavaScript",
   "keywords": ["css", "tiles", "cards", "ui", "components", "button", "badge", "input", "table", "checkbox", "breadcrumbs", "navigation", "stepper", "range-slider", "progress-bar", "meter", "popover-menu", "stats", "dialog", "accordion", "neumorphism", "neobrutalism", "material", "glassmorphism", "minimal", "retro", "sketch", "dark-mode", "print"],
   "homepage": "https://ui.doner.cloud/",

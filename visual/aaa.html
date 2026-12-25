@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Every component and state on one page, for the WCAG AAA checks of aaa.spec.js; no screenshot is compared. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doner-tiles-ui AAA fixture</title>
+    <link rel="stylesheet" href="../styles/doner-tiles.css" />
+    <style>
+      body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 24px; font-family: "DejaVu Sans", sans-serif; color: var(--dnr-text); background: var(--dnr-page); background-attachment: fixed; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px; align-items: start; }
+      .stack { display: grid; gap: 20px; justify-items: start; }
+      .wide { box-sizing: border-box; width: 100%; }
+      /* a page of one surface: every color that can be behind a text on it */
+      .all { position: fixed; inset: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .all .dnr-btn { flex: 1; border: 0; border-radius: 0; box-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div class="dnr-tile">
+        <div class="dnr-tile-header"><h2>Tile header</h2></div>
+        <div class="dnr-tile-content stack">
+          <h3 id="heading">Heading<br />of two lines</h3>
+          <p>Tile text</p>
+          <span class="dnr-badge">plain</span>
+          <span class="dnr-badge" data-dnr-tone="accent">accent</span>
+          <span class="dnr-badge" data-dnr-tone="ok">ok</span>
+          <span class="dnr-badge" data-dnr-tone="warn">warn</span>
+          <span class="dnr-badge" data-dnr-tone="danger">danger</span>
+          <div class="dnr-alert wide"><p>alert plain</p></div>
+          <div class="dnr-alert wide" data-dnr-tone="accent"><p>alert accent</p></div>
+          <div class="dnr-alert wide" data-dnr-tone="ok"><p>alert ok</p></div>
+          <div class="dnr-alert wide" data-dnr-tone="warn"><p>alert warn</p></div>
+          <div class="dnr-alert wide" data-dnr-tone="danger"><p>alert danger</p></div>
+        </div>
+        <div class="dnr-tile-actions">
+          <button class="dnr-btn" id="button">Button</button>
+          <button class="dnr-btn dnr-btn--accent" id="accent">Accent</button>
+        </div>
+      </div>
+      <div class="dnr-tile">
+        <div class="dnr-tile-content stack">
+          <button class="dnr-btn dnr-btn--small" id="small">+</button>
+          <button class="dnr-btn dnr-btn--small dnr-btn--accent">Small accent</button>
+          <label class="dnr-btn dnr-file" id="file">File<input type="file" /></label>
+          <div class="dnr-field wide"><label for="input">Label</label><input class="dnr-input" id="input" value="value" /><span class="dnr-field-hint">quiet hint</span></div>
+          <div class="dnr-field wide"><label for="placeholder">Label</label><input class="dnr-input" id="placeholder" placeholder="placeholder" /></div>
+          <div class="dnr-field wide">
+            <label for="invalid">Label</label><input class="dnr-input" id="invalid" value="wrong" aria-invalid="true" />
+            <span class="dnr-field-hint" data-dnr-tone="danger">hint danger</span>
+            <span class="dnr-field-hint" data-dnr-tone="ok">hint ok</span>
+            <span class="dnr-field-hint" data-dnr-tone="warn">hint warn</span>
+          </div>
+          <div class="dnr-field wide"><label for="select">Label</label><select class="dnr-input" id="select"><option>select</option></select></div>
+          <div class="dnr-field wide"><label for="textarea">Label</label><textarea class="dnr-input" id="textarea">textarea</textarea></div>
+          <label class="dnr-check" id="check"><input type="checkbox" />check</label>
+          <label class="dnr-check"><input type="checkbox" checked />check on</label>
+          <div class="dnr-field wide"><label for="range">Label</label><input class="dnr-range" type="range" id="range" /></div>
+        </div>
+      </div>
+      <div class="dnr-tile">
+        <div class="dnr-tile-content stack">
+          <label class="dnr-chip" id="chip-chosen"><input type="checkbox" checked />chip chosen</label>
+          <button class="dnr-chip" id="chip" aria-pressed="false">1</button>
+          <nav class="dnr-segment" aria-label="Segment"><a href="#a" aria-current="page" id="segment-chosen">chosen</a><a href="#b" id="segment">1</a></nav>
+          <nav class="dnr-nav" aria-label="Nav"><a href="#a" aria-current="page">nav current</a><a href="#b" id="nav">1</a></nav>
+          <nav aria-label="Crumbs"><ol class="dnr-crumbs"><li><a href="#a" id="crumb">1</a></li><li aria-current="page">crumb here</li></ol></nav>
+          <nav class="dnr-stats wide" aria-label="Stats">
+            <a href="#a" aria-current="page" id="stat-current"><b>124</b> stat current</a>
+            <a href="#b" id="stat"><b>12</b> stat plain</a>
+            <a href="#c" data-dnr-tone="ok"><b>5</b> stat ok</a>
+            <a href="#d" data-dnr-tone="warn"><b>5</b> stat warn</a>
+            <a href="#e" data-dnr-tone="danger"><b>7</b> stat danger</a>
+            <a href="#f" data-dnr-tone="accent"><b>5</b> stat accent</a>
+          </nav>
+          <dl class="dnr-facts"><dt>fact name</dt><dd>fact value</dd></dl>
+          <ol class="dnr-steps wide" role="list">
+            <li><h3>step done</h3></li>
+            <li aria-current="step"><h3>step current</h3></li>
+            <li><h3>step next</h3></li>
+          </ol>
+          <details class="dnr-details wide" open><summary id="summary">summary</summary><p>details text</p></details>
+        </div>
+      </div>
+      <div class="dnr-tile">
+        <div class="dnr-tile-content stack">
+          <div class="dnr-empty wide"><h3>empty title</h3><p>empty text</p></div>
+          <div class="dnr-table-scroll wide" tabindex="0" id="table" role="region" aria-label="Table">
+            <table class="dnr-table">
+              <caption>caption</caption>
+              <thead><tr><th scope="col">column</th><th class="dnr-table-num" scope="col">number</th></tr></thead>
+              <tbody><tr><th scope="row">row</th><td class="dnr-table-num">1</td></tr></tbody>
+            </table>
+          </div>
+          <button class="dnr-btn" popovertarget="menu" id="open-menu">Menu</button>
+          <div class="dnr-menu" id="menu" popover><button id="menu-item">menu item</button><a href="#e">menu link</a></div>
+          <dialog class="dnr-dialog" id="dialog" aria-label="Dialog">
+            <p>dialog text</p>
+            <div class="dnr-tile-actions"><button class="dnr-btn" id="dialog-button">dialog button</button><button class="dnr-btn dnr-btn--accent">dialog accent</button></div>
+          </dialog>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

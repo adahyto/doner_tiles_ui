@@ -6,7 +6,7 @@
     --dnr-shade: light-dark(#b8bcc6, #1c1e23);
     --dnr-glint: light-dark(#ffffff, #383c45);
     --dnr-text: light-dark(#1f2430, #e6e8ee);
-    --dnr-accent: light-dark(#122446, #9db8ff);
+    --dnr-accent: light-dark(#122446, #a6bfff);
     --dnr-accent-contrast: light-dark(#ffffff, #0d1a33);
     --dnr-focus-ring: 3px solid var(--dnr-accent);
     --dnr-space: clamp(20px, 5vw, 40px);

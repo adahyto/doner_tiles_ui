@@ -53,6 +53,7 @@
     }
   },
   "notes": [
+    "aria-disabled=\"true\" on a link stops the pointer only: leave out its href too, or the keyboard still opens it.",
     "The title of a disabled button shows under a mouse only, so what matters goes into the text of the page."
   ],
   "examples": [
