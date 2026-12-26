@@ -140,187 +140,79 @@
           </div>
         </div>
       </section>
-      <section aria-labelledby="accessibility">
+      <section aria-labelledby="quick-start">
         <div class="dnr-tile">
           <div class="dnr-tile-header">
-            <h2 id="accessibility">Accessible CSS components</h2>
-            <h3>Contrast, focus and target size at WCAG 2.2 AAA levels, measured</h3>
+            <h2 id="quick-start">Quick start</h2>
           </div>
           <div class="dnr-tile-content">
-            <p>A test draws every component in all seven themes, light and dark, in Chromium, Firefox and WebKit, and measures the pixels. A change that falls below these numbers does not pass.</p>
-            <div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="criteria">
-              <table class="dnr-table">
-                <caption id="criteria">What the library takes care of</caption>
-                <thead>
-                  <tr><th scope="col">WCAG 2.2</th><th scope="col">Level</th><th scope="col">What you get</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">1.4.6 Contrast</th><td>AAA</td><td>Text at least 7:1, also hints, placeholders, badges and errors</td></tr>
-                  <tr><th scope="row">2.4.13 Focus appearance</th><td>AAA</td><td>A ring as big as a line of 2px, 3:1 against what was there</td></tr>
-                  <tr><th scope="row">2.5.5 Target size</th><td>AAA</td><td>44px with the option below, at least 24px high without it (AA)</td></tr>
-                  <tr><th scope="row">2.1.3 Keyboard</th><td>AAA</td><td>Native HTML elements, so everything works without a mouse</td></tr>
-                  <tr><th scope="row">2.3.3 Animation</th><td>AAA</td><td>Nothing moves when the system asks for less motion</td></tr>
-                  <tr><th scope="row">1.4.11 Non-text contrast</th><td>AA</td><td>Edges of fields, sliders and bars at least 3:1</td></tr>
-                  <tr><th scope="row">1.4.10 Reflow</th><td>AA</td><td>Fits a screen of 320px</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>The high contrast mode of the system works too. Controls of 44px take one line, this page has it on:</p>
-            <div class="code">
-              <div class="code__bar"><span>CSS</span></div>
-              <pre><code>:root { --dnr-control-height: 44px; --dnr-control-height-small: 44px }</code></pre>
-            </div>
-            <h3>What stays yours</h3>
-            <p>WCAG is about whole pages, so no stylesheet makes a page conform. Labels, alternative texts, headings, the order of the focus and the words are yours, and so are your own colors: the <a href="#build">builder</a> shows their contrast. Links in your text have the color of the browser, <code>p a { color: inherit }</code> gives them that of the text.</p>
-            <h3>Not checked yet</h3>
-            <p>Screen readers, high contrast mode on a real Windows and Safari on a real iPhone. The tests use the engines of these browsers. Found a barrier? <a href="https://github.com/adahyto/doner_tiles_ui/issues">Write an issue</a>.</p>
-          </div>
-        </div>
-      </section>
-      <section aria-labelledby="small">
-        <div class="dnr-tile">
-          <div class="dnr-tile-header">
-            <h2 id="small">Small components</h2>
-            <h3>Badge, field, alert, segment and small button, in the theme picked above</h3>
-          </div>
-          <div class="dnr-tile-content">
-            <div class="samples">
-              <span class="dnr-badge">12</span>
-              <span class="dnr-badge" data-dnr-tone="accent">new</span>
-              <span class="dnr-badge" data-dnr-tone="ok">free</span>
-              <span class="dnr-badge" data-dnr-tone="warn">last one</span>
-              <span class="dnr-badge" data-dnr-tone="danger">taken</span>
-            </div>
-            <div class="dnr-field">
-              <label for="sampleName">Name</label>
-              <input class="dnr-input" id="sampleName" placeholder="Green windowsill" autocomplete="off" aria-describedby="sampleNameHint" />
-              <span class="dnr-field-hint" id="sampleNameHint">A sample field, nothing is sent.</span>
-            </div>
-            <div class="dnr-field">
-              <label for="sampleMail">E-mail</label>
-              <input class="dnr-input" id="sampleMail" value="windowsill.example" autocomplete="off" aria-invalid="true" aria-describedby="sampleMailHint" />
-              <span class="dnr-field-hint" id="sampleMailHint" data-dnr-tone="danger">The @ is missing.</span>
-            </div>
-            <div class="dnr-alert" data-dnr-tone="warn"><p>The offer ends tomorrow.</p></div>
-            <div class="samples">
-              <button type="button" class="dnr-btn dnr-btn--small">Small</button>
-              <button type="button" class="dnr-btn dnr-btn--small dnr-btn--accent">Small accent</button>
-              <div class="dnr-segment" role="radiogroup" aria-label="Sample switch">
-                <label><input type="radio" name="sampleView" checked />List</label>
-                <label><input type="radio" name="sampleView" />Map</label>
-              </div>
-            </div>
-            <p>Link only the files you use: one theme, the base and your components.</p>
-            <div class="code">
-              <div class="code__bar"><span>JavaScript</span></div>
-              <pre><code>import "doner-tiles-ui/themes/minimal.css";
-import "doner-tiles-ui/base.css";
-import "doner-tiles-ui/field.css";
-import "doner-tiles-ui/badge.css";</code></pre>
-            </div>
+            <p>1. Add the stylesheet with all themes (or <code>npm i doner-tiles-ui</code>) and give the page <code>background: var(--dnr-page)</code>.</p>
             <div class="code">
               <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;span class="dnr-badge" data-dnr-tone="ok"&gt;free&lt;/span&gt;
-
-&lt;div class="dnr-field"&gt;
-  &lt;label for="name"&gt;Name&lt;/label&gt;
-  &lt;input class="dnr-input" id="name"&gt;
-  &lt;span class="dnr-field-hint"&gt;A hint&lt;/span&gt;
-&lt;/div&gt;
-
-&lt;div class="dnr-alert" data-dnr-tone="warn"&gt;
-  &lt;p&gt;The offer ends tomorrow.&lt;/p&gt;
+              <pre><code>&lt;link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css"&gt;</code></pre>
+            </div>
+            <p>2. Build tiles with these classes.</p>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;div class="dnr-tile"&gt;
+  &lt;img class="dnr-tile-img" src="" alt="" /&gt;
+  &lt;div class="dnr-tile-header"&gt;
+    &lt;h2&gt;&lt;/h2&gt;
+    &lt;h3&gt;&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;div class="dnr-tile-content"&gt;&lt;/div&gt;
+  &lt;div class="dnr-tile-actions"&gt;
+    &lt;button class="dnr-btn"&gt;&lt;/button&gt;
+    &lt;button class="dnr-btn dnr-btn--accent"&gt;&lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
             </div>
+            <details class="theme-css" hidden>
+              <summary>Only one theme? Show <span id="themeFile">glassmorphism-doner-tiles.css</span></summary>
+              <p>The same styles for the theme picked above, with your accent colors.</p>
+              <div class="code">
+                <div class="code__bar"><span>CSS</span></div>
+                <pre class="code--long" tabindex="0" role="region" aria-label="Theme CSS"><code id="themeCode"></code></pre>
+              </div>
+            </details>
           </div>
-        </div>
-      </section>
-      <section aria-labelledby="content">
-        <div class="dnr-tile">
           <div class="dnr-tile-header">
-            <h2 id="content">Tables, filters, questions, dialogs</h2>
-            <h3>Table, chip, details and dialog on native HTML elements</h3>
+            <h2>Node.js usage</h2>
           </div>
           <div class="dnr-tile-content">
-            <div class="samples" role="group" aria-label="Sample filters">
-              <label class="dnr-chip"><input type="checkbox" checked />Sunny</label>
-              <label class="dnr-chip"><input type="checkbox" checked />Shade</label>
-              <label class="dnr-chip"><input type="checkbox" />Safe for cats</label>
-            </div>
-            <div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="sizes">
-              <table class="dnr-table">
-                <caption id="sizes">Every component as a file of its own</caption>
-                <thead>
-                  <tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col" class="dnr-table-num">Gzip,&nbsp;B</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">tile</th><td>Card: picture, header, content, actions</td><td class="dnr-table-num">376</td></tr>
-                  <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">706</td></tr>
-                  <tr><th scope="row">button-hover</th><td>Hover effects of the button</td><td class="dnr-table-num">366</td></tr>
-                  <tr><th scope="row">badge</th><td>Short label with a tone</td><td class="dnr-table-num">188</td></tr>
-                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">712</td></tr>
-                  <tr><th scope="row">check</th><td>Checkbox or radio with its text</td><td class="dnr-table-num">314</td></tr>
-                  <tr><th scope="row">range</th><td>Slider</td><td class="dnr-table-num">387</td></tr>
-                  <tr><th scope="row">file</th><td>Button that picks a file</td><td class="dnr-table-num">201</td></tr>
-                  <tr><th scope="row">alert</th><td>Message with a tone</td><td class="dnr-table-num">174</td></tr>
-                  <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">414</td></tr>
-                  <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">447</td></tr>
-                  <tr><th scope="row">table</th><td>Table that scrolls on a phone</td><td class="dnr-table-num">275</td></tr>
-                  <tr><th scope="row">details</th><td>Folded section, FAQ</td><td class="dnr-table-num">342</td></tr>
-                  <tr><th scope="row">nav</th><td>Menu with the current page</td><td class="dnr-table-num">392</td></tr>
-                  <tr><th scope="row">menu</th><td>List of actions under a button</td><td class="dnr-table-num">454</td></tr>
-                  <tr><th scope="row">crumbs</th><td>Breadcrumbs</td><td class="dnr-table-num">334</td></tr>
-                  <tr><th scope="row">steps</th><td>Numbered steps, done and current</td><td class="dnr-table-num">435</td></tr>
-                  <tr><th scope="row">stats</th><td>Numbers with labels</td><td class="dnr-table-num">392</td></tr>
-                  <tr><th scope="row">facts</th><td>Names and what they are</td><td class="dnr-table-num">174</td></tr>
-                  <tr><th scope="row">progress</th><td>Progress bar</td><td class="dnr-table-num">288</td></tr>
-                  <tr><th scope="row">meter</th><td>Used part of a limit</td><td class="dnr-table-num">303</td></tr>
-                  <tr><th scope="row">empty</th><td>What stands where a list would be</td><td class="dnr-table-num">217</td></tr>
-                  <tr><th scope="row">hidden</th><td>Text for screen readers, skip link</td><td class="dnr-table-num">161</td></tr>
-                  <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">247</td></tr>
-                  <tr><th scope="row">print</th><td>The page on paper, not in the file with everything</td><td class="dnr-table-num">324</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div>
-              <details class="dnr-details" name="faq">
-                <summary>Does any component need JavaScript?</summary>
-                <p>No. Chips are checkboxes, questions are <code>&lt;details&gt;</code>, and a button with <code>command="show-modal"</code> opens the dialog. Browsers older than Chrome 135, Firefox 144 or Safari 26.2 need one line, <code>dialog.showModal()</code>.</p>
-              </details>
-              <details class="dnr-details" name="faq">
-                <summary>Which browsers does it support?</summary>
-                <p>Chrome 123, Safari 17.5, Firefox 120 (spring 2024) and newer, because the colors use <code>light-dark()</code>. For older ones there is version 2.6.</p>
-              </details>
-              <details class="dnr-details" name="faq">
-                <summary>Can I use my own colors?</summary>
-                <p>Yes. Set <code>--dnr-accent</code> and the other variables on <code>:root</code>, both schemes in one line.</p>
-              </details>
-            </div>
-            <div class="samples">
-              <button type="button" class="dnr-btn" command="show-modal" commandfor="sampleDialog">Open a dialog</button>
-            </div>
+            <p>1. Set themes, colors and components in <code>app/config.json</code>.</p>
             <div class="code">
-              <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;label class="dnr-chip"&gt;&lt;input type="checkbox"&gt;Sunny&lt;/label&gt;
-
-&lt;div class="dnr-table-scroll" tabindex="0"&gt;
-  &lt;table class="dnr-table"&gt;…&lt;/table&gt;
-&lt;/div&gt;
-
-&lt;details class="dnr-details" name="faq"&gt;
-  &lt;summary&gt;A question&lt;/summary&gt;
-  &lt;p&gt;An answer&lt;/p&gt;
-&lt;/details&gt;
-
-&lt;button class="dnr-btn" command="show-modal"
-  commandfor="ask"&gt;Remove&lt;/button&gt;
-&lt;dialog class="dnr-dialog" id="ask"&gt;…&lt;/dialog&gt;</code></pre>
+              <div class="code__bar"><span>JSON</span></div>
+              <pre><code>{
+  "themes": ["neobrutalism", "material"],
+  "components": [
+    "tile",
+    "tile/header",
+    "tile/image",
+    "tile/actions",
+    "button",
+    "button/accent"
+  ],
+  "hover": "lift",
+  "colors": {
+    "accent": "#122446",
+    "accentContrast": "#ffffff",
+    "dark": {
+      "accent": "#ffd23f",
+      "accentContrast": "#111111"
+    }
+  }
+}</code></pre>
+            </div>
+            <p>2. Build the minified CSS file.</p>
+            <div class="code">
+              <div class="code__bar"><span>Shell</span></div>
+              <pre><code>cd app
+npm run start</code></pre>
             </div>
           </div>
         </div>
       </section>
-      </div>
-      <div class="grid__element grid__column">
       <section aria-labelledby="build">
         <div class="dnr-tile">
           <div class="dnr-tile-header">
@@ -469,75 +361,310 @@ import "doner-tiles-ui/badge.css";</code></pre>
           </div>
         </div>
       </section>
-      <section aria-labelledby="quick-start">
+      <section aria-labelledby="recipes">
         <div class="dnr-tile">
           <div class="dnr-tile-header">
-            <h2 id="quick-start">Quick start</h2>
+            <h2 id="recipes">Recipes: tabs, file names, slider values</h2>
+            <h3>What takes a few lines of JavaScript, to copy</h3>
           </div>
           <div class="dnr-tile-content">
-            <p>1. Add the stylesheet with all themes (or <code>npm i doner-tiles-ui</code>) and give the page <code>background: var(--dnr-page)</code>.</p>
+            <p>The library itself has no scripts. Take only what you need, each recipe works alone.</p>
+            <h3>Tabs</h3>
+            <nav class="dnr-nav" data-tabs aria-label="Sample tabs">
+              <a href="#recipe-care">Care</a>
+              <a href="#recipe-pot">Pot</a>
+              <a href="#recipe-light">Light</a>
+            </nav>
+            <div id="recipe-care"><p>Water it twice a week, in winter once. The arrows on the keyboard change the tab.</p></div>
+            <div id="recipe-pot"><p>Clay, with a hole at the bottom.</p></div>
+            <div id="recipe-light"><p>Six hours a day, better from the south.</p></div>
             <div class="code">
               <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;link rel="stylesheet" href="https://ui.doner.cloud/styles/doner-tiles.css"&gt;</code></pre>
+              <pre><code>&lt;nav class="dnr-nav" data-tabs aria-label="Basil"&gt;
+  &lt;a href="#care"&gt;Care&lt;/a&gt;
+  &lt;a href="#pot"&gt;Pot&lt;/a&gt;
+&lt;/nav&gt;
+&lt;section id="care"&gt;&lt;p&gt;Water it twice a week.&lt;/p&gt;&lt;/section&gt;
+&lt;section id="pot"&gt;&lt;p&gt;Clay, with a hole at the bottom.&lt;/p&gt;&lt;/section&gt;</code></pre>
             </div>
-            <p>2. Build tiles with these classes.</p>
             <div class="code">
-              <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;div class="dnr-tile"&gt;
-  &lt;img class="dnr-tile-img" src="" alt="" /&gt;
-  &lt;div class="dnr-tile-header"&gt;
-    &lt;h2&gt;&lt;/h2&gt;
-    &lt;h3&gt;&lt;/h3&gt;
-  &lt;/div&gt;
-  &lt;div class="dnr-tile-content"&gt;&lt;/div&gt;
-  &lt;div class="dnr-tile-actions"&gt;
-    &lt;button class="dnr-btn"&gt;&lt;/button&gt;
-    &lt;button class="dnr-btn dnr-btn--accent"&gt;&lt;/button&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-            </div>
-            <details class="theme-css" hidden>
-              <summary>Only one theme? Show <span id="themeFile">glassmorphism-doner-tiles.css</span></summary>
-              <p>The same styles for the theme picked above, with your accent colors.</p>
-              <div class="code">
-                <div class="code__bar"><span>CSS</span></div>
-                <pre class="code--long" tabindex="0" role="region" aria-label="Theme CSS"><code id="themeCode"></code></pre>
-              </div>
-            </details>
-          </div>
-          <div class="dnr-tile-header">
-            <h2>Node.js usage</h2>
-          </div>
-          <div class="dnr-tile-content">
-            <p>1. Set themes, colors and components in <code>app/config.json</code>.</p>
-            <div class="code">
-              <div class="code__bar"><span>JSON</span></div>
-              <pre><code>{
-  "themes": ["neobrutalism", "material"],
-  "components": [
-    "tile",
-    "tile/header",
-    "tile/image",
-    "tile/actions",
-    "button",
-    "button/accent"
-  ],
-  "hover": "lift",
-  "colors": {
-    "accent": "#122446",
-    "accentContrast": "#ffffff",
-    "dark": {
-      "accent": "#ffd23f",
-      "accentContrast": "#111111"
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre class="code--long" tabindex="0" role="region" aria-label="JavaScript of the tabs"><code>// Tabs: links to parts of the page in &lt;nav class="dnr-nav" data-tabs&gt;. Without this script the links work and every part shows.
+for (const list of document.querySelectorAll("[data-tabs]")) {
+  const tabs = [...list.querySelectorAll('a[href^="#"]')];
+  const panelOf = (tab) =&gt; document.getElementById(tab.hash.slice(1));
+  const choose = (chosen) =&gt; {
+    for (const tab of tabs) {
+      tab.setAttribute("aria-selected", tab === chosen);
+      tab.tabIndex = tab === chosen ? 0 : -1;
+      panelOf(tab).hidden = tab !== chosen;
     }
+  };
+  const inAddress = () =&gt; tabs.find((tab) =&gt; tab.hash === location.hash);
+
+  list.setAttribute("role", "tablist");
+  for (const tab of tabs) {
+    const panel = panelOf(tab);
+    tab.id ||= `${panel.id}-tab`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
   }
+  choose(inAddress() ?? tabs[0]);
+
+  list.addEventListener("click", (event) =&gt; {
+    const tab = event.target.closest("a");
+    if (!tabs.includes(tab) || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    choose(tab);
+  });
+  list.addEventListener("keydown", (event) =&gt; {
+    const at = tabs.indexOf(event.target);
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: -1, " ": at }[event.key];
+    if (at &lt; 0 || to === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const tab = tabs.at(to % tabs.length);
+    choose(tab);
+    tab.focus();
+  });
+  // a link elsewhere on the page that leads to a hidden part
+  addEventListener("hashchange", () =&gt; inAddress() &amp;&amp; choose(inAddress()));
 }</code></pre>
             </div>
-            <p>2. Build the minified CSS file.</p>
+            <h3>The name of the picked file</h3>
+            <div class="samples">
+              <label class="dnr-btn dnr-file">Add a photo<input type="file" accept="image/*" aria-describedby="recipePhoto" /></label>
+              <span id="recipePhoto" role="status">No file picked</span>
+            </div>
+            <p>The photo stays on your device, this page only shows its name.</p>
             <div class="code">
-              <div class="code__bar"><span>Shell</span></div>
-              <pre><code>cd app
-npm run start</code></pre>
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;label class="dnr-btn dnr-file"&gt;Add a photo&lt;input type="file" aria-describedby="photo-name"&gt;&lt;/label&gt;
+&lt;span id="photo-name" role="status"&gt;No file picked&lt;/span&gt;</code></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre><code>// File button: the names of the picked files, in the element that aria-describedby of the input points to
+document.addEventListener("change", ({ target }) =&gt; {
+  if (!target.matches(".dnr-file input[aria-describedby]")) return;
+  const names = [...target.files].map((file) =&gt; file.name).join(", ");
+  document.getElementById(target.getAttribute("aria-describedby")).textContent = names || "No file picked";
+});</code></pre>
+            </div>
+            <h3>The value of a slider</h3>
+            <div class="dnr-field">
+              <span><label for="recipeHours">Light in hours</label> <output for="recipeHours" aria-live="off">6</output></span>
+              <input class="dnr-range" type="range" id="recipeHours" max="12" value="6" />
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;label for="light"&gt;Light in hours&lt;/label&gt; &lt;output for="light" aria-live="off"&gt;6&lt;/output&gt;
+&lt;input class="dnr-range" type="range" id="light" max="12" value="6"&gt;</code></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre><code>// Slider: its value, in the &lt;output&gt; with its id in "for"; also the value that the browser brings back after a reload
+const showValue = (range) =&gt; {
+  for (const output of document.querySelectorAll("output")) if (output.htmlFor.contains(range.id)) output.value = range.value;
+};
+document.addEventListener("input", ({ target }) =&gt; target.matches(".dnr-range[id]") &amp;&amp; showValue(target));
+addEventListener("pageshow", () =&gt; document.querySelectorAll(".dnr-range[id]").forEach(showValue));</code></pre>
+            </div>
+            <h3>A menu that closes after a choice, without a script</h3>
+            <div class="samples">
+              <button type="button" class="dnr-btn" popovertarget="recipeMenu">Basil</button>
+            </div>
+            <div class="dnr-menu" id="recipeMenu" popover>
+              <button type="button" popovertarget="recipeMenu" popovertargetaction="hide">Close me</button>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;button type="button" class="dnr-btn" popovertarget="basil"&gt;Basil&lt;/button&gt;
+&lt;div class="dnr-menu" id="basil" popover&gt;
+  &lt;button type="button" popovertarget="basil" popovertargetaction="hide"&gt;Water now&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <h3>Angular</h3>
+            <p>The classes work as they are. For a form field that sets <code>aria-invalid</code> and the message by itself, copy <a href="https://github.com/adahyto/doner-tiles-packages/tree/main/docs/angular-field">one file</a>, for Angular 21 and 22.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="in-use">
+        <div class="dnr-tile">
+          <img
+            class="dnr-tile-img"
+            src="app/img/doner-cloud.webp"
+            width="1024"
+            height="640"
+            loading="lazy"
+            alt="The home page of doner.cloud: a cream page, raised switches at the top and two client posters with soft shadows"
+          />
+          <div class="dnr-tile-header">
+            <h2 id="in-use">In use: doner.cloud</h2>
+            <h3>The neuromorphism theme in the brand's own colors</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <p>Buttons, badges, the language switch and the privacy page come from the library. The colors are seven variables, both schemes at once, and the light/dark switch works without JavaScript.</p>
+            <div class="code">
+              <div class="code__bar"><span>CSS</span></div>
+              <pre><code>:root {
+  --dnr-page: light-dark(#f3efe6, #1f1c24);
+  --dnr-surface: light-dark(#f3efe6, #292530);
+  --dnr-text: light-dark(#1c1f2b, #f1ece2);
+  --dnr-accent: light-dark(#a83a1c, #f08a63);
+  --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b);
+  --dnr-shade: light-dark(#c8c0af, #0b0a0d);
+  --dnr-glint: light-dark(#ffffff, #3b3545);
+}</code></pre>
+            </div>
+          </div>
+          <div class="dnr-tile-actions">
+            <a class="dnr-btn dnr-btn--accent" href="https://doner.cloud/en/">Open doner.cloud</a>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="grid__element grid__column">
+      <section aria-labelledby="small">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="small">Small components</h2>
+            <h3>Badge, field, alert, segment and small button, in the theme picked above</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <div class="samples">
+              <span class="dnr-badge">12</span>
+              <span class="dnr-badge" data-dnr-tone="accent">new</span>
+              <span class="dnr-badge" data-dnr-tone="ok">free</span>
+              <span class="dnr-badge" data-dnr-tone="warn">last one</span>
+              <span class="dnr-badge" data-dnr-tone="danger">taken</span>
+            </div>
+            <div class="dnr-field">
+              <label for="sampleName">Name</label>
+              <input class="dnr-input" id="sampleName" placeholder="Green windowsill" autocomplete="off" aria-describedby="sampleNameHint" />
+              <span class="dnr-field-hint" id="sampleNameHint">A sample field, nothing is sent.</span>
+            </div>
+            <div class="dnr-field">
+              <label for="sampleMail">E-mail</label>
+              <input class="dnr-input" id="sampleMail" value="windowsill.example" autocomplete="off" aria-invalid="true" aria-describedby="sampleMailHint" />
+              <span class="dnr-field-hint" id="sampleMailHint" data-dnr-tone="danger">The @ is missing.</span>
+            </div>
+            <div class="dnr-alert" data-dnr-tone="warn"><p>The offer ends tomorrow.</p></div>
+            <div class="samples">
+              <button type="button" class="dnr-btn dnr-btn--small">Small</button>
+              <button type="button" class="dnr-btn dnr-btn--small dnr-btn--accent">Small accent</button>
+              <div class="dnr-segment" role="radiogroup" aria-label="Sample switch">
+                <label><input type="radio" name="sampleView" checked />List</label>
+                <label><input type="radio" name="sampleView" />Map</label>
+              </div>
+            </div>
+            <p>Link only the files you use: one theme, the base and your components.</p>
+            <div class="code">
+              <div class="code__bar"><span>JavaScript</span></div>
+              <pre><code>import "doner-tiles-ui/themes/minimal.css";
+import "doner-tiles-ui/base.css";
+import "doner-tiles-ui/field.css";
+import "doner-tiles-ui/badge.css";</code></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;span class="dnr-badge" data-dnr-tone="ok"&gt;free&lt;/span&gt;
+
+&lt;div class="dnr-field"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input class="dnr-input" id="name"&gt;
+  &lt;span class="dnr-field-hint"&gt;A hint&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="dnr-alert" data-dnr-tone="warn"&gt;
+  &lt;p&gt;The offer ends tomorrow.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="content">
+        <div class="dnr-tile">
+          <div class="dnr-tile-header">
+            <h2 id="content">Tables, filters, questions, dialogs</h2>
+            <h3>Table, chip, details and dialog on native HTML elements</h3>
+          </div>
+          <div class="dnr-tile-content">
+            <div class="samples" role="group" aria-label="Sample filters">
+              <label class="dnr-chip"><input type="checkbox" checked />Sunny</label>
+              <label class="dnr-chip"><input type="checkbox" checked />Shade</label>
+              <label class="dnr-chip"><input type="checkbox" />Safe for cats</label>
+            </div>
+            <div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="sizes">
+              <table class="dnr-table">
+                <caption id="sizes">Every component as a file of its own</caption>
+                <thead>
+                  <tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col" class="dnr-table-num">Gzip,&nbsp;B</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">tile</th><td>Card: picture, header, content, actions</td><td class="dnr-table-num">376</td></tr>
+                  <tr><th scope="row">button</th><td>Plain, accent, small</td><td class="dnr-table-num">706</td></tr>
+                  <tr><th scope="row">button-hover</th><td>Hover effects of the button</td><td class="dnr-table-num">366</td></tr>
+                  <tr><th scope="row">badge</th><td>Short label with a tone</td><td class="dnr-table-num">188</td></tr>
+                  <tr><th scope="row">field</th><td>Label, input, select, textarea, hint</td><td class="dnr-table-num">712</td></tr>
+                  <tr><th scope="row">check</th><td>Checkbox or radio with its text</td><td class="dnr-table-num">314</td></tr>
+                  <tr><th scope="row">range</th><td>Slider</td><td class="dnr-table-num">387</td></tr>
+                  <tr><th scope="row">file</th><td>Button that picks a file</td><td class="dnr-table-num">201</td></tr>
+                  <tr><th scope="row">alert</th><td>Message with a tone</td><td class="dnr-table-num">174</td></tr>
+                  <tr><th scope="row">segment</th><td>One of a few choices</td><td class="dnr-table-num">414</td></tr>
+                  <tr><th scope="row">chip</th><td>Filters, any number of choices</td><td class="dnr-table-num">447</td></tr>
+                  <tr><th scope="row">table</th><td>Table that scrolls on a phone</td><td class="dnr-table-num">275</td></tr>
+                  <tr><th scope="row">details</th><td>Folded section, FAQ</td><td class="dnr-table-num">342</td></tr>
+                  <tr><th scope="row">nav</th><td>Menu with the current page</td><td class="dnr-table-num">392</td></tr>
+                  <tr><th scope="row">menu</th><td>List of actions under a button</td><td class="dnr-table-num">454</td></tr>
+                  <tr><th scope="row">crumbs</th><td>Breadcrumbs</td><td class="dnr-table-num">334</td></tr>
+                  <tr><th scope="row">steps</th><td>Numbered steps, done and current</td><td class="dnr-table-num">435</td></tr>
+                  <tr><th scope="row">stats</th><td>Numbers with labels</td><td class="dnr-table-num">392</td></tr>
+                  <tr><th scope="row">facts</th><td>Names and what they are</td><td class="dnr-table-num">174</td></tr>
+                  <tr><th scope="row">progress</th><td>Progress bar</td><td class="dnr-table-num">288</td></tr>
+                  <tr><th scope="row">meter</th><td>Used part of a limit</td><td class="dnr-table-num">303</td></tr>
+                  <tr><th scope="row">empty</th><td>What stands where a list would be</td><td class="dnr-table-num">217</td></tr>
+                  <tr><th scope="row">hidden</th><td>Text for screen readers, skip link</td><td class="dnr-table-num">161</td></tr>
+                  <tr><th scope="row">dialog</th><td>Window over the page</td><td class="dnr-table-num">247</td></tr>
+                  <tr><th scope="row">print</th><td>The page on paper, not in the file with everything</td><td class="dnr-table-num">324</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <details class="dnr-details" name="faq">
+                <summary>Does any component need JavaScript?</summary>
+                <p>No. Chips are checkboxes, questions are <code>&lt;details&gt;</code>, and a button with <code>command="show-modal"</code> opens the dialog. Browsers older than Chrome 135, Firefox 144 or Safari 26.2 need one line, <code>dialog.showModal()</code>.</p>
+              </details>
+              <details class="dnr-details" name="faq">
+                <summary>Which browsers does it support?</summary>
+                <p>Chrome 123, Safari 17.5, Firefox 120 (spring 2024) and newer, because the colors use <code>light-dark()</code>. For older ones there is version 2.6.</p>
+              </details>
+              <details class="dnr-details" name="faq">
+                <summary>Can I use my own colors?</summary>
+                <p>Yes. Set <code>--dnr-accent</code> and the other variables on <code>:root</code>, both schemes in one line.</p>
+              </details>
+            </div>
+            <div class="samples">
+              <button type="button" class="dnr-btn" command="show-modal" commandfor="sampleDialog">Open a dialog</button>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>HTML</span></div>
+              <pre><code>&lt;label class="dnr-chip"&gt;&lt;input type="checkbox"&gt;Sunny&lt;/label&gt;
+
+&lt;div class="dnr-table-scroll" tabindex="0"&gt;
+  &lt;table class="dnr-table"&gt;…&lt;/table&gt;
+&lt;/div&gt;
+
+&lt;details class="dnr-details" name="faq"&gt;
+  &lt;summary&gt;A question&lt;/summary&gt;
+  &lt;p&gt;An answer&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;button class="dnr-btn" command="show-modal"
+  commandfor="ask"&gt;Remove&lt;/button&gt;
+&lt;dialog class="dnr-dialog" id="ask"&gt;…&lt;/dialog&gt;</code></pre>
             </div>
           </div>
         </div>
@@ -712,167 +839,40 @@ npm run start</code></pre>
           </div>
         </div>
       </section>
-      <section aria-labelledby="recipes">
+      <section aria-labelledby="accessibility">
         <div class="dnr-tile">
           <div class="dnr-tile-header">
-            <h2 id="recipes">Recipes: tabs, file names, slider values</h2>
-            <h3>What takes a few lines of JavaScript, to copy</h3>
+            <h2 id="accessibility">Accessible CSS components</h2>
+            <h3>Contrast, focus and target size at WCAG 2.2 AAA levels, measured</h3>
           </div>
           <div class="dnr-tile-content">
-            <p>The library itself has no scripts. Take only what you need, each recipe works alone.</p>
-            <h3>Tabs</h3>
-            <nav class="dnr-nav" data-tabs aria-label="Sample tabs">
-              <a href="#recipe-care">Care</a>
-              <a href="#recipe-pot">Pot</a>
-              <a href="#recipe-light">Light</a>
-            </nav>
-            <div id="recipe-care"><p>Water it twice a week, in winter once. The arrows on the keyboard change the tab.</p></div>
-            <div id="recipe-pot"><p>Clay, with a hole at the bottom.</p></div>
-            <div id="recipe-light"><p>Six hours a day, better from the south.</p></div>
-            <div class="code">
-              <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;nav class="dnr-nav" data-tabs aria-label="Basil"&gt;
-  &lt;a href="#care"&gt;Care&lt;/a&gt;
-  &lt;a href="#pot"&gt;Pot&lt;/a&gt;
-&lt;/nav&gt;
-&lt;section id="care"&gt;&lt;p&gt;Water it twice a week.&lt;/p&gt;&lt;/section&gt;
-&lt;section id="pot"&gt;&lt;p&gt;Clay, with a hole at the bottom.&lt;/p&gt;&lt;/section&gt;</code></pre>
+            <p>A test draws every component in all seven themes, light and dark, in Chromium, Firefox and WebKit, and measures the pixels. A change that falls below these numbers does not pass.</p>
+            <div class="dnr-table-scroll" tabindex="0" role="region" aria-labelledby="criteria">
+              <table class="dnr-table">
+                <caption id="criteria">What the library takes care of</caption>
+                <thead>
+                  <tr><th scope="col">WCAG 2.2</th><th scope="col">Level</th><th scope="col">What you get</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1.4.6 Contrast</th><td>AAA</td><td>Text at least 7:1, also hints, placeholders, badges and errors</td></tr>
+                  <tr><th scope="row">2.4.13 Focus appearance</th><td>AAA</td><td>A ring as big as a line of 2px, 3:1 against what was there</td></tr>
+                  <tr><th scope="row">2.5.5 Target size</th><td>AAA</td><td>44px with the option below, at least 24px high without it (AA)</td></tr>
+                  <tr><th scope="row">2.1.3 Keyboard</th><td>AAA</td><td>Native HTML elements, so everything works without a mouse</td></tr>
+                  <tr><th scope="row">2.3.3 Animation</th><td>AAA</td><td>Nothing moves when the system asks for less motion</td></tr>
+                  <tr><th scope="row">1.4.11 Non-text contrast</th><td>AA</td><td>Edges of fields, sliders and bars at least 3:1</td></tr>
+                  <tr><th scope="row">1.4.10 Reflow</th><td>AA</td><td>Fits a screen of 320px</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="code">
-              <div class="code__bar"><span>JavaScript</span></div>
-              <pre class="code--long" tabindex="0" role="region" aria-label="JavaScript of the tabs"><code>// Tabs: links to parts of the page in &lt;nav class="dnr-nav" data-tabs&gt;. Without this script the links work and every part shows.
-for (const list of document.querySelectorAll("[data-tabs]")) {
-  const tabs = [...list.querySelectorAll('a[href^="#"]')];
-  const panelOf = (tab) =&gt; document.getElementById(tab.hash.slice(1));
-  const choose = (chosen) =&gt; {
-    for (const tab of tabs) {
-      tab.setAttribute("aria-selected", tab === chosen);
-      tab.tabIndex = tab === chosen ? 0 : -1;
-      panelOf(tab).hidden = tab !== chosen;
-    }
-  };
-  const inAddress = () =&gt; tabs.find((tab) =&gt; tab.hash === location.hash);
-
-  list.setAttribute("role", "tablist");
-  for (const tab of tabs) {
-    const panel = panelOf(tab);
-    tab.id ||= `${panel.id}-tab`;
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panel.id);
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", tab.id);
-    panel.tabIndex = 0;
-  }
-  choose(inAddress() ?? tabs[0]);
-
-  list.addEventListener("click", (event) =&gt; {
-    const tab = event.target.closest("a");
-    if (!tabs.includes(tab) || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    choose(tab);
-  });
-  list.addEventListener("keydown", (event) =&gt; {
-    const at = tabs.indexOf(event.target);
-    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: -1, " ": at }[event.key];
-    if (at &lt; 0 || to === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
-    event.preventDefault();
-    const tab = tabs.at(to % tabs.length);
-    choose(tab);
-    tab.focus();
-  });
-  // a link elsewhere on the page that leads to a hidden part
-  addEventListener("hashchange", () =&gt; inAddress() &amp;&amp; choose(inAddress()));
-}</code></pre>
-            </div>
-            <h3>The name of the picked file</h3>
-            <div class="samples">
-              <label class="dnr-btn dnr-file">Add a photo<input type="file" accept="image/*" aria-describedby="recipePhoto" /></label>
-              <span id="recipePhoto" role="status">No file picked</span>
-            </div>
-            <p>The photo stays on your device, this page only shows its name.</p>
-            <div class="code">
-              <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;label class="dnr-btn dnr-file"&gt;Add a photo&lt;input type="file" aria-describedby="photo-name"&gt;&lt;/label&gt;
-&lt;span id="photo-name" role="status"&gt;No file picked&lt;/span&gt;</code></pre>
-            </div>
-            <div class="code">
-              <div class="code__bar"><span>JavaScript</span></div>
-              <pre><code>// File button: the names of the picked files, in the element that aria-describedby of the input points to
-document.addEventListener("change", ({ target }) =&gt; {
-  if (!target.matches(".dnr-file input[aria-describedby]")) return;
-  const names = [...target.files].map((file) =&gt; file.name).join(", ");
-  document.getElementById(target.getAttribute("aria-describedby")).textContent = names || "No file picked";
-});</code></pre>
-            </div>
-            <h3>The value of a slider</h3>
-            <div class="dnr-field">
-              <span><label for="recipeHours">Light in hours</label> <output for="recipeHours" aria-live="off">6</output></span>
-              <input class="dnr-range" type="range" id="recipeHours" max="12" value="6" />
-            </div>
-            <div class="code">
-              <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;label for="light"&gt;Light in hours&lt;/label&gt; &lt;output for="light" aria-live="off"&gt;6&lt;/output&gt;
-&lt;input class="dnr-range" type="range" id="light" max="12" value="6"&gt;</code></pre>
-            </div>
-            <div class="code">
-              <div class="code__bar"><span>JavaScript</span></div>
-              <pre><code>// Slider: its value, in the &lt;output&gt; with its id in "for"; also the value that the browser brings back after a reload
-const showValue = (range) =&gt; {
-  for (const output of document.querySelectorAll("output")) if (output.htmlFor.contains(range.id)) output.value = range.value;
-};
-document.addEventListener("input", ({ target }) =&gt; target.matches(".dnr-range[id]") &amp;&amp; showValue(target));
-addEventListener("pageshow", () =&gt; document.querySelectorAll(".dnr-range[id]").forEach(showValue));</code></pre>
-            </div>
-            <h3>A menu that closes after a choice, without a script</h3>
-            <div class="samples">
-              <button type="button" class="dnr-btn" popovertarget="recipeMenu">Basil</button>
-            </div>
-            <div class="dnr-menu" id="recipeMenu" popover>
-              <button type="button" popovertarget="recipeMenu" popovertargetaction="hide">Close me</button>
-            </div>
-            <div class="code">
-              <div class="code__bar"><span>HTML</span></div>
-              <pre><code>&lt;button type="button" class="dnr-btn" popovertarget="basil"&gt;Basil&lt;/button&gt;
-&lt;div class="dnr-menu" id="basil" popover&gt;
-  &lt;button type="button" popovertarget="basil" popovertargetaction="hide"&gt;Water now&lt;/button&gt;
-&lt;/div&gt;</code></pre>
-            </div>
-            <h3>Angular</h3>
-            <p>The classes work as they are. For a form field that sets <code>aria-invalid</code> and the message by itself, copy <a href="https://github.com/adahyto/doner-tiles-packages/tree/main/docs/angular-field">one file</a>, for Angular 21 and 22.</p>
-          </div>
-        </div>
-      </section>
-      <section aria-labelledby="in-use">
-        <div class="dnr-tile">
-          <img
-            class="dnr-tile-img"
-            src="app/img/doner-cloud.webp"
-            width="1024"
-            height="640"
-            loading="lazy"
-            alt="The home page of doner.cloud: a cream page, raised switches at the top and two client posters with soft shadows"
-          />
-          <div class="dnr-tile-header">
-            <h2 id="in-use">In use: doner.cloud</h2>
-            <h3>The neuromorphism theme in the brand's own colors</h3>
-          </div>
-          <div class="dnr-tile-content">
-            <p>Buttons, badges, the language switch and the privacy page come from the library. The colors are seven variables, both schemes at once, and the light/dark switch works without JavaScript.</p>
+            <p>The high contrast mode of the system works too. Controls of 44px take one line, this page has it on:</p>
             <div class="code">
               <div class="code__bar"><span>CSS</span></div>
-              <pre><code>:root {
-  --dnr-page: light-dark(#f3efe6, #1f1c24);
-  --dnr-surface: light-dark(#f3efe6, #292530);
-  --dnr-text: light-dark(#1c1f2b, #f1ece2);
-  --dnr-accent: light-dark(#a83a1c, #f08a63);
-  --dnr-accent-contrast: light-dark(#ffffff, #1c1f2b);
-  --dnr-shade: light-dark(#c8c0af, #0b0a0d);
-  --dnr-glint: light-dark(#ffffff, #3b3545);
-}</code></pre>
+              <pre><code>:root { --dnr-control-height: 44px; --dnr-control-height-small: 44px }</code></pre>
             </div>
-          </div>
-          <div class="dnr-tile-actions">
-            <a class="dnr-btn dnr-btn--accent" href="https://doner.cloud/en/">Open doner.cloud</a>
+            <h3>What stays yours</h3>
+            <p>WCAG is about whole pages, so no stylesheet makes a page conform. Labels, alternative texts, headings, the order of the focus and the words are yours, and so are your own colors: the <a href="#build">builder</a> shows their contrast. Links in your text have the color of the browser, <code>p a { color: inherit }</code> gives them that of the text.</p>
+            <h3>Not checked yet</h3>
+            <p>Screen readers, high contrast mode on a real Windows and Safari on a real iPhone. The tests use the engines of these browsers. Found a barrier? <a href="https://github.com/adahyto/doner_tiles_ui/issues">Write an issue</a>.</p>
           </div>
         </div>
       </section>
@@ -892,7 +892,7 @@ addEventListener("pageshow", () =&gt; document.querySelectorAll(".dnr-range[id]"
 
     <footer class="footer">
       <a href="https://doner.cloud/">doner.cloud</a>
-      <a href="https://doner.cloud/prywatnosc/" lang="pl">Prywatność</a>
+      <a href="https://doner.cloud/en/privacy/">Privacy</a>
       <a href="https://github.com/adahyto/doner_tiles_ui">GitHub</a>
       <a href="https://www.npmjs.com/package/doner-tiles-ui">npm</a>
     </footer>
