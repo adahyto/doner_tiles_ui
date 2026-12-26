@@ -52,6 +52,8 @@ not committed.
   `--dnr-accent` on `:root` or on the element with `data-dnr-theme`, not deeper.
 - Everything has the same specificity inside `@layer doner`, so the order in a file matters: `button-hover.css` goes
   after `button.css`.
+- The demo has two columns: "how to use it" on the left, components and accessibility on the right. A new section goes to the shorter one;
+  `visual/demo-columns.spec.js` fails when one is over 15 % shorter. On a phone the left column comes first.
 - The demo has a strict CSP: no inline scripts or `style` attributes, no requests to other sites.
 - Screenshots of the old fixture (`visual/fixture.html`) must not change when a component is added; new components go
   to a fixture of their own, to `visual/controls.html`, `visual/content.html`, `visual/lists.html`, `visual/parts.html`, `visual/data.html` or `visual/print.html`.
