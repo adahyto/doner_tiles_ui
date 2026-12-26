@@ -89,6 +89,11 @@ p > a:focus-visible {
     outline-offset: 2px;
 }
 
+/* between paragraphs the links of dnr-nav would look like text */
+.contents a {
+    text-decoration: underline;
+}
+
 /* at most about 80 characters in a line */
 .dnr-tile-content > p {
     max-width: 70ch;
@@ -489,6 +494,7 @@ code {
 /* on paper: the library's print.css does the rest */
 @media print {
     .nav .config-box,
+    .contents,
     section:has(.builder),
     .footer {
         display: none;
